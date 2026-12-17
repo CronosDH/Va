@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consulta Interativa · CronosDH</title>
+<meta name="description" content="Uma conversa interativa e acolhedora que termina no seu Mapa Emocional: você conta o que sente e o caminho se abre.">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', Arial, sans-serif; }
+  body { background:#f6f3ec; color:#14231b; }
+  .topo { background:#0A1F28; color:#eaf5ee; padding:12px 18px; display:flex; align-items:center; gap:10px; }
+  .topo .badge { width:30px; height:30px; border-radius:50%; background:#75FF50; color:#0A1F28; font-weight:900; display:flex; align-items:center; justify-content:center; font-size:15px; flex:none; }
+  .topo b { font-size:16px; }
+  .topo span { font-size:11px; color:#9fc4ab; display:block; }
+  .hero { padding:22px 18px 6px; }
+  .hero .kicker { color:#2e7d46; font-size:11.5px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+  .hero h1 { font-size:25px; line-height:1.2; color:#0d2a1a; margin:7px 0; }
+  .hero p { font-size:14px; color:#42564a; line-height:1.55; }
+  .wrap { padding:12px 18px 8px; }
+  .phone { background:#fff; border:1px solid #e4e8dc; border-radius:22px; box-shadow:0 6px 24px rgba(10,31,40,.08); padding:16px 14px 18px; }
+  .msg { max-width:88%; padding:11px 13px; font-size:14px; line-height:1.5; margin-top:10px; animation:enter .35s ease both; }
+  .msg.bot { background:#eef6ee; color:#1c3527; border-radius:16px 16px 16px 4px; }
+  .msg.me { background:#75FF50; color:#0A1F28; border-radius:16px 16px 4px 16px; margin-left:auto; font-weight:600; }
+  .msg b { display:block; margin-bottom:2px; }
+  @keyframes enter { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+  .typing { display:inline-flex; gap:4px; padding:12px 14px; background:#eef6ee; border-radius:16px 16px 16px 4px; margin-top:10px; }
+  .typing i { width:7px; height:7px; border-radius:50%; background:#7ba587; animation:blink 1s infinite; }
+  .typing i:nth-child(2){ animation-delay:.2s } .typing i:nth-child(3){ animation-delay:.4s }
+  @keyframes blink { 0%,100%{opacity:.3} 50%{opacity:1} }
+  .opts { display:flex; flex-direction:column; gap:8px; margin-top:12px; animation:enter .35s ease both; }
+  .opt { border:1.5px solid #cfe3d2; background:#fbfefb; border-radius:999px; padding:12px 15px; font-size:14px; font-weight:600; color:#215732; cursor:pointer; text-align:left; }
+  .opt:active { background:#75FF50; border-color:#75FF50; color:#0A1F28; }
+  .prog { height:5px; background:#e7eadf; border-radius:99px; overflow:hidden; margin-bottom:6px; }
+  .prog i { display:block; height:100%; background:#75FF50; width:0; transition:width .5s ease; }
+  .mapa { background:#0A1F28; color:#eaf5ee; border-radius:18px; padding:18px 16px; margin-top:12px; animation:enter .4s ease both; }
+  .mapa .tag { color:#75FF50; font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+  .mapa h3 { font-size:19px; margin:6px 0 6px; line-height:1.3; }
+  .mapa p { font-size:13.5px; color:#c4dccb; line-height:1.55; }
+  .dim { margin-top:12px; }
+  .dim .rot { display:flex; justify-content:space-between; font-size:12px; color:#a9c6b2; margin-bottom:4px; }
+  .dim .barra { height:9px; border-radius:99px; background:linear-gradient(90deg,#3f9e58 0 40%,#e8c832 40% 70%,#d84f35 70% 100%); position:relative; }
+  .dim .barra i { position:absolute; top:-4px; width:4px; height:17px; background:#fff; border-radius:2px; box-shadow:0 0 0 2px #0A1F28; }
+  .btn { display:block; text-align:center; background:#75FF50; color:#0A1F28; font-weight:800; font-size:15px; padding:14px; border-radius:14px; text-decoration:none; margin-top:12px; }
+  .btn.alt { background:#fff; border:1.5px solid #cfe3d2; color:#215732; }
+  .nota { font-size:12px; color:#7c8f81; text-align:center; padding:14px 22px 4px; line-height:1.5; }
+  footer { background:#0A1F28; color:#cfe3d4; padding:20px 18px 8px; margin-top:22px; }
+  footer .marca { font-size:14px; font-weight:700; color:#fff; }
+  footer .linha { border-top:1px solid #1d3a34; margin-top:12px; padding-top:10px; font-size:11px; color:#7e968a; text-align:center; }
+  .micro { text-align:center; font-size:10px; line-height:1.5; letter-spacing:.02em; color:#7d8f85; opacity:.85; padding:10px 12px 14px; }
+</style>
+</head>
+<body>
+  <div class="topo">
+    <div class="badge">C</div>
+    <div><b>cronosDH</b><span>Psicanálise e inteligência emocional</span></div>
+  </div>
+
+  <div class="hero">
+    <div class="kicker">Consulta interativa</div>
+    <h1>Me conta o que você sente. Eu te escuto — e o caminho se abre.</h1>
+    <p>Não é um formulário. É uma conversa: você responde no seu ritmo, eu acolho o que você trouxer, e no fim você recebe o seu <b>Mapa Emocional</b>.</p>
+  </div>
+
+  <div class="wrap">
+    <div class="phone" id="phone">
+      <div class="prog"><i id="progbar"></i></div>
+      <div id="chat"></div>
+      <div id="opts"></div>
+    </div>
+    <p class="nota">Demonstração da conversa. A consulta interativa completa aprofunda cada resposta e entrega o Mapa Emocional completo com a leitura.</p>
+  </div>
+
+  <footer>
+    <div class="marca">Cronos DH · Desenvolvimento Humano</div>
+    <div class="linha">Produto licenciado pela CronosDH · cronosdh.com.br</div>
+    <div class="micro">Licenciado por Kesler Soares Pereira | cronosDH</div>
+  </footer>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"CronosDH","url":"https://cronosdh.com.br","sameAs":["https://www.instagram.com/cronosdh","https://www.linkedin.com/company/cronosdh"]},{"@type":"Person","name":"Kesler Soares Pereira","jobTitle":"Psicanalista","url":"https://cronosdh.com.br","worksFor":{"@type":"Organization","name":"CronosDH","url":"https://cronosdh.com.br"},"sameAs":["https://www.instagram.com/cronosdh","https://www.linkedin.com/company/cronosdh"]}]}</script>
+
+<script>
+var chat = document.getElementById('chat');
+var optsBox = document.getElementById('opts');
+var prog = document.getElementById('progbar');
+var estado = { sentimento:null, quando:null, quer:null };
+
+var SENTIMENTOS = {
+  ansiedade: { rot:'Ansiedade que não desliga', dim:'Mente em alerta',
+    acolhe:'Ansiedade é uma cabeça que ensaia o pior o dia inteiro — e um corpo que acredita. Não é frescura e não é falta de força.',
+    quando:['Quando acordo, já começa','À noite, quando deito','No trabalho, o tempo todo','Quando algo sai do meu controle'] },
+  tristeza: { rot:'Tristeza e desânimo', dim:'Energia e sentido',
+    acolhe:'Tem dias em que levantar já é uma vitória silenciosa. Você não tá sozinho(a) nisso — e tristeza que dura merece escuta, não conselho rápido.',
+    quando:['Logo de manhã, ao acordar','Quando fico sozinho(a)','Depois de mais um dia igual','Quase o tempo todo'] },
+  raiva: { rot:'Raiva e irritação', dim:'Reatividade',
+    acolhe:'Raiva que explode por pouco quase nunca é sobre aquele pouco. Tem algo maior pedindo passagem aí dentro.',
+    quando:['Com quem eu amo, em casa','No trânsito e na rua','No trabalho, com chefia e colegas','Comigo mesmo(a), depois'] },
+  medo: { rot:'Medo e insegurança', dim:'Medo de perda',
+    acolhe:'Viver com medo é viver em vigília: a cabeça não desliga nunca, porque desligar parece perigoso. Isso cansa de um jeito que ninguém vê.',
+    quando:['Quando penso no futuro','Em relacionamentos','Com dinheiro e trabalho','À noite, no silêncio'] },
+  solidao: { rot:'Solidão e vazio', dim:'Vínculo e pertencimento',
+    acolhe:'Dá pra estar rodeado de gente e mesmo assim se sentir invisível. Solidão não é falta de pessoas — é falta de ser visto de verdade.',
+    quando:['Mesmo com gente por perto','Quando chego em casa','Nos fins de semana','Quando comparo minha vida com a dos outros'] },
+  cansaco: { rot:'Cansaço e esgotamento', dim:'Exaustão',
+    acolhe:'Quando descansar não resolve mais, não é preguiça: é um corpo e uma cabeça que passaram do limite há tempo.',
+    quando:['Segunda de manhã já começa assim','Depois do trabalho, todo dia','Nos fins de semana também','Não lembro a última vez que descansei de verdade'] }
+};
+
+var QUER = {
+  ouvido: 'Ser ouvido(a) sem julgamento',
+  entender: 'Entender o que tá acontecendo comigo',
+  caminho: 'Um caminho pra sair disso',
+  desabafar: 'Só desabafar um pouco'
+};
+
+function bolha(texto, quem){
+  var d = document.createElement('div');
+  d.className = 'msg ' + quem;
+  d.innerHTML = texto;
+  chat.appendChild(d);
+  d.scrollIntoView({behavior:'smooth', block:'nearest'});
+  return d;
+}
+function digitando(cb){
+  var t = document.createElement('div');
+  t.className = 'typing'; t.innerHTML = '<i></i><i></i><i></i>';
+  chat.appendChild(t);
+  setTimeout(function(){ t.remove(); cb(); }, 750);
+}
+function opcoes(lista, aoTocar){
+  optsBox.innerHTML = '';
+  var box = document.createElement('div'); box.className = 'opts';
+  lista.forEach(function(item){
+    var b = document.createElement('button');
+    b.className = 'opt'; b.textContent = item.rot;
+    b.onclick = function(){
+      optsBox.innerHTML = '';
+      bolha(item.rot, 'me');
+      aoTocar(item);
+    };
+    box.appendChild(b);
+  });
+  optsBox.appendChild(box);
+}
+function passo(p){ prog.style.width = p + '%'; }
+
+function inicio(){
+  passo(8);
+  digitando(function(){
+    bolha('<b>Oi. Que bom que você veio.</b>Aqui você não precisa fingir que tá tudo bem. Me conta: o que você tá sentindo hoje?', 'bot');
+    opcoes(Object.keys(SENTIMENTOS).map(function(k){ return {k:k, rot:SENTIMENTOS[k].rot}; }), function(item){
+      estado.sentimento = item.k;
+      passo(30);
+      digitando(function(){
+        bolha(SENTIMENTOS[item.k].acolhe, 'bot');
+        setTimeout(function(){
+          digitando(function(){
+            bolha('E isso aparece mais <b>quando</b>?', 'bot');
+            opcoes(SENTIMENTOS[item.k].quando.map(function(q){ return {rot:q}; }), function(q){
+              estado.quando = q.rot;
+              passo(58);
+              digitando(function(){
+                bolha('Entendi. ' + q.rot.charAt(0).toLowerCase() + q.rot.slice(1) + ' — é justamente aí que a gente precisa olhar com calma.', 'bot');
+                setTimeout(function(){
+                  digitando(function(){
+                    bolha('Pra fechar nossa conversa de hoje: <b>o que você mais queria agora?</b>', 'bot');
+                    opcoes(Object.keys(QUER).map(function(k){ return {k:k, rot:QUER[k]}; }), function(qq){
+                      estado.quer = qq.k;
+                      passo(82);
+                      digitando(function(){ final(); });
+                    });
+                  });
+                }, 500);
+              });
+            });
+          });
+        }, 600);
+      });
+    });
+  });
+}
+
+function final(){
+  var s = SENTIMENTOS[estado.sentimento];
+  bolha('Obrigado por confiar isso a mim. Deixa eu te mostrar o que a nossa conversa desenhou:', 'bot');
+  var m = document.createElement('div');
+  m.className = 'mapa';
+  m.innerHTML =
+    '<div class="tag">Seu Mapa Emocional · primeira leitura</div>' +
+    '<h3>' + s.dim + ' é o que está mais vivo em você agora.</h3>' +
+    '<p>Você chegou sentindo <b style="color:#fff">' + s.rot.toLowerCase() + '</b>, isso aparece mais <b style="color:#fff">' + estado.quando.toLowerCase() + '</b> — e o que você busca é <b style="color:#fff">' + QUER[estado.quer].toLowerCase() + '</b>. Isso tem nome, tem história e tem caminho. Não é o seu jeito de ser: é um estado — e estado se trabalha.</p>' +
+    '<div class="dim"><div class="rot"><span>' + s.dim + '</span><span>mais viva</span></div><div class="barra"><i style="left:76%"></i></div></div>' +
+    '<div class="dim"><div class="rot"><span>Recurso interno</span><span>presente</span></div><div class="barra"><i style="left:34%"></i></div></div>' +
+    '<p style="margin-top:12px">Na consulta interativa completa, a gente aprofunda cada uma das 4 frentes do seu mapa — com leitura, orientações e o próximo passo do seu tamanho.</p>' +
+    '<a class="btn" href="https://cronosdh.com.br/mapa-emocional-inicial">Fazer meu Mapa Emocional completo · grátis</a>' +
+    '<a class="btn alt" href="https://cronosdh.com.br/consulta">Agendar uma consulta com o Kesler</a>';
+  chat.appendChild(m);
+  passo(100);
+  m.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+inicio();
+</script>
+</body>
+</html>

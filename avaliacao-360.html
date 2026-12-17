@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avaliação 360 — Pesquisa de Clima Organizacional | CronosDH</title>
+<meta name="description" content="A Avaliação 360 mede o clima da sua empresa em 75 itens, respondidos em ~5 minutos no celular, com anonimato blindado — e entrega a leitura: o que está saudável, o que está em atenção e o que fazer em 30, 60 e 90 dias. Teste grátis na sua empresa.">
+<style>
+:root{--petrol:#0A1F28;--petrol2:#04212B;--lime:#75FF50;--ink:#10222b;--mut:#5b707c;--line:#e4ecef;--card:#f6f9fa;--cream:#F5F0E6;--cream2:#EFE7D6;--gold:#C19A3D;--ctext:#14313E;--red:#d33;--amber:#dd9413;--green:#2c7a3f}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+.wrap{max-width:600px;margin:0 auto;padding:0 18px}
+img{max-width:100%;display:block}
+/* ===== faixa de topo fixa ===== */
+.topbar{position:sticky;top:0;z-index:60;background:var(--lime);color:var(--petrol2);display:flex;align-items:center;justify-content:center;gap:12px;padding:9px 12px;font-size:13.5px;font-weight:600;line-height:1.35;text-align:center;box-shadow:0 4px 14px rgba(4,33,43,.18)}
+.topbar b{font-weight:800}
+.topbar a{background:var(--petrol2);color:#fff;font-weight:800;font-size:12.5px;padding:6px 13px;border-radius:999px;text-decoration:none;white-space:nowrap}
+/* ===== header vivo ===== */
+.livebar{background:var(--petrol2);color:#cfe0e7;display:flex;justify-content:center;gap:8px 20px;flex-wrap:wrap;padding:9px 12px;font-size:12.5px;font-weight:600}
+.livebar b{color:var(--lime);font-weight:800}
+.livebar .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2ecc71;margin-right:5px;animation:pulse 1.5s infinite}
+.ticker{overflow:hidden;background:var(--petrol)}
+.ticker .track{display:flex;width:max-content;animation:tick 38s linear infinite;padding:7px 0}
+.ticker span{color:#cfe0e7;font-size:12px;font-weight:600;white-space:nowrap;padding:0 16px}
+.ticker span b{color:var(--lime)}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* ===== hero ===== */
+.hero{background:linear-gradient(180deg,var(--petrol),var(--petrol2));color:#fff;padding:28px 0 30px;text-align:center}
+.kicker{color:var(--lime);font-weight:700;letter-spacing:.14em;font-size:11.5px;text-transform:uppercase}
+.hero h1{font-size:31px;line-height:1.14;font-weight:800;margin:10px 0 9px}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.hero p{color:#cfe0e7;font-size:15.5px;line-height:1.5;max-width:480px;margin:0 auto}
+.hero p b{color:#fff}
+.cta{display:block;background:var(--lime);color:var(--petrol2);font-weight:800;font-size:16.5px;text-align:center;padding:15px 18px;border-radius:12px;text-decoration:none;margin:20px auto 0;max-width:470px;animation:pulse 2.6s ease-in-out infinite}
+.cta small{display:block;font-weight:600;font-size:12px;opacity:.75;margin-top:2px}
+.cta.dark{background:var(--petrol);color:#fff}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+.proofpill{display:inline-block;margin-top:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.28);color:#fff;padding:8px 15px;border-radius:999px;font-size:13.5px}
+.proofpill i{color:var(--lime);font-style:normal}
+/* ===== telas vivas (base do molde) ===== */
+.screen{position:relative;margin:22px 0 8px;padding:14px 6px 2px}
+.frame{background:var(--cream);border:1px solid #E3D9C4;border-radius:16px;box-shadow:0 16px 34px rgba(4,33,43,.16);padding:16px 16px 14px;color:var(--ctext)}
+.chip{position:absolute;z-index:3;background:var(--petrol);color:#fff;font-size:12px;font-weight:700;padding:7px 12px;border-radius:999px;box-shadow:0 8px 18px rgba(4,33,43,.3);animation:floaty 3.4s ease-in-out infinite}
+.chip.lime{background:var(--lime);color:var(--petrol2)}
+.chip.a{top:0;left:14px}.chip.b{bottom:-13px;right:12px;animation-delay:.8s}
+.fwrap{position:relative}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.screen figcaption,.casecap{text-align:center;color:var(--mut);font-size:13.5px;margin-top:12px;padding:0 8px;line-height:1.5}
+.hero .screen figcaption{color:#9db4be}
+/* ===== painel de clima (hero) ===== */
+.pn-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.pn-co{display:flex;align-items:center;gap:9px;text-align:left}
+.pn-logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(180deg,#f5a623 0 55%,#0A5C8C 55% 100%);color:#fff;font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+.pn-co b{font-size:14.5px;display:block;line-height:1.15}
+.pn-co span{font-size:11px;color:#7a6c4f;display:block}
+.pn-live{font-size:11px;font-weight:800;color:var(--green);background:#e5f5e9;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.pn-live i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#2ecc71;margin-right:5px;animation:pulse 1.5s infinite}
+.pn-gauge{display:flex;align-items:center;gap:16px;margin:16px 0 4px;text-align:left}
+.pn-big{font-size:56px;font-weight:800;line-height:1;color:var(--petrol)}
+.pn-big small{font-size:15px;font-weight:700;color:#7a6c4f;display:block;margin-top:3px;letter-spacing:.02em}
+.pn-zone{flex:1}
+.zonebar{position:relative;height:14px;border-radius:99px;background:linear-gradient(90deg,#e08a8a 0 50%,#f0c569 50% 70%,#7fc98a 70% 100%);margin-top:22px}
+.zonebar .mark{position:absolute;top:-9px;transform:translateX(-50%);font-size:15px;color:var(--petrol);transition:left 1s ease}
+.zonebar .mark::after{content:"";display:block;width:3px;height:15px;background:var(--petrol);margin:0 auto;border-radius:2px}
+.zonelab{display:flex;justify-content:space-between;font-size:10.5px;font-weight:700;color:#7a6c4f;margin-top:7px}
+.zonepill{display:inline-block;background:#fdf0dd;color:#9a6a0a;font-size:12px;font-weight:800;padding:6px 12px;border-radius:999px;margin-bottom:8px}
+.zonepill.g{background:#e5f5e9;color:var(--green)}
+.zonepill.r{background:#fdeaea;color:#a33}
+.pn-zone p{font-size:12.5px;line-height:1.5;color:var(--ctext)}
+.pn-stats{display:flex;gap:8px;margin:14px 0 4px}
+.pn-stats .box{flex:1;background:#fff;border:1px solid #E7DEC9;border-radius:11px;padding:9px 6px;text-align:center}
+.pn-stats .box b{display:block;font-size:17px}
+.pn-stats .box span{font-size:10.5px;color:#7a6c4f}
+.chart{position:relative;margin:18px 2px 0;padding-top:16px}
+.chart .line70{position:absolute;left:0;right:0;bottom:calc(30% + 21px);border-top:2px dashed var(--green);z-index:2}
+.chart .line70 span{position:absolute;right:0;top:-19px;font-size:10.5px;font-weight:800;color:var(--green);background:var(--cream);padding:0 4px}
+.cols{display:flex;align-items:flex-end;gap:6px;height:150px}
+.col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.col .val{font-size:11.5px;font-weight:800;margin-bottom:4px}
+.col .bar{width:100%;max-width:34px;border-radius:6px 6px 0 0;animation:colgrow 1.4s ease-out both}
+.col.r .bar{background:linear-gradient(180deg,#e08a8a,#d33)}.col.r .val{color:#a33}
+.col.a .bar{background:linear-gradient(180deg,#f0c569,#dd9413)}.col.a .val{color:#9a6a0a}
+.col.g .bar{background:linear-gradient(180deg,#7fc98a,#2c7a3f)}.col.g .val{color:var(--green)}
+.col .nm{font-size:9.5px;color:#7a6c4f;margin-top:6px;text-align:center;line-height:1.2;height:21px;overflow-wrap:anywhere;max-width:100%}
+@keyframes colgrow{from{height:0}}
+@supports (animation-timeline: view()){
+.col .bar{animation-timeline:view();animation-range:entry 0% entry 75%}
+}
+/* ===== secoes ===== */
+section{padding:30px 0 2px}
+h2{font-size:24px;font-weight:800;line-height:1.2;text-align:center;color:var(--petrol)}
+.sub{text-align:center;color:var(--mut);font-size:14.5px;margin:7px auto 0;max-width:460px;line-height:1.5}
+.pains{margin-top:16px;display:grid;gap:9px}
+.pain{display:flex;gap:11px;align-items:flex-start;background:#fdf3f3;border:1px solid #f3d9d9;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.45}
+.pain .x{color:var(--red);font-weight:800}
+/* passos com telas */
+.stepblock{margin-top:22px}
+.stephead{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.stephead .n{background:var(--lime);color:var(--petrol2);font-weight:800;width:33px;height:33px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:0 0 33px}
+.stephead b{color:var(--petrol);font-size:16px;display:block}
+.stephead p{color:var(--mut);font-size:13.5px;line-height:1.5}
+.msgcard{background:#fff;border:1px solid #E7DEC9;border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.55;color:var(--ctext)}
+.msgcard .lnk{display:inline-block;margin-top:8px;background:#eef4f6;border:1px solid #d7e3e8;color:var(--petrol);font-weight:700;font-size:12.5px;padding:6px 11px;border-radius:8px;word-break:break-all}
+.chanrow{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.chan{font-size:11.5px;font-weight:700;background:var(--cream2);color:var(--ctext);padding:6px 11px;border-radius:999px}
+.qrrow{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid #E7DEC9;border-radius:12px;padding:12px 14px;margin-top:10px}
+.qrbox{flex:0 0 96px;width:96px;height:96px;background:#fff;border:1.5px solid #E7DEC9;border-radius:10px;padding:7px}
+.qrbox svg{width:100%;height:100%;display:block}
+.qrrow p{font-size:13px;line-height:1.5;color:var(--ctext)}
+.plan{display:grid;gap:9px;margin-top:4px}
+.planrow{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #E7DEC9;border-radius:11px;padding:11px 13px}
+.planrow .d{flex:0 0 64px;background:var(--petrol);color:var(--lime);font-weight:800;font-size:12.5px;text-align:center;padding:7px 4px;border-radius:9px;line-height:1.25}
+.planrow p{font-size:13.5px;line-height:1.5;color:var(--ctext)}
+.planrow p b{color:var(--petrol)}
+/* ===== QUIZ ANIMADO ===== */
+.qz-sec{margin:30px 0 6px}
+.qz-h{font-size:24px;line-height:1.2;font-weight:800;color:var(--petrol);text-align:center}
+.qz-sub{text-align:center;color:var(--mut);font-size:15px;line-height:1.5;max-width:460px;margin:8px auto 16px}
+.qz-phone{max-width:400px;margin:0 auto;background:#fff;border:2.5px solid var(--petrol);border-radius:30px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.18);color:var(--ctext)}
+.qz-brand{background:#fff;border-bottom:1px solid var(--line);padding:12px 16px 10px;display:flex;align-items:center;gap:10px}
+.qz-brand .pn-logo{width:38px;height:38px;font-size:19px;border-radius:10px}
+.qz-brand b{display:block;font-size:14.5px;line-height:1.15;color:var(--ink)}
+.qz-brand span{display:block;font-size:11.5px;color:var(--mut)}
+.qz-anon{margin-left:auto;font-size:10.5px;font-weight:800;color:var(--green);background:#e5f5e9;padding:5px 9px;border-radius:999px;white-space:nowrap}
+.qz-prog{height:6px;background:#eef2f3}
+.qz-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--lime));border-radius:99px;transition:width .5s ease}
+.qz-count{font-size:11px;font-weight:700;color:#8a97a0;letter-spacing:.05em;padding:10px 18px 0;text-transform:uppercase}
+.qz-stage{padding:6px 18px 16px;min-height:308px;display:flex;flex-direction:column}
+.qz-step{display:flex;flex-direction:column}
+.qz-phone.live .qz-step{display:none}
+.qz-phone.live .qz-step.on{display:flex}
+.qz-step.in{animation:qzfly .45s ease both}
+.qz-step.out{animation:qzout .3s ease both}
+@keyframes qzfly{from{opacity:0;transform:translateX(52px)}to{opacity:1;transform:translateX(0)}}
+@keyframes qzout{from{opacity:1;transform:translateX(0)}to{opacity:0;transform:translateX(-40px)}}
+.qz-dim{font-size:11.5px;font-weight:800;letter-spacing:.09em;color:var(--gold);text-transform:uppercase;margin:8px 0 5px}
+.qz-q{font-size:17.5px;font-weight:700;line-height:1.4;color:var(--ink)}
+.qz-faces{display:flex;justify-content:space-between;gap:5px;margin-top:18px}
+.qz-face{appearance:none;-webkit-appearance:none;background:#fff;border:2px solid var(--line);border-radius:14px;padding:9px 2px 7px;flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;font:inherit;-webkit-tap-highlight-color:transparent;transition:border-color .15s,background .15s}
+.qz-face .fc{font-size:29px;line-height:1.15;display:block}
+.qz-face small{font-size:8.8px;font-weight:600;color:var(--mut);line-height:1.15;text-align:center}
+.qz-face:active{transform:scale(.96)}
+.qz-faces.done .qz-face{opacity:.4;pointer-events:none}
+.qz-faces.done .qz-face.sel{opacity:1;border-color:var(--gold);background:#FBF4DF;animation:qzpop .45s ease}
+.qz-faces.done .qz-face.sel .fc{animation:qzbounce .5s ease}
+@keyframes qzpop{0%{transform:scale(1)}40%{transform:scale(1.1)}100%{transform:scale(1)}}
+@keyframes qzbounce{0%{transform:translateY(0)}35%{transform:translateY(-7px) scale(1.15)}100%{transform:translateY(0)}}
+.qz-skip{margin:14px auto 0;background:none;border:none;font:inherit;font-size:12.5px;color:var(--mut);text-decoration:underline;cursor:pointer;padding:6px}
+.qz-foot{border-top:1px solid var(--line);padding:10px 16px 13px;font-size:11.5px;color:var(--mut);text-align:center;line-height:1.45}
+/* resultado do quiz */
+.qz-res{text-align:center}
+.qz-resnum{font-size:52px;font-weight:800;line-height:1;color:var(--petrol);margin-top:6px}
+.qz-resnum small{display:block;font-size:12.5px;font-weight:700;color:#8a97a0;margin-top:4px;letter-spacing:.03em}
+.qz-thermo{position:relative;margin:30px 4px 0}
+.qz-thermo .track{height:16px;border-radius:99px;background:linear-gradient(90deg,#e08a8a 0 50%,#f0c569 50% 70%,#7fc98a 70% 100%)}
+.qz-thermo .mark{position:absolute;top:-24px;transform:translateX(-50%);transition:left .9s cubic-bezier(.2,.8,.25,1);font-size:19px;color:var(--petrol)}
+.qz-thermo .mark::after{content:"";display:block;width:3.5px;height:17px;background:var(--petrol);margin:1px auto 0;border-radius:2px}
+.qz-thermo .lab{display:flex;justify-content:space-between;font-size:10.5px;font-weight:700;color:#8a97a0;margin-top:7px}
+.qz-band{display:inline-block;font-size:12.5px;font-weight:800;padding:6px 13px;border-radius:999px;margin-top:14px}
+.qz-band.r{background:#fdeaea;color:#a33}.qz-band.a{background:#fdf0dd;color:#9a6a0a}.qz-band.g{background:#e5f5e9;color:var(--green)}
+.qz-restxt{font-size:14.5px;line-height:1.55;color:var(--ctext);margin-top:11px;text-align:left}
+.qz-restxt b{color:var(--petrol)}
+.qz-weak{font-size:13px;line-height:1.5;background:var(--card);border:1px dashed var(--gold);border-radius:11px;padding:10px 12px;margin-top:11px;text-align:left;color:var(--ctext)}
+.qz-note{font-size:14px;color:var(--ctext);background:#fff;border:1.5px solid var(--petrol);border-radius:12px;padding:11px 13px;line-height:1.5;margin-top:12px;text-align:left}
+.qz-note b{color:var(--petrol)}
+.qz-cta{display:block;text-align:center;background:var(--petrol);color:#fff;font-weight:800;font-size:16px;padding:14px;border-radius:13px;text-decoration:none;margin-top:13px;line-height:1.3}
+.qz-cta small{display:block;font-weight:600;font-size:12px;opacity:.85;margin-top:3px}
+.qz-restart{display:none;margin:10px auto 0;background:none;border:none;color:var(--mut);font:inherit;font-size:13.5px;text-decoration:underline;cursor:pointer}
+.qz-phone.live .qz-restart{display:block}
+/* ===== marca da empresa ===== */
+.brandmock{max-width:400px;margin:20px auto 0;background:#fff;border:2.5px solid var(--petrol);border-radius:30px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.16);color:var(--ctext)}
+.brandmock .qz-stage{min-height:0;padding-bottom:8px}
+.brandmock .qz-faces{pointer-events:none;margin-top:14px}
+.brandmock .lic{border-top:1px dashed #D9C48F;background:var(--cream);padding:10px 16px 13px;font-size:11.5px;color:#7a6c4f;text-align:center;line-height:1.5}
+.brandmock .lic b{color:var(--petrol)}
+.checks{margin:16px auto 0;max-width:470px;display:grid;gap:9px}
+.check{display:flex;gap:11px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.45}
+.check .ck{color:#2c7a3f;font-weight:800}
+.check b{color:var(--petrol)}
+/* ===== NR-1 ===== */
+.nr1{background:linear-gradient(180deg,var(--petrol),var(--petrol2));border-radius:18px;padding:26px 20px;margin-top:22px;color:#fff;text-align:center}
+.nr1 .k{color:var(--lime);font-weight:700;letter-spacing:.14em;font-size:11.5px;text-transform:uppercase}
+.nr1 h3{font-size:24px;font-weight:800;line-height:1.25;margin:9px 0 10px}
+.nr1 h3 em{font-style:normal;color:var(--lime)}
+.nr1 p{color:#cfe0e7;font-size:14.5px;line-height:1.6;max-width:450px;margin:0 auto}
+.nr1 p b{color:#fff}
+/* ===== anonimato ===== */
+.vaults{display:grid;gap:10px;margin-top:18px}
+.vault{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 16px}
+.vault .ic{font-size:21px}
+.vault b{display:block;font-size:15.5px;color:var(--petrol);margin:5px 0 3px}
+.vault p{color:var(--mut);font-size:13.5px;line-height:1.55}
+/* ===== fecho ===== */
+.fecho{background:var(--petrol);color:#fff;border-radius:18px;padding:26px 20px;margin-top:22px;text-align:center}
+.fecho h3{font-size:23px;font-weight:800;line-height:1.25}
+.fecho h3 em{font-style:normal;color:var(--lime)}
+.fecho p{color:#cfe0e7;font-size:14.5px;line-height:1.55;max-width:430px;margin:9px auto 0}
+footer{padding:34px 0 104px;text-align:center}
+footer .brand{font-weight:800;letter-spacing:.2em;color:var(--petrol)}
+footer p{color:var(--mut);font-size:12.5px;margin-top:5px}
+footer p a.xhome{color:var(--petrol);font-weight:700;text-decoration:none;border-bottom:2px solid var(--lime)}
+.xlinks{margin:2px 0 26px;text-align:center}
+.xlinks h3{margin:0 0 6px;font-size:15px;font-weight:800;color:var(--petrol)}
+.xlinks .xsub{margin:0 0 12px;font-size:12.5px;color:var(--mut);line-height:1.45}
+.xpills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.xpill{display:inline-block;padding:9px 13px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--petrol);font-size:13px;font-weight:600;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.xpill:active{background:var(--cream2)}
+.xlinks .xall{margin:14px 0 0;font-size:13px;color:var(--mut)}
+.xlinks .xall a{color:var(--petrol);font-weight:700;text-decoration:none;border-bottom:2px solid var(--lime)}
+/* ===== bolha flutuante ===== */
+.bubble{position:fixed;right:14px;bottom:14px;z-index:70;background:var(--petrol);color:#fff;font-size:13.5px;font-weight:700;padding:12px 16px;border-radius:999px;text-decoration:none;box-shadow:0 12px 28px rgba(4,33,43,.35);max-width:calc(100vw - 28px);line-height:1.3;animation:floaty 3.4s ease-in-out infinite}
+.bubble b{color:var(--lime);font-weight:800}
+.bubble::after{content:"";position:absolute;right:24px;bottom:-6px;border:7px solid transparent;border-top-color:var(--petrol);border-right-color:var(--petrol)}
+@media (prefers-reduced-motion: reduce){
+.ticker .track,.chip,.cta,.col .bar{animation:none}
+.qz-step.in,.qz-step.out{animation:none}
+}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="topbar"><span><b>Teste grátis</b> na sua empresa · sem compromisso</span><a href="https://cronosdh.com.br/empresas">Testar grátis →</a></div>
+<div class="livebar"><span><span class="dot"></span><b>75</b> itens</span><span><b>~5 min</b> por pessoa</span><span><b>100%</b> anônimo</span></div>
+<div class="ticker"><div class="track">
+<span>15 dimensões medidas: <b>Liderança</b></span><span>·</span>
+<span><b>Comunicação</b></span><span>·</span>
+<span><b>Reconhecimento</b></span><span>·</span>
+<span><b>Confiança</b></span><span>·</span>
+<span><b>Relacionamento</b></span><span>·</span>
+<span><b>Saúde e bem-estar</b></span><span>·</span>
+<span><b>Segurança psicológica</b></span><span>·</span>
+<span><b>Engajamento</b></span><span>·</span>
+<span><b>Retenção</b></span><span>·</span>
+<span>15 dimensões medidas: <b>Liderança</b></span><span>·</span>
+<span><b>Comunicação</b></span><span>·</span>
+<span><b>Reconhecimento</b></span><span>·</span>
+<span><b>Confiança</b></span><span>·</span>
+<span><b>Relacionamento</b></span><span>·</span>
+<span><b>Saúde e bem-estar</b></span><span>·</span>
+<span><b>Segurança psicológica</b></span><span>·</span>
+<span><b>Engajamento</b></span><span>·</span>
+<span><b>Retenção</b></span><span>·</span>
+</div></div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Avaliação 360 · Pesquisa de Clima Organizacional · CronosDH</div>
+    <h1>Você não precisa de outro questionário. Precisa saber <em>onde a sua empresa está adoecendo</em>.</h1>
+    <p>A Avaliação 360 mede o clima em <b>75 itens</b>, respondidos em <b>~5 minutos</b> no celular — e entrega a <b>leitura</b>: o que está saudável, o que está em atenção e o que fazer nos próximos <b>30, 60 e 90 dias</b>. É esta tela que abre pra você:</p>
+
+    <figure class="screen">
+      <span class="chip a">o painel que a gestão lê</span>
+      <div class="fwrap"><span class="chip b lime">leitura, não dado solto</span>
+      <div class="frame">
+        <div class="pn-head">
+          <div class="pn-co"><span class="pn-logo">H</span><div><b>Horizonte Transportes</b><span>Painel de Clima · empresa de demonstração</span></div></div>
+          <span class="pn-live"><i></i>atualizando</span>
+        </div>
+        <div class="pn-gauge">
+          <div class="pn-big">56,6<small>ÍNDICE DE CLIMA</small></div>
+          <div class="pn-zone">
+            <span class="zonepill">Zona de alerta</span>
+            <div class="zonebar"><span class="mark" style="left:56.6%">▼</span></div>
+            <div class="zonelab"><span>0 · crítico</span><span>70 · saudável</span><span>100</span></div>
+          </div>
+        </div>
+        <p style="font-size:12.5px;line-height:1.5;color:var(--ctext);text-align:left">A empresa não está quebrada — mas <b>Saúde (39)</b> e <b>Reconhecimento (44)</b> estão puxando o índice pra baixo. É ali que a rotatividade nasce.</p>
+        <div class="pn-stats">
+          <div class="box"><b>39</b><span>respostas</span></div>
+          <div class="box"><b>81%</b><span>de participação</span></div>
+          <div class="box"><b>15</b><span>eNPS</span></div>
+        </div>
+        <div class="chart">
+          <div class="line70"><span>saudável ≥ 70</span></div>
+          <div class="cols">
+            <div class="col a"><span class="val">62</span><div class="bar" style="height:62%"></div><span class="nm">Liderança</span></div>
+            <div class="col r"><span class="val">48</span><div class="bar" style="height:48%"></div><span class="nm">Comunicação</span></div>
+            <div class="col a"><span class="val">66</span><div class="bar" style="height:66%"></div><span class="nm">Relaciona­mento</span></div>
+            <div class="col r"><span class="val">44</span><div class="bar" style="height:44%"></div><span class="nm">Reconhe­cimento</span></div>
+            <div class="col a"><span class="val">58</span><div class="bar" style="height:58%"></div><span class="nm">Confiança</span></div>
+            <div class="col g"><span class="val">71</span><div class="bar" style="height:71%"></div><span class="nm">Estrutura</span></div>
+            <div class="col r"><span class="val">39</span><div class="bar" style="height:39%"></div><span class="nm">Saúde</span></div>
+            <div class="col a"><span class="val">55</span><div class="bar" style="height:55%"></div><span class="nm">Engaja­mento</span></div>
+          </div>
+        </div>
+      </div></div>
+      <figcaption style="margin-top:24px">Cada coluna é uma dimensão. A linha tracejada é o ponto do saudável: o que ficou abaixo dela é onde a gestão age primeiro.</figcaption>
+    </figure>
+
+    <a class="cta" href="https://cronosdh.com.br/empresas">Testar grátis na minha empresa<small>sem compromisso · a demonstração roda com os seus dados</small></a>
+    <div class="proofpill"><i>●</i> Painel acima: <b>empresa fictícia</b> de demonstração — os números da sua são só seus</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section class="qz-sec">
+    <h2 class="qz-h">Responda como a sua equipe responderia</h2>
+    <p class="qz-sub">Formulário feio ninguém responde — e é por isso que esta pesquisa não é um formulário. É assim, com carinhas e um toque por pergunta, que ela chega no celular de cada pessoa. Teste 5 itens agora:</p>
+
+    <div class="qz-phone" data-qz>
+      <div class="qz-brand">
+        <span class="pn-logo">H</span>
+        <div><b>Horizonte Transportes</b><span>Pesquisa de Clima · Avaliação 360</span></div>
+        <span class="qz-anon">🔒 anônima</span>
+      </div>
+      <div class="qz-prog"><i data-bar></i></div>
+      <div class="qz-count" data-count>Pergunta 1 de 5 · demonstração</div>
+      <div class="qz-stage">
+
+        <div class="qz-step" data-step>
+          <div class="qz-dim">Sua liderança</div>
+          <p class="qz-q">Meu líder me dá retorno sobre o meu trabalho: eu sei quando estou indo bem e quando preciso corrigir a rota.</p>
+          <div class="qz-faces" data-faces>
+            <button type="button" class="qz-face" data-v="0" data-dim="Liderança"><span class="fc">😖</span><small>Discordo totalmente</small></button>
+            <button type="button" class="qz-face" data-v="25" data-dim="Liderança"><span class="fc">🙁</span><small>Discordo</small></button>
+            <button type="button" class="qz-face" data-v="50" data-dim="Liderança"><span class="fc">😐</span><small>Neutro</small></button>
+            <button type="button" class="qz-face" data-v="75" data-dim="Liderança"><span class="fc">🙂</span><small>Concordo</small></button>
+            <button type="button" class="qz-face" data-v="100" data-dim="Liderança"><span class="fc">😄</span><small>Concordo totalmente</small></button>
+          </div>
+          <button type="button" class="qz-skip" data-skip>Não sei avaliar</button>
+        </div>
+
+        <div class="qz-step" data-step>
+          <div class="qz-dim">Comunicação</div>
+          <p class="qz-q">As informações importantes chegam até mim antes de virarem boato no corredor.</p>
+          <div class="qz-faces" data-faces>
+            <button type="button" class="qz-face" data-v="0" data-dim="Comunicação"><span class="fc">😖</span><small>Discordo totalmente</small></button>
+            <button type="button" class="qz-face" data-v="25" data-dim="Comunicação"><span class="fc">🙁</span><small>Discordo</small></button>
+            <button type="button" class="qz-face" data-v="50" data-dim="Comunicação"><span class="fc">😐</span><small>Neutro</small></button>
+            <button type="button" class="qz-face" data-v="75" data-dim="Comunicação"><span class="fc">🙂</span><small>Concordo</small></button>
+            <button type="button" class="qz-face" data-v="100" data-dim="Comunicação"><span class="fc">😄</span><small>Concordo totalmente</small></button>
+          </div>
+          <button type="button" class="qz-skip" data-skip>Não sei avaliar</button>
+        </div>
+
+        <div class="qz-step" data-step>
+          <div class="qz-dim">Reconhecimento</div>
+          <p class="qz-q">Quando eu faço um bom trabalho, isso é percebido e reconhecido por aqui.</p>
+          <div class="qz-faces" data-faces>
+            <button type="button" class="qz-face" data-v="0" data-dim="Reconhecimento"><span class="fc">😖</span><small>Discordo totalmente</small></button>
+            <button type="button" class="qz-face" data-v="25" data-dim="Reconhecimento"><span class="fc">🙁</span><small>Discordo</small></button>
+            <button type="button" class="qz-face" data-v="50" data-dim="Reconhecimento"><span class="fc">😐</span><small>Neutro</small></button>
+            <button type="button" class="qz-face" data-v="75" data-dim="Reconhecimento"><span class="fc">🙂</span><small>Concordo</small></button>
+            <button type="button" class="qz-face" data-v="100" data-dim="Reconhecimento"><span class="fc">😄</span><small>Concordo totalmente</small></button>
+          </div>
+          <button type="button" class="qz-skip" data-skip>Não sei avaliar</button>
+        </div>
+
+        <div class="qz-step" data-step>
+          <div class="qz-dim">Segurança para opinar</div>
+          <p class="qz-q">Consigo discordar numa reunião sem medo de ser punido ou virar piada.</p>
+          <div class="qz-faces" data-faces>
+            <button type="button" class="qz-face" data-v="0" data-dim="Segurança psicológica"><span class="fc">😖</span><small>Discordo totalmente</small></button>
+            <button type="button" class="qz-face" data-v="25" data-dim="Segurança psicológica"><span class="fc">🙁</span><small>Discordo</small></button>
+            <button type="button" class="qz-face" data-v="50" data-dim="Segurança psicológica"><span class="fc">😐</span><small>Neutro</small></button>
+            <button type="button" class="qz-face" data-v="75" data-dim="Segurança psicológica"><span class="fc">🙂</span><small>Concordo</small></button>
+            <button type="button" class="qz-face" data-v="100" data-dim="Segurança psicológica"><span class="fc">😄</span><small>Concordo totalmente</small></button>
+          </div>
+          <button type="button" class="qz-skip" data-skip>Não sei avaliar</button>
+        </div>
+
+        <div class="qz-step" data-step>
+          <div class="qz-dim">Sua saúde</div>
+          <p class="qz-q">Consigo desligar do trabalho quando o expediente acaba — ele não invade meu sono nem meu descanso.</p>
+          <div class="qz-faces" data-faces>
+            <button type="button" class="qz-face" data-v="0" data-dim="Saúde"><span class="fc">😖</span><small>Discordo totalmente</small></button>
+            <button type="button" class="qz-face" data-v="25" data-dim="Saúde"><span class="fc">🙁</span><small>Discordo</small></button>
+            <button type="button" class="qz-face" data-v="50" data-dim="Saúde"><span class="fc">😐</span><small>Neutro</small></button>
+            <button type="button" class="qz-face" data-v="75" data-dim="Saúde"><span class="fc">🙂</span><small>Concordo</small></button>
+            <button type="button" class="qz-face" data-v="100" data-dim="Saúde"><span class="fc">😄</span><small>Concordo totalmente</small></button>
+          </div>
+          <button type="button" class="qz-skip" data-skip>Não sei avaliar</button>
+        </div>
+
+        <div class="qz-step" data-step data-result>
+          <div class="qz-res">
+            <div class="qz-dim" style="text-align:center">A sua palhinha de clima</div>
+            <div class="qz-resnum"><span data-resnum>–</span><small>SE A SUA EQUIPE RESPONDESSE COMO VOCÊ</small></div>
+            <div class="qz-thermo">
+              <span class="mark" data-resmark style="left:0%">▼</span>
+              <div class="track"></div>
+              <div class="lab"><span>0 · crítico</span><span>70 · saudável</span><span>100</span></div>
+            </div>
+            <span class="qz-band a" data-resband>Calculando…</span>
+            <p class="qz-restxt" data-restxt></p>
+            <div class="qz-weak" data-resweak style="display:none"></div>
+            <div class="qz-note">Na sua empresa são <b>75 itens assim, em ~5 minutos</b> por pessoa — e a tela abre com <b>a logo dela</b>. O painel monta a leitura sozinho: índice, dimensões e os próximos 30, 60 e 90 dias.</div>
+            <a class="qz-cta" href="https://cronosdh.com.br/empresas">Testar grátis na minha empresa<small>sem compromisso</small></a>
+            <button type="button" class="qz-restart" data-restart>↺ responder de novo</button>
+          </div>
+        </div>
+
+      </div>
+      <div class="qz-foot">🔒 Demonstração: nada é enviado. Na pesquisa real, a resposta é <b>100% anônima</b> — ninguém sabe quem respondeu o quê.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>A pesquisa chega com a cara da sua empresa</h2>
+    <p class="sub">Ninguém responde "mais um formulário de uma plataforma qualquer". A sua equipe abre a pesquisa e vê a empresa dela — a sua logo no topo de cada tela.</p>
+
+    <div class="brandmock">
+      <div class="qz-brand">
+        <span class="pn-logo">H</span>
+        <div><b>Horizonte Transportes</b><span>Pesquisa de Clima · Avaliação 360</span></div>
+        <span class="qz-anon">🔒 anônima</span>
+      </div>
+      <div class="qz-prog"><i style="width:40%"></i></div>
+      <div class="qz-count">Bloco 6 de 15 · Sua liderança</div>
+      <div class="qz-stage">
+        <p class="qz-q" style="margin-top:8px">Recebo do meu líder as orientações de que preciso pra fazer bem o meu trabalho.</p>
+        <div class="qz-faces">
+          <span class="qz-face"><span class="fc">😖</span><small>Discordo totalmente</small></span>
+          <span class="qz-face"><span class="fc">🙁</span><small>Discordo</small></span>
+          <span class="qz-face"><span class="fc">😐</span><small>Neutro</small></span>
+          <span class="qz-face" style="border-color:var(--gold);background:#FBF4DF"><span class="fc">🙂</span><small>Concordo</small></span>
+          <span class="qz-face"><span class="fc">😄</span><small>Concordo totalmente</small></span>
+        </div>
+      </div>
+      <div class="lic">Tecnologia <b>licenciada pela CronosDH</b> · a marca que a sua equipe vê é a da sua empresa</div>
+    </div>
+
+    <div class="checks">
+      <div class="check"><span class="ck">✓</span><span><b>Sua logo, suas cores de abertura</b> — o link chega como uma pesquisa da empresa, não de um fornecedor desconhecido. Confiança sobe, participação sobe.</span></div>
+      <div class="check"><span class="ck">✓</span><span><b>O painel também é seu:</b> a leitura abre com a identidade da empresa, pronta pra apresentar na reunião de gestão.</span></div>
+      <div class="check"><span class="ck">✓</span><span><b>No rodapé, discreto:</b> "Produto licenciado pela CronosDH" — a tecnologia é nossa, o protagonismo é da sua empresa.</span></div>
+    </div>
+    <a class="cta dark" href="https://cronosdh.com.br/empresas">Quero a pesquisa com a minha marca<small>teste grátis · sem compromisso</small></a>
+  </section>
+
+  <section>
+    <h2>O que ninguém conta</h2>
+    <p class="sub">Medir o clima não é difícil. Difícil é o que acontece — ou deixa de acontecer — quando a empresa mede do jeito errado.</p>
+    <div class="pains">
+      <div class="pain"><span class="x">✕</span><span><b>Clima medido no achismo:</b> a gestão "acha" que está tudo bem — até o pedido de demissão de quem ela não podia perder chegar.</span></div>
+      <div class="pain"><span class="x">✕</span><span><b>Formulário feio e longo que ninguém responde:</b> 12 respostas num quadro de 200, e o RH chama aquilo de "amostra".</span></div>
+      <div class="pain"><span class="x">✕</span><span><b>Relatório que não vira decisão:</b> um PDF de 40 páginas que ninguém abre na reunião — dado sem leitura, leitura sem próximo passo.</span></div>
+      <div class="pain"><span class="x">✕</span><span><b>Medo de identificar quem respondeu:</b> sem anonimato de verdade, a equipe responde o que a chefia quer ouvir — e a pesquisa mede o medo, não o clima.</span></div>
+      <div class="pain"><span class="x">✕</span><span><b>NR-1 cobrando riscos psicossociais</b> e a empresa sem um único dado organizado pra mostrar o que está fazendo a respeito.</span></div>
+      <div class="pain"><span class="x">✕</span><span><b>Consultoria de clima cara e demorada:</b> quando o relatório finalmente chega, o problema já virou afastamento, processo ou demissão em massa.</span></div>
+    </div>
+    <a class="cta dark" href="https://cronosdh.com.br/empresas">Quero medir de verdade<small>teste grátis na sua empresa</small></a>
+  </section>
+
+  <section>
+    <h2>Como funciona</h2>
+    <p class="sub">Um link. A equipe responde no celular. O painel entrega a leitura — com decisão, não só com número.</p>
+
+    <div class="stepblock">
+      <div class="stephead"><div class="n">1</div><div><b>Um link único + QR code da sua empresa</b><p>Você cadastra a empresa e recebe um link só, reutilizável, com a sua logo. Espalha onde a equipe está: o resto é com a gente.</p></div></div>
+      <div class="frame">
+        <div class="msgcard">📋 <b>Pesquisa de Clima — Horizonte Transportes</b><br>Sua opinião é anônima e leva ~5 minutos. Toque no link ou aponte a câmera pro QR:<span class="lnk">cronosdh.com.br/pesquisa-de-clima?empresa=horizonte</span></div>
+        <div class="qrrow">
+          <div class="qrbox"><svg width="29" height="29" class="segno" viewBox="0 0 29 29" aria-label="QR code da pesquisa"><path class="qrline" stroke="#0a1f28" d="M0 0.5h7m2 0h1m1 0h3m1 0h3m4 0h7m-29 1h1m5 0h1m3 0h2m2 0h1m2 0h1m1 0h2m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h2m1 0h2m1 0h2m3 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1m3 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h4m4 0h1m1 0h1m3 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h1m2 0h1m3 0h6m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-20 1h3m1 0h1m1 0h3m1 0h1m-19 1h1m2 0h1m1 0h1m1 0h2m3 0h5m1 0h1m1 0h1m1 0h2m1 0h1m-27 1h3m2 0h1m1 0h1m4 0h1m1 0h1m1 0h3m2 0h8m-29 1h4m2 0h3m1 0h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h4m1 0h1m-29 1h4m1 0h1m5 0h1m1 0h1m1 0h1m1 0h1m2 0h2m1 0h1m1 0h1m1 0h2m-27 1h2m1 0h4m2 0h3m2 0h2m5 0h1m1 0h1m2 0h1m-29 1h1m2 0h1m4 0h3m1 0h5m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m-29 1h2m1 0h1m1 0h2m5 0h1m1 0h5m1 0h3m1 0h1m3 0h1m-29 1h2m2 0h2m2 0h1m1 0h1m2 0h1m1 0h5m1 0h1m1 0h1m1 0h1m1 0h1m-26 1h1m1 0h1m1 0h7m1 0h2m1 0h1m1 0h2m6 0h2m-29 1h1m4 0h1m1 0h1m1 0h2m1 0h1m4 0h1m4 0h3m3 0h1m-27 1h2m1 0h2m1 0h2m3 0h3m2 0h1m1 0h1m2 0h4m1 0h1m-27 1h1m2 0h1m5 0h1m1 0h1m2 0h3m1 0h1m3 0h2m1 0h2m-29 1h2m2 0h1m1 0h4m3 0h2m2 0h1m1 0h7m-18 1h2m2 0h1m2 0h2m2 0h2m3 0h1m1 0h1m1 0h1m-29 1h7m2 0h1m5 0h2m2 0h2m1 0h1m1 0h1m2 0h2m-29 1h1m5 0h1m2 0h1m1 0h1m2 0h2m1 0h4m3 0h2m1 0h2m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h3m2 0h2m1 0h6m3 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m1 0h5m1 0h1m4 0h1m4 0h1m-29 1h1m1 0h3m1 0h1m5 0h2m1 0h1m3 0h3m3 0h1m1 0h2m-29 1h1m5 0h1m1 0h1m2 0h2m2 0h4m1 0h1m2 0h1m3 0h2m-29 1h7m2 0h1m1 0h1m2 0h1m2 0h1m2 0h3m1 0h2m1 0h1"/></svg></div>
+          <p><b>O QR vai pro mural, pro refeitório, pro crachá.</b> Quem não tem e-mail corporativo responde igual: aponta a câmera e entra. O link não expira por pessoa — cada resposta nova soma no painel.</p>
+        </div>
+        <div class="chanrow"><span class="chan">WhatsApp</span><span class="chan">E-mail</span><span class="chan">Mural / QR impresso</span><span class="chan">Intranet</span></div>
+      </div>
+    </div>
+
+    <div class="stepblock">
+      <div class="stephead"><div class="n">2</div><div><b>A equipe responde no celular, em ~5 minutos</b><p>75 itens em 15 blocos, um toque por pergunta, com as carinhas que você testou aqui em cima. Sem nome, sem cadastro, sem departamento — anonimato de verdade.</p></div></div>
+      <div class="brandmock" style="margin-top:0">
+        <div class="qz-brand">
+          <span class="pn-logo">H</span>
+          <div><b>Horizonte Transportes</b><span>Pesquisa de Clima · Avaliação 360</span></div>
+          <span class="qz-anon">🔒 anônima</span>
+        </div>
+        <div class="qz-prog"><i style="width:73%"></i></div>
+        <div class="qz-count">Bloco 11 de 15 · Comunicação</div>
+        <div class="qz-stage">
+          <p class="qz-q" style="margin-top:8px">As informações oficiais da empresa chegam até mim com clareza.</p>
+          <div class="qz-faces">
+            <span class="qz-face"><span class="fc">😖</span><small>Discordo totalmente</small></span>
+            <span class="qz-face"><span class="fc">🙁</span><small>Discordo</small></span>
+            <span class="qz-face"><span class="fc">😐</span><small>Neutro</small></span>
+            <span class="qz-face"><span class="fc">🙂</span><small>Concordo</small></span>
+            <span class="qz-face" style="border-color:var(--gold);background:#FBF4DF"><span class="fc">😄</span><small>Concordo totalmente</small></span>
+          </div>
+        </div>
+        <div class="lic">Tecnologia <b>licenciada pela CronosDH</b> · resposta anônima, sem identificação</div>
+      </div>
+    </div>
+
+    <div class="stepblock">
+      <div class="stephead"><div class="n">3</div><div><b>O painel entrega a leitura — e o plano</b><p>Índice geral, dimensões acima e abaixo da linha do saudável, bloco de riscos e eNPS. E a leitura já sai traduzida em decisão:</p></div></div>
+      <div class="plan">
+        <div class="planrow"><span class="d">30<br>dias</span><p><b>Atacar o que está em atenção.</b> Na demonstração: Saúde (39) e Reconhecimento (44) — conversa estruturada com as lideranças dessas frentes e ajuste imediato de rota.</p></div>
+        <div class="planrow"><span class="d">60<br>dias</span><p><b>Plano por dimensão com os gestores.</b> Cada dimensão abaixo de 70 ganha dono, ação e prazo — o painel acompanha a participação e a evolução.</p></div>
+        <div class="planrow"><span class="d">90<br>dias</span><p><b>Remedir e comparar.</b> Nova rodada enxuta nas dimensões críticas: o índice andou? A leitura mostra, sem achismo.</p></div>
+      </div>
+    </div>
+    <a class="cta dark" href="https://cronosdh.com.br/empresas">Começar pelo teste grátis<small>sem compromisso</small></a>
+  </section>
+
+  <section>
+    <div class="nr1">
+      <div class="k">NR-1 · Riscos psicossociais</div>
+      <h3>A multa está suspensa. <em>A obrigação, não.</em></h3>
+      <p>Os riscos psicossociais entraram no gerenciamento obrigatório das empresas — e fiscalização se responde com <b>evidência organizada</b>, não com impressão. A Avaliação 360 é essa evidência: <b>índice de clima, 15 dimensões, bloco específico de riscos</b> (assédio, sobrecarga, pressão, insegurança) e histórico comparável a cada rodada. Você mede, age e consegue mostrar os dois.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Anonimato blindado</h2>
+    <p class="sub">A pesquisa só mede a verdade se quem responde não tiver medo. Por isso o anonimato aqui é arquitetura, não promessa.</p>
+    <div class="vaults">
+      <div class="vault"><span class="ic">🗄️</span><b>Dois cofres que nunca se cruzam</b><p>De um lado, o cadastro da empresa. Do outro, as respostas. Não existe chave que ligue uma resposta a uma pessoa — nem pra gente, nem pra gestão.</p></div>
+      <div class="vault"><span class="ic">👥</span><b>Nenhum corte com menos de 7 respostas</b><p>Qualquer recorte pequeno demais simplesmente não aparece no painel. Grupo mínimo de 7 é regra do sistema, não boa vontade.</p></div>
+      <div class="vault"><span class="ic">📊</span><b>Gestor vê agregado — nunca resposta individual</b><p>O que chega à gestão é índice, dimensão e tendência. A resposta individual não existe como tela, relatório ou exportação.</p></div>
+    </div>
+    <a class="cta dark" href="https://cronosdh.com.br/empresas">Testar com a minha equipe<small>grátis · sem compromisso</small></a>
+  </section>
+
+  <section>
+    <div class="fecho">
+      <h3>Pronto pra saber onde a sua empresa <em>está de verdade</em>?</h3>
+      <p>Cadastre a empresa, receba o link com a sua logo e veja as primeiras respostas chegarem no painel. Sem compromisso — a leitura convence sozinha.</p>
+      <a class="cta" href="https://cronosdh.com.br/empresas" style="margin-top:18px">Testar grátis na minha empresa<small>sem compromisso</small></a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="xlinks">
+      <h3>Ferramentas gratuitas da CronosDH</h3>
+      <p class="xsub">Checks e mapas emocionais gratuitos, abertos a todos:</p>
+      <div class="xpills">
+      <a class="xpill" href="ciume">Ciúme</a>
+      <a class="xpill" href="mapa-emocional">Mapa Emocional</a>
+      <a class="xpill" href="check-ansiedade">Ansiedade</a>
+      <a class="xpill" href="dependencia-emocional">Dependência Emocional</a>
+      <a class="xpill" href="burnout">Burnout</a>
+      <a class="xpill" href="autoestima">Autoestima</a>
+      <a class="xpill" href="mapa-de-feridas">Feridas Emocionais</a>
+      <a class="xpill" href="disc">DISC</a>
+      <a class="xpill" href="big-five">Big Five</a>
+      <a class="xpill" href="eneagrama">Eneagrama</a>
+      </div>
+      <p class="xall"><a href="https://cronosdh.com.br/testes">Ver todas as ferramentas em cronosdh.com.br/testes →</a></p>
+    </div>
+    <div class="brand">CRONOSDH</div>
+    <p>Avaliação 360 · Pesquisa de Clima Organizacional — uma solução CronosDH para empresas<br><a class="xhome" href="https://cronosdh.com.br">cronosdh.com.br</a></p>
+  </footer>
+</div>
+
+<a class="bubble" href="https://cronosdh.com.br/empresas">💬 Dúvidas? <b>Teste grátis →</b></a>
+
+<script>
+(function(){
+  var phone=document.querySelector('[data-qz]');
+  if(!phone)return;
+  phone.classList.add('live');
+  var steps=Array.prototype.slice.call(phone.querySelectorAll('[data-step]'));
+  var bar=phone.querySelector('[data-bar]');
+  var count=phone.querySelector('[data-count]');
+  var answers=[]; /* {v:Number|null, dim:String} */
+  var cur=0,busy=false;
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var total=steps.length-1; /* ultimo step = resultado */
+
+  function paint(){
+    if(bar)bar.style.width=(answers.length/total*100)+'%';
+    if(count){
+      if(cur<total)count.textContent='Pergunta '+(cur+1)+' de '+total+' · demonstração';
+      else count.textContent='Demonstração concluída · a sua palhinha';
+    }
+  }
+  function show(i,anim){
+    steps.forEach(function(s,j){s.classList.toggle('on',j===i);s.classList.remove('in','out');});
+    if(anim&&!reduce)steps[i].classList.add('in');
+    cur=i;paint();
+  }
+  function advance(){
+    var next=cur+1;
+    if(next>=steps.length)return;
+    var leaving=steps[cur];
+    if(next===steps.length-1)buildResult();
+    if(reduce){show(next,false);busy=false;return;}
+    leaving.classList.add('out');
+    setTimeout(function(){show(next,true);busy=false;},290);
+  }
+  function pick(btn,wrap){
+    if(busy||wrap.classList.contains('done'))return;
+    busy=true;
+    wrap.classList.add('done');btn.classList.add('sel');
+    answers.push({v:parseInt(btn.getAttribute('data-v')||'0',10),dim:btn.getAttribute('data-dim')||''});
+    setTimeout(advance,reduce?60:560);
+  }
+  function skip(){
+    if(busy)return;
+    busy=true;
+    answers.push({v:null,dim:''});
+    advance();
+  }
+  steps.forEach(function(step){
+    var wrap=step.querySelector('[data-faces]');
+    if(wrap){
+      Array.prototype.forEach.call(wrap.querySelectorAll('.qz-face'),function(btn){
+        btn.addEventListener('click',function(){pick(btn,wrap);});
+      });
+    }
+    var sk=step.querySelector('[data-skip]');
+    if(sk)sk.addEventListener('click',skip);
+  });
+  function buildResult(){
+    var vals=answers.filter(function(a){return a.v!==null;});
+    var resNum=phone.querySelector('[data-resnum]');
+    var resMark=phone.querySelector('[data-resmark]');
+    var resBand=phone.querySelector('[data-resband]');
+    var resTxt=phone.querySelector('[data-restxt]');
+    var resWeak=phone.querySelector('[data-resweak]');
+    if(!vals.length){
+      if(resNum)resNum.textContent='–';
+      if(resMark)resMark.style.left='0%';
+      if(resBand){resBand.className='qz-band a';resBand.textContent='Sem respostas válidas';}
+      if(resTxt)resTxt.innerHTML='Você pulou as 5 perguntas — e é exatamente assim que uma pesquisa ruim morre na sua empresa: <b>ninguém responde</b>. Por isso a Avaliação 360 é curta, bonita e de um toque por pergunta.';
+      if(resWeak)resWeak.style.display='none';
+      return;
+    }
+    var sum=vals.reduce(function(a,b){return a+b.v;},0);
+    var idx=Math.round(sum/vals.length);
+    if(resMark)resMark.style.left=idx+'%';
+    if(resBand){
+      if(idx<50){resBand.className='qz-band r';resBand.textContent='Zona de atenção · abaixo de 50';}
+      else if(idx<70){resBand.className='qz-band a';resBand.textContent='Zona de alerta · entre 50 e 69';}
+      else{resBand.className='qz-band g';resBand.textContent='Zona saudável · 70 ou mais';}
+    }
+    if(resTxt){
+      if(idx<50)resTxt.innerHTML='Se a sua equipe respondesse como você, o clima estaria em <b>atenção</b>: tem dor escondida aí — e dor escondida vira rotatividade, afastamento e passivo. A pesquisa completa mostra <b>em qual dimensão</b> ela mora.';
+      else if(idx<70)resTxt.innerHTML='Se a sua equipe respondesse como você, o clima estaria em <b>alerta</b>: nem quebrado, nem saudável — o retrato mais comum das empresas que medem pela primeira vez. A pesquisa completa mostra <b>quais dimensões</b> puxam o índice pra baixo.';
+      else resTxt.innerHTML='Se a sua equipe respondesse como você, o clima estaria <b>saudável</b> — acima da linha dos 70. A pesquisa completa confirma com a empresa inteira (não com 5 itens) e mostra onde <b>manter o que funciona</b>.';
+    }
+    var worst=null;
+    vals.forEach(function(a){if(worst===null||a.v<worst.v)worst=a;});
+    if(resWeak&&worst&&worst.v<70){
+      resWeak.style.display='block';
+      resWeak.innerHTML='Nesta palhinha, o ponto mais fraco foi <b>'+worst.dim+'</b> ('+worst.v+'). No painel completo, é essa dimensão que a leitura manda atacar primeiro.';
+    }else if(resWeak){resWeak.style.display='none';}
+    if(resNum){
+      if(reduce){resNum.textContent=idx;}
+      else{
+        var t0=null;
+        function tick(ts){
+          if(!t0)t0=ts;
+          var p=Math.min((ts-t0)/900,1);
+          resNum.textContent=Math.round(idx*(0.2+0.8*p*p*(3-2*p)));
+          if(p<1)requestAnimationFrame(tick);else resNum.textContent=idx;
+        }
+        requestAnimationFrame(tick);
+      }
+    }
+  }
+  var rst=phone.querySelector('[data-restart]');
+  if(rst)rst.addEventListener('click',function(){
+    answers=[];busy=false;
+    Array.prototype.forEach.call(phone.querySelectorAll('[data-faces]'),function(w){w.classList.remove('done');});
+    Array.prototype.forEach.call(phone.querySelectorAll('.qz-face'),function(b){b.classList.remove('sel');});
+    var resMark=phone.querySelector('[data-resmark]');if(resMark)resMark.style.left='0%';
+    var resNum=phone.querySelector('[data-resnum]');if(resNum)resNum.textContent='–';
+    show(0,false);
+    try{phone.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});}catch(e){}
+  });
+  show(0,false);
+})();
+</script>
+
+</body>
+</html>

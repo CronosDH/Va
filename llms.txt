@@ -24,3 +24,4 @@
 
 - [Consulta de psicanálise](https://cronosdh.com.br/consulta): três formatos — "Cronos no seu tempo" (assíncrona, R$ 99), online de 50 minutos (R$ 200) e presencial em Campo Grande/MS (R$ 350).
 - [Pesquisa de Clima Organizacional](https://cronosdh.com.br/empresas): pesquisa de clima anônima para empresas, com painel de leitura gerencial e análise de riscos psicossociais (NR-1).
+- [Avaliação 360 — Pesquisa de Clima](https://va.cronosdh.com.br/avaliacao-360): a pesquisa de clima da CronosDH em formato de quiz animado (75 itens, escala de carinhas, ~5 minutos, 100% anônima), com a logo da empresa cliente na tela de resposta, painel de leitura gerencial com zonas de saúde e plano de 30/60/90 dias; teste gratuito para empresas.

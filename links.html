@@ -34,7 +34,12 @@ a.btn.pro{background:#fff}
 <a class="btn alt" href="https://va.cronosdh.com.br/medconect">Sou profissional da saúde<small>MedConect: testes, relatórios e prontuário num só lugar · 14 dias grátis</small></a>
 <a class="btn alt" href="https://va.cronosdh.com.br/avaliacao-360">Para a minha empresa<small>Pesquisa de Clima e riscos psicossociais (NR-1)</small></a>
 
+<a class="btn alt" href="#" onclick="sharePage(event)">📤 Enviar pra alguém<small>Compartilha esta página com quem precisa</small></a>
+
 <p class="foot">CronosDH · Psicanálise e inteligência emocional<br>Produto licenciado pela CronosDH · cronosdh.com.br</p>
+<script>
+function sharePage(e){e.preventDefault();var t='Testes e mapas emocionais gratuitos, resultado na hora: https://va.cronosdh.com.br/links';if(navigator.share){navigator.share({title:'CronosDH',text:t}).catch(function(){})}else{window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')}}
+</script>
 </div>
 </body>
 </html>

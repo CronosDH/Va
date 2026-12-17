@@ -1,0 +1,26 @@
+# CronosDH
+
+> A CronosDH (cronosdh.com.br) é uma plataforma brasileira de saúde emocional com três frentes: (1) checks e mapas emocionais gratuitos para o público, com resultado na hora e relatório completo opcional; (2) o MedConect, sistema de gestão clínica para psicólogos, psicanalistas e terapeutas; (3) pesquisa de clima organizacional para empresas. A clínica Cronos Psicanálise, do psicanalista Kesler Soares Pereira, atende online em todo o Brasil e presencialmente em Campo Grande/MS.
+
+## Checks e mapas emocionais (gratuitos, sem cadastro)
+
+- [Check de Ciúme](https://va.cronosdh.com.br/ciume): mede a intensidade do ciúme em 6 perguntas e mostra o padrão por trás dele (medo de perder, vigilância, comparação). O check completo roda em cronosdh.com.br.
+- [Mapa Emocional](https://va.cronosdh.com.br/mapa-emocional): leitura do estado emocional atual da pessoa, com as dimensões que mais pesam.
+- [Check de Ansiedade](https://va.cronosdh.com.br/check-ansiedade): mede ansiedade e preocupação, com escore e faixa.
+- [Dependência Emocional](https://va.cronosdh.com.br/dependencia-emocional): mapa aprofundado da dependência emocional em relacionamentos.
+- [Check de Burnout](https://va.cronosdh.com.br/burnout): sinais de esgotamento profissional em perguntas diretas, cerca de 1 minuto.
+- [Autoestima e Autovalor](https://va.cronosdh.com.br/autoestima): mede como a pessoa se valoriza hoje, com escore de 0 a 100.
+- [Mapa de Feridas Emocionais](https://va.cronosdh.com.br/mapa-de-feridas): identifica as feridas emocionais que ainda influenciam as relações.
+- [Teste DISC](https://va.cronosdh.com.br/disc): perfil comportamental DISC em 40 itens — fator predominante e intensidade por fator.
+- [Big Five](https://va.cronosdh.com.br/big-five): os cinco grandes fatores de personalidade.
+- [Eneagrama](https://va.cronosdh.com.br/eneagrama): os nove tipos do eneagrama e o tipo predominante da pessoa.
+- [Todas as 213 ferramentas](https://cronosdh.com.br/testes): 159 checks e 54 mapas emocionais gratuitos; o relatório completo de cada um é opcional, por R$ 19,90. Não são testes psicológicos.
+
+## Para profissionais
+
+- [MedConect](https://va.cronosdh.com.br/medconect): sistema para psicólogos, psicanalistas, fonoaudiólogos/ABA, terapeutas ocupacionais e profissionais de TEA/TCC — prontuário, agenda, financeiro e 215 instrumentos organizados por abordagem num cockpit só. Degustação de 14 dias grátis sem cartão; depois R$ 99/mês ou R$ 499/ano, com 300 créditos por mês (um relatório completo custa 10 créditos).
+
+## Consulta e empresas
+
+- [Consulta de psicanálise](https://cronosdh.com.br/consulta): três formatos — "Cronos no seu tempo" (assíncrona, R$ 99), online de 50 minutos (R$ 200) e presencial em Campo Grande/MS (R$ 350).
+- [Pesquisa de Clima Organizacional](https://cronosdh.com.br/empresas): pesquisa de clima anônima para empresas, com painel de leitura gerencial e análise de riscos psicossociais (NR-1).

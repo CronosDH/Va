@@ -210,30 +210,364 @@ footer p{color:var(--mut);font-size:12.5px;margin-top:5px;line-height:1.5}
 </div>
 </section>
 </div>
-<div class="qzsec" id="quiz">
-<div class="wrap">
-<div id="qstart">
-<span class="qtag">TESTE DE TEMPERAMENTOS</span>
-<div class="qhead">Responde pelo que você <em>repete</em> — não pelo que você queria ser.</div>
-<p class="qsub">12 perguntas diretas sobre o seu fundo emocional. Sem cadastro, sem e-mail: clicou, respondeu, viu o resultado.</p>
-<button class="qbtn" id="qstartbtn" style="margin-top:18px">Começar agora — é grátis</button>
-<p class="qcount" style="text-align:center;margin-top:10px">12 perguntas · cerca de 2 minutos · resultado na hora</p>
-</div>
-<div id="qquiz" class="qhidden">
-<div class="qcount" id="qcount"></div><div class="qbar"><i id="qprog"></i></div>
-<div class="qq" id="qquestion"></div><div id="qopts"></div>
-</div>
-<div id="qresult" class="qhidden">
-<span class="qtag">SEU RESULTADO</span>
-<div class="qhead" id="qheadline"></div>
-<div id="qbars"></div>
-<div class="qread" id="qreading"></div>
-<div class="qread"><b>Relatório completo</b><p class="qblur">Como seu temperamento aparece no amor, no trabalho e sob pressão — e o ajuste fino da sua mistura, dimensão por dimensão, com orientações práticas para cada área da sua vida.</p>
-<a class="qbtn" style="text-align:center;text-decoration:none;margin-top:12px" href="https://cronosdh.com.br/personalidade#personalidade-temperamentos">Desbloquear relatório completo · R$ 19,90</a></div>
-<button class="qbtn ghost" id="qredo">Refazer</button>
-</div>
-</div>
-</div>
+<style>.mqsec{--roxo:#2e1065;--roxo2:#45207f;--violeta:#8b5cf6;--violeta2:#a78bfa;--pink:#ec4899;--gold:#f59e0b;--gold2:#fbbf24;--cyan:#22d3ee;--ink:#22103f;--soft:#5b4a85;--line:#e3d7f7;--paper:#ffffff;--selo:#b45309;--selo-bg:#fef3c7;--selo-line:#f59e0b}
+@keyframes mqflutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-26px)}}
+.mqsec .mq-hidden{display:none!important}
+.mqsec .mq-cardw{background:var(--paper);border-radius:24px;box-shadow:0 14px 30px rgba(0,0,0,.28);padding:20px;margin:16px 0}
+.mqsec .mq-note{font-size:15px;line-height:1.55;color:var(--soft)}
+.mqsec .mq-note b{color:var(--ink)}
+.mqsec .mq-big{display:block;width:100%;border:0;border-radius:999px;background:linear-gradient(92deg,var(--violeta),var(--pink));color:#fff;font-size:19px;font-weight:900;padding:19px;cursor:pointer;text-align:center;text-decoration:none;min-height:58px;box-shadow:0 12px 26px rgba(236,72,153,.35),inset 0 -4px 0 rgba(0,0,0,.18);transition:transform .12s}
+.mqsec .mq-big:active{transform:scale(.97)}
+.mqsec .mq-big small{display:block;font-size:13.5px;font-weight:600;opacity:.9;margin-top:3px}
+.mqsec .mq-big.mq-gold{background:linear-gradient(92deg,#d97706,var(--gold2));box-shadow:0 12px 26px rgba(245,158,11,.4),inset 0 -4px 0 rgba(0,0,0,.18);color:#2b1503;animation:mqpulsa 2.2s ease-in-out infinite}
+@keyframes mqpulsa{0%,100%{box-shadow:0 12px 26px rgba(245,158,11,.35),inset 0 -4px 0 rgba(0,0,0,.18)}50%{box-shadow:0 12px 34px rgba(245,158,11,.65),inset 0 -4px 0 rgba(0,0,0,.18)}}
+.mqsec .mq-big.mq-ghost{background:rgba(255,255,255,.12);color:#fff;border:2px solid rgba(167,139,250,.7);box-shadow:none}
+.mqsec /* ---------- QUIZ: UMA PERGUNTA POR TELA CHEIA ---------- */
+.mq-qwrap{min-height:calc(100dvh - 96px);display:flex;flex-direction:column;padding:14px 2px 26px}
+.mqsec .mq-qtop{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.mqsec .mq-qcount{font-weight:900;color:#fff;font-size:14px;letter-spacing:.04em}
+.mqsec .mq-qpct{font-weight:900;color:var(--gold2);font-size:14px}
+.mqsec .mq-progress{height:12px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden;margin:10px 0 6px;box-shadow:inset 0 2px 5px rgba(0,0,0,.3)}
+.mqsec .mq-progress i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--pink),var(--violeta));border-radius:99px;width:0;transition:width .55s cubic-bezier(.2,.9,.3,1.2);box-shadow:0 0 14px rgba(236,72,153,.7)}
+.mqsec .mq-qmodo{font-size:12px;font-weight:800;color:var(--violeta2);letter-spacing:.1em;text-transform:uppercase}
+.mqsec .mq-qdim{display:inline-block;background:linear-gradient(92deg,var(--violeta),var(--pink));color:#fff;font-weight:900;font-size:12.5px;padding:7px 13px;border-radius:999px;letter-spacing:.06em;box-shadow:0 6px 14px rgba(0,0,0,.3)}
+.mqsec .mq-qlabel{margin-top:16px;font-weight:900;font-size:12.5px;letter-spacing:.16em;color:var(--gold2)}
+.mqsec .mq-cena{font-size:26px;font-weight:900;line-height:1.3;color:#fff;margin-top:7px;text-shadow:0 3px 14px rgba(0,0,0,.3);animation:mqentra .35s ease}
+.mqsec .mq-cena.mq-flutuante{animation:mqentra .35s ease,mqflutua 6s ease-in-out .4s infinite}
+@keyframes mqentra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.mqsec .mq-rlabel{margin-top:20px;font-weight:900;font-size:12.5px;letter-spacing:.16em;color:var(--cyan)}
+.mqsec #mq-area{margin-top:10px;flex:1}
+.mqsec .mq-back{background:none;border:0;font-weight:800;color:rgba(255,255,255,.75);font-size:13.5px;padding:12px 2px;cursor:pointer;min-height:44px;text-align:left}
+.mqsec /* tipo A — carinhas grandes */
+.mq-faces{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mqsec .mq-face{background:var(--paper);border:0;border-radius:22px;padding:16px 13px 14px;cursor:pointer;text-align:center;box-shadow:0 10px 22px rgba(0,0,0,.28),inset 0 -4px 0 rgba(46,16,101,.10);animation:mqsobe .4s ease both;transition:transform .12s}
+.mqsec .mq-face .mq-emo{font-size:52px;line-height:1.15;display:block}
+.mqsec .mq-face .mq-txt{font-size:14.5px;font-weight:700;line-height:1.4;color:var(--ink);display:block;margin-top:7px}
+.mqsec .mq-face:active{transform:scale(.96)}
+.mqsec /* tipo B — SIM × NÃO */
+.mq-simnao{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mqsec .mq-sncol{border-radius:22px;padding:13px 11px 11px;animation:mqsobe .4s ease both}
+.mqsec .mq-snnao{background:linear-gradient(170deg,#3b0764,#581c87);border:2px solid #f472b6}
+.mqsec .mq-snsim{background:linear-gradient(170deg,#065f46,#047857);border:2px solid #34d399}
+.mqsec .mq-snhead{font-size:27px;font-weight:900;text-align:center;letter-spacing:.05em;margin-bottom:10px}
+.mqsec .mq-snnao .mq-snhead{color:#f9a8d4}
+.mqsec .mq-snsim .mq-snhead{color:#6ee7b7}
+.mqsec .mq-snopt{display:block;width:100%;background:rgba(255,255,255,.96);border:0;border-radius:16px;padding:14px 12px;font-size:14.5px;font-weight:700;line-height:1.4;color:var(--ink);cursor:pointer;margin-bottom:10px;min-height:64px;box-shadow:0 6px 14px rgba(0,0,0,.25);transition:transform .12s}
+.mqsec .mq-snopt:active{transform:scale(.96)}
+.mqsec /* tipo C — cartões deslizáveis + bolinhas */
+.mq-carrossel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.mqsec .mq-carrossel::-webkit-scrollbar{display:none}
+.mqsec .mq-scard{flex:0 0 80%;scroll-snap-align:center;background:var(--paper);border:3px solid transparent;border-radius:24px;padding:22px 19px;cursor:pointer;text-align:left;box-shadow:0 12px 26px rgba(0,0,0,.3);animation:mqsobe .4s ease both}
+.mqsec .mq-scard .mq-letra{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--violeta),var(--pink));color:#fff;font-weight:900;font-size:19px;display:grid;place-items:center;margin-bottom:12px}
+.mqsec .mq-scard .mq-txt{font-size:18px;font-weight:800;line-height:1.45;color:var(--ink)}
+.mqsec .mq-scard .mq-toque{margin-top:14px;font-size:12.5px;font-weight:800;color:var(--pink);letter-spacing:.05em}
+.mqsec .mq-setas{display:flex;justify-content:space-between;align-items:center;margin-top:2px}
+.mqsec .mq-seta{background:rgba(255,255,255,.15);border:2px solid rgba(167,139,250,.7);color:#fff;width:48px;height:48px;border-radius:50%;font-size:22px;font-weight:900;cursor:pointer}
+.mqsec .mq-bolinhas{display:flex;gap:12px;justify-content:center}
+.mqsec .mq-bolinha{width:22px;height:22px;border-radius:50%;border:3px solid #fff;background:transparent;cursor:pointer;padding:0;transition:transform .15s,background .15s}
+.mqsec .mq-bolinha.mq-on{background:var(--gold2);transform:scale(1.25)}
+.mqsec .mq-bolinha:active{transform:scale(1.35)}
+.mqsec /* tipo D — flutuantes */
+.mq-floatopts{display:grid;gap:12px}
+.mqsec .mq-fopt{background:var(--paper);border:0;border-radius:20px;padding:18px;font-size:16.5px;font-weight:800;line-height:1.45;color:var(--ink);cursor:pointer;text-align:left;box-shadow:0 12px 24px rgba(0,0,0,.3),inset 0 -4px 0 rgba(46,16,101,.10);animation:mqsobe .5s cubic-bezier(.2,.9,.3,1.25) both;transition:transform .12s}
+.mqsec .mq-fopt:active{transform:scale(.97)}
+@keyframes mqsobe{from{opacity:0;transform:translateY(26px) scale(.96)}to{opacity:1;transform:none}}
+.mqsec .mq-optsel{outline:4px solid var(--gold2)!important;transform:scale(1.03)!important}
+.mqsec .mq-confete{position:fixed;inset:0;pointer-events:none;z-index:80;overflow:hidden}
+.mqsec .mq-confete i{position:absolute;width:10px;height:10px;border-radius:3px;animation:mqcai 0.9s ease-out both}
+@keyframes mqcai{from{opacity:1;transform:translateY(0) rotate(0)}to{opacity:0;transform:translateY(120px) rotate(300deg)}}
+.mqsec #mq-toast{position:fixed;left:50%;top:16%;transform:translateX(-50%) scale(.9);z-index:90;background:var(--paper);color:var(--ink);border-radius:20px;padding:18px 20px;font-size:16px;font-weight:700;line-height:1.5;max-width:min(88vw,440px);box-shadow:0 20px 44px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;border-top:6px solid var(--gold)}
+#mq-toast.mq-on{opacity:1;transform:translateX(-50%) scale(1)}
+.mqsec /* ---------- RESULTADO ---------- */
+.mq-rtitle{color:#fff;font-size:27px;font-weight:900;line-height:1.22;margin-top:18px;text-shadow:0 3px 14px rgba(0,0,0,.3)}
+.mqsec .mq-rsub{color:var(--violeta2);font-size:15.5px;line-height:1.55;margin-top:8px;font-weight:600}
+.mqsec .mq-chartcard{background:var(--paper);border-radius:28px;box-shadow:0 18px 38px rgba(0,0,0,.35);padding:20px 14px 16px;margin:18px 0 6px;position:relative}
+.mqsec .mq-chartcard h3{text-align:center;font-size:14px;letter-spacing:.14em;font-weight:900;color:var(--roxo)}
+.mqsec .mq-bcentro{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);text-align:center;width:118px;pointer-events:none}
+.mqsec .mq-bcentro b{display:block;font-size:14.5px;line-height:1.25;color:var(--roxo)}
+.mqsec .mq-bcentro span{font-size:12px;font-weight:800;color:var(--pink)}
+.mqsec .mq-poly{transform-origin:190px 168px;animation:mqcresce 1.15s cubic-bezier(.2,.9,.3,1) .15s both}
+@keyframes mqcresce{from{transform:scale(.12);opacity:0}to{transform:scale(1);opacity:1}}
+.mqsec .mq-ponto{animation:mqaparece .5s ease both}
+@keyframes mqaparece{from{opacity:0}to{opacity:1}}
+.mqsec .mq-legenda{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font-size:12px;font-weight:800;color:var(--soft);margin-top:6px}
+.mqsec .mq-aberto{display:flex;align-items:center;gap:9px;background:#ecfdf5;border:1px solid #6ee7b7;color:#065f46;border-radius:14px;padding:12px 14px;font-weight:800;font-size:14px;margin:14px 0}
+.mqsec .mq-dimcard{background:var(--paper);border-radius:24px;box-shadow:0 12px 26px rgba(0,0,0,.26);padding:20px;margin:14px 0}
+.mqsec .mq-dimcard .mq-dhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.mqsec .mq-dimcard h4{font-size:19px;font-weight:900;color:var(--roxo);line-height:1.25}
+.mqsec .mq-score{font-size:13px;font-weight:900;color:#fff;background:var(--roxo);border-radius:999px;padding:6px 11px;white-space:nowrap}
+.mqsec .mq-zona{display:inline-block;font-weight:900;font-size:12.5px;padding:6px 12px;border-radius:999px;margin-top:10px;color:#fff}
+.mqsec .mq-zb{background:#db2777}
+.mqsec .mq-zm{background:#d97706}
+.mqsec .mq-za{background:#7c3aed}
+.mqsec .mq-minitrack{height:14px;border-radius:99px;background:linear-gradient(90deg,#f9a8d4 0 33%,#fbbf24 33% 66%,#a78bfa 66% 100%);position:relative;margin-top:10px}
+.mqsec .mq-minimark{position:absolute;top:-4px;width:7px;height:22px;background:var(--ink);border-radius:4px;transform:translateX(-3.5px);box-shadow:0 0 0 2px #fff}
+.mqsec .mq-polos{display:flex;justify-content:space-between;font-size:11px;color:var(--soft);font-weight:800;margin-top:5px}
+.mqsec .mq-oque{font-size:14px;font-weight:700;color:var(--soft);line-height:1.5;margin-top:11px}
+.mqsec .mq-leitura{font-size:15px;line-height:1.55;margin-top:9px;color:var(--ink)}
+.mqsec .mq-caminho{border-radius:16px;padding:15px 16px;margin-top:13px;font-size:14.5px;line-height:1.55}
+.mqsec .mq-caminho b.mq-nome{display:block;font-size:15px;margin-bottom:5px}
+.mqsec .mq-camb{background:#fdf2f8;border:2px dashed #f472b6;color:#831843}
+.mqsec .mq-camm{background:#fffbeb;border:2px dashed #f59e0b;color:#78350f}
+.mqsec .mq-cama{background:#f5f3ff;border:2px dashed #8b5cf6;color:#4c1d95}
+.mqsec .mq-metodo{background:rgba(255,255,255,.1);border:1.5px solid rgba(167,139,250,.5);border-radius:18px;padding:17px;font-size:13.5px;line-height:1.6;margin:16px 0;color:#ddd0fa}
+.mqsec .mq-kicker{color:var(--gold2);font-weight:900;letter-spacing:.15em;font-size:11.5px}
+.mqsec /* ---------- FECHO: PARCIAL EMBACADO + DESBLOQUEIO ---------- */
+.mq-tranca{margin:6px 0}
+.mqsec .mq-blurwrap{filter:blur(7px);-webkit-filter:blur(7px);user-select:none;pointer-events:none;max-height:320px;overflow:hidden;opacity:.75;-webkit-mask-image:linear-gradient(180deg,#000 50%,transparent 98%);mask-image:linear-gradient(180deg,#000 50%,transparent 98%)}
+.mqsec .mq-unlock{background:var(--paper);border-radius:24px;border:3px solid var(--gold);box-shadow:0 18px 38px rgba(0,0,0,.4);padding:22px 20px;margin-top:12px;text-align:center}
+.mqsec .mq-unlock h3{color:var(--roxo);font-size:21px;font-weight:900;line-height:1.3}
+.mqsec .mq-unlock ul{text-align:left;max-width:410px;margin:14px auto 4px;list-style:none}
+.mqsec .mq-unlock li{padding:5px 0;font-size:14.5px;color:var(--ink);line-height:1.5}
+.mqsec .mq-unlock li::before{content:"✓ ";color:#d97706;font-weight:900}
+.mqsec .mq-unlock .mq-preco{font-size:38px;font-weight:900;color:var(--roxo);line-height:1.1;margin-top:10px}
+.mqsec .mq-unlock .mq-per{color:var(--soft);font-size:13px;margin-bottom:14px}
+@media (prefers-reduced-motion: reduce){.mqsec *{animation:none!important;transition:none!important}}
+.mqsec{background:radial-gradient(130% 95% at 50% 0%,#6d28d9 0%,#2e1065 52%,#1d0845 100%);border-radius:28px;padding:28px 16px 36px;margin:30px 0 10px;color:#fff;position:relative;overflow:hidden;box-shadow:0 20px 44px rgba(46,16,101,.35);font-family:'Poppins',-apple-system,'Segoe UI',Roboto,sans-serif}
+.mqsec *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+.mqsec .mq-kick{color:var(--gold2);font-weight:900;letter-spacing:.15em;font-size:11.5px;text-align:center}
+.mqsec .mq-h{font-size:25px;font-weight:900;line-height:1.2;text-align:center;margin-top:8px;color:#fff}
+.mqsec .mq-sub2{text-align:center;color:#ddd0fa;font-size:14.5px;line-height:1.55;margin:9px auto 0;max-width:460px;font-weight:600}
+.mqsec .mq-intro{background:var(--paper);color:var(--ink);border-radius:20px;padding:16px 17px;font-size:14.5px;line-height:1.55;margin-top:16px;box-shadow:0 12px 26px rgba(0,0,0,.28)}
+.mqsec .mq-dimcard .mq-barra{height:12px;border-radius:99px;background:#e9e2fa;overflow:hidden;margin-top:10px}
+.mqsec .mq-dimcard .mq-barra i{display:block;height:100%;border-radius:99px}
+.mqsec .mq-gauge-leg{display:flex;justify-content:space-between;font-size:11px;font-weight:800;color:var(--soft);margin-top:2px}
+</style>
+<section class="mqsec" id="quiz">
+ <div class="mq-kick">TESTE DE TEMPERAMENTOS</div>
+ <h2 class="mq-h">Os quatro temperamentos — qual manda em você?</h2>
+ <p class="mq-sub2">Quatro fundos emocionais disputando o comando. Responde 12 cenas e descobre qual deles está no volante — e qual vem logo atrás.</p>
+ <div id="mq-abertura">
+  <button class="mq-big" style="margin-top:18px" onclick="MQ.comecar()">COMEÇAR AGORA<small>12 perguntas · cerca de 2 minutos · resultado na hora</small></button>
+  <div id="mq-retomar"></div>
+  <div class="mq-intro">São 12 perguntas diretas sobre o seu fundo emocional. Responde pela sua vida real — não pela versão que você queria ser. Quem vê isso é só você.</div>
+ </div>
+ <div id="mq-quiz" class="mq-hidden">
+  <div class="mq-qwrap">
+   <div class="mq-qtop"><span class="mq-qcount" id="mq-qcount">PERGUNTA 1 DE 12</span><span class="mq-qpct" id="mq-qpct">0%</span></div>
+   <div class="mq-progress"><i id="mq-prog"></i></div>
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:4px"><span class="mq-qmodo" id="mq-qmodo"></span><span class="mq-qdim">RESPONDA PELA SUA VIDA REAL</span></div>
+   <div class="mq-qlabel">A CENA</div>
+   <div class="mq-cena" id="mq-cena"></div>
+   <div class="mq-rlabel">SUA RESPOSTA — TOQUE PRA RESPONDER</div>
+   <div id="mq-area"></div>
+   <button class="mq-back" id="mq-back" onclick="MQ.voltar()">‹ voltar</button>
+  </div>
+ </div>
+ <div id="mq-fim" class="mq-hidden"><div id="mq-resultado"></div></div>
+ <div class="mq-confete" id="mq-confete"></div>
+ <div id="mq-toast"></div>
+</section>
+<script>window.MQDATA={"tipo": "tipos", "hvidProprio": true, "dims": [{"n": "Sanguíneo", "curto": "Sanguín.", "cor": "#ff8a3d", "pb": "quase não aparece", "pa": "domina você", "oque": "É a sua energia social: o quanto você acende com gente, novidade e plateia — e o quanto apaga sem elas."}, {"n": "Colérico", "curto": "Colérico", "cor": "#ff3d5e", "pb": "quase não aparece", "pa": "domina você", "oque": "É o seu impulso de comando: decidir, cobrar e tirar do papel — e o preço que a pressa cobra."}, {"n": "Melancólico", "curto": "Melanc.", "cor": "#8b5cf6", "pb": "quase não aparece", "pa": "domina você", "oque": "É a sua profundidade: o quanto você sente fundo, guarda e processa — e o quanto isso vira peso."}, {"n": "Fleumático", "curto": "Fleumát.", "cor": "#2dd4bf", "pb": "quase não aparece", "pa": "domina você", "oque": "É a sua constância: a calma que sustenta o que os outros largam — e o adiamento que ela às vezes disfarça."}], "perguntas": [{"t": "Chegou um problema inesperado. Seu primeiro movimento?", "o": [["Ligo pra alguém e já falo tudo", 0, "🤩"], ["Decido e resolvo na hora", 1, "😤"], ["Fico remoendo o pior cenário", 2, "😔"], ["Respiro e espero a poeira baixar", 3, "😌"]]}, {"t": "Numa festa onde você conhece pouca gente…", "o": [["Em 10 minutos já fiz amigos", 0, "🤩"], ["Observo quem manda no ambiente", 1, "😤"], ["Prefiro uma conversa profunda no canto", 2, "😔"], ["Fico de boa, sem precisar aparecer", 3, "😌"]]}, {"t": "Alguém te critica na frente dos outros.", "o": [["Dou risada e devolvo na brincadeira", 0, "🤩"], ["Respondo na hora, sem baixar a cabeça", 1, "😤"], ["Guardo — e aquilo fica ecoando dias", 2, "😔"], ["Escuto, não reajo, sigo o dia", 3, "😌"]]}, {"t": "Seu jeito de começar um projeto novo:", "o": [["Empolgação total, conto pra todo mundo", 0, "🤩"], ["Meta, prazo e mão na massa", 1, "😤"], ["Pesquiso tudo antes de dar o passo", 2, "😔"], ["Começo devagar, no meu ritmo", 3, "😌"]]}, {"t": "O que mais te irrita nas pessoas?", "o": [["Gente fria, sem energia", 0, "🤩"], ["Lentidão e desculpa", 1, "😤"], ["Superficialidade", 2, "😔"], ["Pressão e cobrança o tempo todo", 3, "😌"]]}, {"t": "Quando você está triste de verdade…", "o": [["Procuro gente pra não ficar sozinho", 0, "🤩"], ["Fico irritado e impaciente", 1, "😤"], ["Me fecho e sinto tudo em silêncio", 2, "😔"], ["Fico quieto, esperando passar", 3, "😌"]]}, {"t": "Numa discussão com quem você ama:", "o": [["Falo tudo, choro, depois passa", 0, "🤩"], ["Quero resolver agora, do meu jeito", 1, "😤"], ["Lembro de cada palavra por semanas", 2, "😔"], ["Evito o confronto até onde dá", 3, "😌"]]}, {"t": "Seu maior talento, segundo quem te conhece:", "o": [["Alegrar e conectar pessoas", 0, "🤩"], ["Fazer acontecer", 1, "😤"], ["Perceber o que ninguém percebe", 2, "😔"], ["Manter a calma quando tudo aperta", 3, "😌"]]}, {"t": "Com prazos e rotina, você é…", "o": [["Começo animado, termino no improviso", 0, "🤩"], ["Entrego antes e cobro os outros", 1, "😤"], ["Perfeccionista: reviso até cansar", 2, "😔"], ["Constante, sem pressa e sem pausa", 3, "😌"]]}, {"t": "Uma mudança grande na vida (cidade, emprego, relação):", "o": [["Adoro a novidade", 0, "🤩"], ["Encaro como desafio a vencer", 1, "😤"], ["Sofro antes, durante e depois", 2, "😔"], ["Prefiro que nada mude muito", 3, "😌"]]}, {"t": "O que você mais teme ser?", "o": [["Ignorado, sem ninguém por perto", 0, "🤩"], ["Fraco, sem controle", 1, "😤"], ["Comum, sem profundidade", 2, "😔"], ["Pressionado, sem paz", 3, "😌"]]}, {"t": "No fim do dia, sua bateria recarrega…", "o": [["Com gente, conversa e risada", 0, "🤩"], ["Com a sensação de missão cumprida", 1, "😤"], ["Sozinho, com música e pensamento", 2, "😔"], ["No silêncio, sem ninguém pedindo nada", 3, "😌"]]}], "bandasTipos": {"altaMin": 5, "mediaMin": 3}, "leituras": [{"alta": {"txt": "Você acende rápido e contagia a sala — mas o que acende rápido também apaga rápido. Seu risco não é falta de energia: é começar dez coisas e terminar a que deu plateia.", "camNome": "➜ CAMINHO: TERMINAR O QUE ACENDEU", "camTxt": "Sua energia começa dez coisas. Escolha UMA pra terminar antes de acender a próxima: sanguíneo que termina vira referência; o que só começa vira promessa."}, "media": {"txt": "O sanguíneo aparece em você como fundo: você acende com gente e novidade, mas não depende de plateia pra existir. Ele colore os seus dias bons — e some quando a rotina aperta.", "camNome": "➜ CAMINHO: USAR A ACENDIDA COM HORA MARCADA", "camTxt": "Você acende — e apaga. Coloque prazo curto e plateia marcada pros seus começos: seu fundo rende com data e gente olhando."}, "baixa": {"txt": "O sanguíneo quase não aparece em você: gente e novidade não são o seu combustível. Sua energia vem de outro fundo — e é ele que manda no seu retrato.", "camNome": "➜ CAMINHO: NÃO CONFUNDIR QUIETUDE COM FALTA", "camTxt": "Pouco sanguíneo não é defeito: é economia de energia social. Só não deixe o mundo te medir pela régua de quem acende fácil."}}, {"alta": {"txt": "Você decide no calor e tira do papel como ninguém — e cobra à noite o preço da pressa. Seu risco não é fraqueza: é atropelar gente no caminho e chamar isso de eficiência.", "camNome": "➜ CAMINHO: COMANDO SEM ATROPELAR", "camTxt": "Você tira do papel como ninguém. O ajuste: decidir rápido não precisa ser decidir sozinho. Uma escuta de 2 minutos antes da ordem economiza o conserto depois."}, "media": {"txt": "O colérico aparece como fundo: você decide e cobra quando precisa, mas não vive em modo de guerra. Ele surge no aperto — e é bom que exista alguém que puxa.", "camNome": "➜ CAMINHO: PUXAR SEM PEDIR LICENÇA", "camTxt": "Seu comando aparece no aperto. Não espere a crise pra liderar: tem decisão pequena esperando a sua mão todo dia."}, "baixa": {"txt": "O colérico quase não aparece em você: comando e confronto não são o seu primeiro movimento. Quem decide por você, então? Vale saber — porque alguém está decidindo.", "camNome": "➜ CAMINHO: ASSUMIR UMA DECISÃO POR VEZ", "camTxt": "Você evita o comando — e paga o preço das decisões dos outros. Escolha uma decisão pequena e sustente até o fim. Comando também se treina."}}, {"alta": {"txt": "Você sente fundo, guarda e remói — o que os outros esquecem em um dia, você carrega por um mês. Seu risco não é sensibilidade: é transformar profundidade em prisão.", "camNome": "➜ CAMINHO: PROFUNDIDADE COM SAÍDA", "camTxt": "Você sente fundo — e pode morar lá. Dê prazo pro mergulho: sentir tudo, e voltar. Profundidade sem saída vira prisão com boa justificativa."}, "media": {"txt": "O melancólico aparece como fundo: você sente e processa mais fundo que a média, mas não mora lá dentro. É ele que te dá leitura fina de gente — e que cobra quando você está cansado.", "camNome": "➜ CAMINHO: USAR A LEITURA FINA", "camTxt": "Você percebe o que ninguém percebe. Use isso a seu favor — e cuidado pra não transformar percepção em arquivo de mágoas."}, "baixa": {"txt": "O melancólico quase não aparece em você: você não remói nem guarda por semanas. Sua profundidade mora em outro lugar — e o seu retrato mostra onde.", "camNome": "➜ CAMINHO: NÃO PASSAR BATIDO PELO QUE SENTE", "camTxt": "Você segue rápido — às vezes rápido demais. Nem tudo que passa rápido foi resolvido: de vez em quando, pare e pergunte o que ficou."}}, {"alta": {"txt": "Você sustenta o que os outros largam no primeiro vento — calma rara. Seu risco não é preguiça: é adiar a própria vida chamando adiamento de paz.", "camNome": "➜ CAMINHO: PAZ SEM ADIAR A VIDA", "camTxt": "Sua calma sustenta tudo — menos, às vezes, você. Liste uma coisa que você chama de 'depois' há meses. Paz de verdade não precisa adiar a própria vida."}, "media": {"txt": "O fleumático aparece como fundo: constância e calma sustentam o seu ritmo, sem te desligar do mundo. Você não tem pressa — e, na maior parte dos dias, isso é força.", "camNome": "➜ CAMINHO: CONSTÂNCIA COM DATA", "camTxt": "Você sustenta sem pressa. Coloque data no que importa: constância com prazo vira entrega; sem prazo, vira espera."}, "baixa": {"txt": "O fleumático quase não aparece em você: paz e constância não são o seu chão — seu ritmo vem de outro fundo, mais urgente. O retrato mostra qual.", "camNome": "➜ CAMINHO: CRIAR UM PORTO DE CALMA", "camTxt": "Pouco fleumático = pouco chão calmo. Crie um ritual fixo de recomposição: quem não tem onde descansar, descansa mal em qualquer lugar."}}], "fundoTxt": "E o fundo {F} colore tudo: é ele que aparece quando você está cansado, pressionado ou sem plateia.", "micro": {"4": "4 de 12 — ritmo de jogo, não de prova. Cada cena mede os quatro fundos de um jeito diferente.", "8": "METADE. As cenas mudam — festa, crítica, prazo — e o mapa segue pesando os quatro temperamentos."}, "unlock": {"titulo": "Tudo que o seu mapa enxergou", "itens": ["Como seu temperamento aparece no amor, no trabalho e sob pressão", "O ajuste fino da sua mistura, dimensão por dimensão", "Orientações práticas pra cada área da sua vida"], "href": "https://cronosdh.com.br/personalidade#personalidade-temperamentos", "nota": "Como seu temperamento aparece no amor, no trabalho e sob pressão — e o ajuste fino da sua mistura, dimensão por dimensão, com orientações práticas para cada área da sua vida. O relatório completo abre na ferramenta, após o desbloqueio."}, "metodo": "leitura descritiva do seu autorrelato — não é teste psicológico e não produz diagnóstico. Os índices descrevem tendências do seu jeito de reagir: um mapa pra agir sobre si, não um veredito sobre quem você é."};</script>
+<script>/* MOTOR PADRONIZADO va — molde aprovado no instrumento de 24 perguntas (19-20/12/2026).
+   Data-driven: window.MQDATA define a ferramenta. Dois modelos:
+   - 'soma': 1 dimensão medida, alternativas valem pontos, faixas por limiares.
+   - 'tipos': N dimensões, cada alternativa vota numa dimensão, faixas por contagem. */
+(function(){
+"use strict";
+var D=window.MQDATA; if(!D) return;
+var TOTAL=D.perguntas.length;
+var i=0,resp=[],concluido=false,ultimo=null,ocupado=false,slideAtual=0,ordemAtual=[];
+/*PURO-INICIO*/
+function embaralhar(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t;}return a;}
+function faixaSoma(score){return score<=D.limiares.baixaMax?'baixa':score<=D.limiares.mediaMax?'media':'alta';}
+function faixaContagem(c){return c>=D.bandasTipos.altaMin?'alta':c>=D.bandasTipos.mediaMin?'media':'baixa';}
+function motor(r){
+  if(D.tipo==='soma'){
+    var s=0; r.forEach(function(idx,k){s+=D.perguntas[k].o[idx][1];});
+    return {tipo:'soma',score:s,faixa:faixaSoma(s),max:D.scoreMax};
+  }
+  var cont=D.dims.map(function(){return 0;});
+  r.forEach(function(idx,k){cont[D.perguntas[k].o[idx][1]]++;});
+  var ordem=cont.map(function(c,d){return [c,d];}).sort(function(a,b){return b[0]-a[0];});
+  return {tipo:'tipos',cont:cont,faixas:cont.map(faixaContagem),dominante:ordem[0][1],segunda:ordem[1][1],total:D.perguntas.length};
+}
+/*PURO-FIM*/
+var MODOS=[
+ {id:'faces', nome:'😀 Responda com as carinhas'},
+ {id:'simnao',nome:'✅ SIM × NÃO'},
+ {id:'swipe', nome:'👉 Deslize os cartões'},
+ {id:'float', nome:'🎈 Pergunta flutuante'}];
+var FACES=['😖','😕','🙂','🤩'];
+var LETRAS=['A','B','C','D','E'];
+function el(id){return document.getElementById(id);}
+function mostrar(id){
+ ['mq-abertura','mq-quiz','mq-fim'].forEach(function(s){el(s).classList.toggle('mq-hidden',s!==id);});
+ if(id==='mq-abertura')atualizarRetomar();
+ var sec=el('quiz'); if(sec) sec.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function atualizarRetomar(){
+ var host=el('mq-retomar'); if(!host)return;
+ if(concluido&&ultimo){host.innerHTML='<button class="mq-big mq-ghost" style="margin-top:12px" onclick="MQ.irResultado()">Ver meu resultado<small>Seu retrato ficou guardado nesta página</small></button>';}
+ else if(i>0&&i<TOTAL){host.innerHTML='<button class="mq-big mq-ghost" style="margin-top:12px" onclick="MQ.continuar()">Continuar de onde parou<small>Você parou na pergunta '+(i+1)+' de '+TOTAL+' — suas respostas estão guardadas aqui</small></button>';}
+ else host.innerHTML='';
+}
+function comecar(){i=0;resp=[];concluido=false;ultimo=null;mostrar('mq-quiz');render();}
+function continuar(){mostrar('mq-quiz');render();}
+function irResultado(){if(!ultimo)return;mostrar('mq-fim');renderResultado(ultimo);}
+function emojiDe(q,orig){
+ var o=q.o[orig];
+ if(o[2])return o[2];
+ if(D.tipo==='soma'){var vals=q.o.map(function(x){return x[1];});var mx=Math.max.apply(null,vals);var mn=Math.min.apply(null,vals);var r=mx===mn?1:(o[1]-mn)/(mx-mn);return FACES[Math.round(r*3)];}
+ return FACES[orig%4];
+}
+function render(){
+ var q=D.perguntas[i],modo=MODOS[i%4];
+ ordemAtual=embaralhar(q.o.map(function(_,k){return k;}));
+ el('mq-prog').style.width=(i/TOTAL*100)+'%';
+ el('mq-qcount').textContent='PERGUNTA '+(i+1)+' DE '+TOTAL;
+ el('mq-qpct').textContent=Math.round(i/TOTAL*100)+'%';
+ el('mq-qmodo').textContent=modo.nome;
+ var cena=el('mq-cena'); cena.textContent=q.t; cena.className='mq-cena'+(modo.id==='float'?' mq-flutuante':'');
+ el('mq-back').style.visibility=i?'visible':'hidden';
+ var area=el('mq-area');
+ if(modo.id==='faces'){
+  area.innerHTML='<div class="mq-faces">'+ordemAtual.map(function(orig,pos){return '<button class="mq-face" style="animation-delay:'+(pos*0.07)+'s" onclick="MQ.responder('+orig+',this)"><span class="mq-emo">'+emojiDe(q,orig)+'</span><span class="mq-txt">'+q.o[orig][0]+'</span></button>';}).join('')+'</div>';
+ }else if(modo.id==='simnao'){
+  var ord=q.o.map(function(_,k){return k;});
+  if(D.tipo==='soma')ord.sort(function(a,b){return q.o[a][1]-q.o[b][1];});
+  var meio=Math.floor(ord.length/2);
+  var nao=embaralhar(ord.slice(0,meio)),sim=embaralhar(ord.slice(meio));
+  var opt=function(k){return '<button class="mq-snopt" onclick="MQ.responder('+k+',this)">'+q.o[k][0]+'</button>';};
+  area.innerHTML='<div class="mq-simnao"><div class="mq-sncol mq-snnao"><div class="mq-snhead">✋ NÃO</div>'+nao.map(opt).join('')+'</div><div class="mq-sncol mq-snsim"><div class="mq-snhead">SIM 👍</div>'+sim.map(opt).join('')+'</div></div><p style="text-align:center;color:rgba(255,255,255,.75);font-size:13px;font-weight:700;margin-top:10px">De um lado o NÃO, do outro o SIM — toque na frase que mais parece com você</p>';
+ }else if(modo.id==='swipe'){
+  slideAtual=0;
+  area.innerHTML='<div class="mq-carrossel" id="mq-carr">'+ordemAtual.map(function(orig,pos){return '<div class="mq-scard" style="animation-delay:'+(pos*0.06)+'s" onclick="MQ.responder('+orig+',this)"><div class="mq-letra">'+LETRAS[pos]+'</div><div class="mq-txt">'+q.o[orig][0]+'</div><div class="mq-toque">TOQUE PARA ESCOLHER ESTA →</div></div>';}).join('')+'</div>'+
+  '<div class="mq-setas"><button class="mq-seta" onclick="MQ.mover(-1)" aria-label="Cartão anterior">‹</button><div class="mq-bolinhas">'+ordemAtual.map(function(orig,pos){return '<button class="mq-bolinha'+(pos===0?' mq-on':'')+'" onclick="MQ.ir('+pos+')" aria-label="Ir para a alternativa '+(pos+1)+'"></button>';}).join('')+'</div><button class="mq-seta" onclick="MQ.mover(1)" aria-label="Próximo cartão">›</button></div>'+
+  '<p style="text-align:center;color:rgba(255,255,255,.75);font-size:13px;font-weight:700;margin-top:8px">Deslize os cartões ou toque numa bolinha — e toque no cartão pra responder</p>';
+  var carr=el('mq-carr');
+  carr.addEventListener('scroll',function(){var idx=Math.round(carr.scrollLeft/(carr.clientWidth*0.8+12));idx=Math.max(0,Math.min(q.o.length-1,idx));if(idx!==slideAtual){slideAtual=idx;pintarBolinhas();}},{passive:true});
+ }else{
+  area.innerHTML='<div class="mq-floatopts">'+ordemAtual.map(function(orig,pos){return '<button class="mq-fopt" style="animation-delay:'+(0.15+pos*0.13)+'s" onclick="MQ.responder('+orig+',this)">'+q.o[orig][0]+'</button>';}).join('')+'</div>';
+ }
+}
+function pintarBolinhas(){var bs=document.querySelectorAll('#mq-quiz .mq-bolinha');for(var k=0;k<bs.length;k++)bs[k].classList.toggle('mq-on',k===slideAtual);}
+function ir(k){var carr=el('mq-carr');if(!carr)return;slideAtual=k;carr.scrollTo({left:k*(carr.clientWidth*0.8+12),behavior:'smooth'});pintarBolinhas();}
+function mover(d){ir(Math.max(0,Math.min(D.perguntas[i].o.length-1,slideAtual+d)));}
+function confete(){
+ var host=el('mq-confete');if(!host)return;var cores=['#f59e0b','#ec4899','#8b5cf6','#22d3ee','#34d399'];
+ var h='';for(var k=0;k<16;k++){h+='<i style="left:'+(8+Math.random()*84)+'%;top:'+(Math.random()*30)+'%;background:'+cores[k%5]+';animation-delay:'+(Math.random()*0.25)+'s"></i>';}
+ host.innerHTML=h;setTimeout(function(){host.innerHTML='';},1400);
+}
+function toast(txt,cb){
+ var t=el('mq-toast');t.textContent=txt;t.classList.add('mq-on');
+ setTimeout(function(){t.classList.remove('mq-on');setTimeout(cb,260);},2100);
+}
+function responder(idx,elm){
+ if(ocupado)return;ocupado=true;
+ if(elm)elm.classList.add('mq-optsel');
+ confete();
+ resp[i]=idx;i++;
+ el('mq-prog').style.width=(i/TOTAL*100)+'%';
+ el('mq-qpct').textContent=Math.round(i/TOTAL*100)+'%';
+ setTimeout(function(){
+  if(i>=TOTAL){el('mq-qcount').textContent='DESENHANDO SEU RETRATO…';setTimeout(finalizar,700);ocupado=false;return;}
+  if(D.micro&&D.micro[i]){toast(D.micro[i],function(){render();ocupado=false;});}
+  else{render();ocupado=false;}
+ },430);
+}
+function voltar(){if(ocupado||i<=0)return;i--;render();}
+function finalizar(){ultimo=motor(resp);concluido=true;mostrar('mq-fim');renderResultado(ultimo);}
+/* ---------- gráficos ---------- */
+function zonaNome(f){return f==='baixa'?'ZONA BAIXA':f==='media'?'ZONA DO MEIO':'ZONA ALTA';}
+function zonaCls(f){return f==='baixa'?'mq-zb':f==='media'?'mq-zm':'mq-za';}
+function camCls(f){return f==='baixa'?'mq-camb':f==='media'?'mq-camm':'mq-cama';}
+function gaugeSVG(m){
+ var cx=190,cy=178,R=132,cores={baixa:'#db2777',media:'#d97706',alta:'#7c3aed'};
+ var f1=(D.limiares.baixaMax+0.5)/m.max, f2=(D.limiares.mediaMax+0.5)/m.max;
+ function pt(f,r){var a=Math.PI-(f*Math.PI);return [(cx+r*Math.cos(a)).toFixed(1),(cy-r*Math.sin(a)).toFixed(1)];}
+ function arco(fa,fb,cor){var p1=pt(fa,R),p2=pt(fb,R);return '<path d="M '+p1[0]+' '+p1[1]+' A '+R+' '+R+' 0 0 1 '+p2[0]+' '+p2[1]+'" fill="none" stroke="'+cor+'" stroke-width="26" stroke-linecap="butt" opacity="0.92"/>';}
+ var s='<svg viewBox="0 0 380 208" style="width:100%;height:auto;display:block" role="img" aria-label="Medidor do seu resultado">';
+ s+=arco(0,f1,cores.baixa)+arco(f1,f2,cores.media)+arco(f2,1,cores.alta);
+ var pd=pt(m.score/m.max,R);
+ s+='<circle cx="'+pd[0]+'" cy="'+pd[1]+'" r="11" fill="#f59e0b" stroke="#fff" stroke-width="3.5"/>';
+ s+='<text x="190" y="128" text-anchor="middle" font-size="44" font-weight="900" fill="#2e1065">'+m.score+'<tspan font-size="19" fill="#5b4a85"> de '+m.max+'</tspan></text>';
+ s+='<text x="190" y="156" text-anchor="middle" font-size="13.5" font-weight="900" fill="'+cores[m.faixa]+'">'+D.bandas[m.faixa].key.toUpperCase()+'</text>';
+ s+='<text x="34" y="200" font-size="11.5" font-weight="800" fill="#5b4a85">'+D.dims[0].pb+'</text>';
+ s+='<text x="346" y="200" text-anchor="end" font-size="11.5" font-weight="800" fill="#5b4a85">'+D.dims[0].pa+'</text>';
+ return s+'</svg>';
+}
+function radarSVG(m){
+ var N=D.dims.length,cx=190,cy=168,R=100;
+ var ang=function(k){return -Math.PI/2+k*2*Math.PI/N;};
+ var pt=function(k,r){return [(cx+r*Math.cos(ang(k))).toFixed(1),(cy+r*Math.sin(ang(k))).toFixed(1)];};
+ var s='<svg viewBox="0 0 380 336" style="width:100%;height:auto;display:block" role="img" aria-label="Gráfico com as suas dimensões">';
+ [1,0.66,0.33].forEach(function(f){s+='<polygon points="'+Array.from({length:N},function(_,k){return pt(k,R*f).join(',');}).join(' ')+'" fill="none" stroke="#e3d7f7" stroke-width="1.5"/>';});
+ for(var k=0;k<N;k++){var p=pt(k,R);s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0]+'" y2="'+p[1]+'" stroke="#e9e2fa" stroke-width="1.2"/>';}
+ s+='<polygon class="mq-poly" style="transform-origin:190px 168px" points="'+m.cont.map(function(c,k){return pt(k,R*Math.max(c/m.total,0.03)).join(',');}).join(' ')+'" fill="rgba(139,92,246,.42)" stroke="#7c3aed" stroke-width="3" stroke-linejoin="round"/>';
+ m.cont.forEach(function(c,k){var p=pt(k,Math.max(R*c/m.total,9));s+='<circle class="mq-ponto" style="animation-delay:'+(0.5+k*0.09)+'s" cx="'+p[0]+'" cy="'+p[1]+'" r="6.5" fill="'+(D.dims[k].cor||'#f59e0b')+'" stroke="#fff" stroke-width="2.5"/>';});
+ for(var k2=0;k2<N;k2++){var p2=pt(k2,R+20);var anch=Math.abs(Math.cos(ang(k2)))<0.35?'middle':(Math.cos(ang(k2))>0?'start':'end');
+  s+='<text x="'+p2[0]+'" y="'+(p2[1]+4)+'" text-anchor="'+anch+'" font-size="11.5" font-weight="800" fill="#2e1065">'+D.dims[k2].curto+' '+m.cont[k2]+'</text>';}
+ return s+'</svg>';
+}
+function dimCardSoma(m){
+ var dim=D.dims[0],b=D.bandas[m.faixa];
+ return '<div class="mq-dimcard"><div class="mq-dhead"><h4>'+dim.n+'</h4><span class="mq-score">'+m.score+' de '+m.max+'</span></div>'+
+ '<span class="mq-zona '+zonaCls(m.faixa)+'">'+zonaNome(m.faixa)+' · '+(m.faixa==='baixa'?dim.pb:m.faixa==='alta'?dim.pa:'faixa do meio')+'</span>'+
+ '<div class="mq-minitrack"><span class="mq-minimark" style="left:'+(m.score/m.max*100)+'%"></span></div><div class="mq-polos"><span>'+dim.pb+'</span><span>'+dim.pa+'</span></div>'+
+ '<p class="mq-oque">🧭 <b>O que é:</b> '+dim.oque+'</p>'+
+ '<p class="mq-leitura"><b>Onde você caiu:</b> '+b.txt+'</p>'+
+ '<div class="mq-caminho '+camCls(m.faixa)+'"><b class="mq-nome">'+b.camNome+'</b>'+b.camTxt+'</div></div>';
+}
+function dimCardTipo(d,m){
+ var dim=D.dims[d],c=m.cont[d],f=m.faixas[d],L=D.leituras[d][f],pct=Math.round(c/m.total*100);
+ return '<div class="mq-dimcard"><div class="mq-dhead"><h4>'+dim.n+'</h4><span class="mq-score">'+pct+'% · '+c+' de '+m.total+'</span></div>'+
+ '<span class="mq-zona '+zonaCls(f)+'">'+zonaNome(f)+' · '+(f==='baixa'?dim.pb:f==='alta'?dim.pa:'fundo presente')+'</span>'+
+ '<div class="mq-minitrack"><span class="mq-minimark" style="left:'+pct+'%"></span></div><div class="mq-polos"><span>'+dim.pb+'</span><span>'+dim.pa+'</span></div>'+
+ '<p class="mq-oque">🧭 <b>O que é:</b> '+dim.oque+'</p>'+
+ '<p class="mq-leitura"><b>Onde você caiu:</b> '+L.txt+'</p>'+
+ '<div class="mq-caminho '+camCls(f)+'"><b class="mq-nome">'+L.camNome+'</b>'+L.camTxt+'</div></div>';
+}
+function unlockHTML(teaser){
+ var u=D.unlock;
+ return '<div class="mq-tranca"><div class="mq-blurwrap" aria-hidden="true">'+teaser+'</div>'+
+ '<div class="mq-unlock"><div class="mq-kicker" style="color:var(--selo)">RELATÓRIO COMPLETO</div><h3>'+u.titulo+'</h3>'+
+ '<ul>'+u.itens.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul>'+
+ '<div class="mq-preco">R$ 19,90</div><div class="mq-per">o teste completo é grátis · o relatório completo, se quiser, é este valor único</div>'+
+ '<a class="mq-big mq-gold" href="'+u.href+'" style="text-decoration:none">Desbloquear relatório completo · R$ 19,90</a>'+
+ '<p class="mq-note" style="text-align:left;margin-top:12px">'+u.nota+'</p></div></div>';
+}
+function renderResultado(m){
+ var host=el('mq-resultado'),html='';
+ if(m.tipo==='soma'){
+  var b=D.bandas[m.faixa];
+  html+='<div class="mq-kicker" style="margin-top:6px">SEU RESULTADO PARCIAL · GRÁTIS, NA HORA</div>'+
+  '<div class="mq-rtitle">'+b.key+'</div>'+
+  '<p class="mq-rsub">Sua palhinha mediu <b style="color:#fff">'+D.dims[0].n.toLowerCase()+'</b>: você caiu na <b style="color:#fff">'+zonaNome(m.faixa).toLowerCase()+'</b> ('+m.score+' de '+m.max+'). A leitura dessa faixa está na carta abaixo — o retrato inteiro está no relatório completo.</p>'+
+  '<div class="mq-chartcard"><h3>🧭 SEU MEDIDOR</h3>'+gaugeSVG(m)+
+  '<div class="mq-legenda"><span>🟠 seu ponto</span><span>🌸 zona baixa</span><span>🟡 zona do meio</span><span>🟣 zona alta</span></div>'+
+  '<p class="mq-note" style="text-align:center;margin-top:8px">Onde o ponto para, a faixa se define — e <b>cada faixa aponta um caminho</b>, na carta abaixo.</p></div>'+
+  dimCardSoma(m);
+  var teaser=D.teaser.map(function(t){return '<div class="mq-dimcard"><div class="mq-dhead"><h4>'+t.n+'</h4></div><p class="mq-oque">🧭 <b>O que é:</b> '+t.oque+'</p><p class="mq-leitura"><b>Onde você caiu:</b> medido no teste completo, dimensão por dimensão, com a leitura do seu retrato.</p></div>';}).join('');
+  html+=unlockHTML(teaser);
+ }else{
+  var dom=D.dims[m.dominante],fundo=D.dims[m.segunda],Ld=D.leituras[m.dominante][m.faixas[m.dominante]];
+  html+='<div class="mq-kicker" style="margin-top:6px">SEU RESULTADO · GRÁTIS, NA HORA</div>'+
+  '<div class="mq-rtitle">'+dom.n+' <em style="font-style:normal;color:var(--gold2)">manda.</em></div>'+
+  '<p class="mq-rsub"><b style="color:#fff">'+dom.n+' dominante, com fundo '+fundo.n.toLowerCase()+'.</b> '+Ld.txt+'<br><br>'+D.fundoTxt.replace('{F}',fundo.n.toLowerCase())+'</p>'+
+  '<div class="mq-chartcard"><h3>🧭 SEU MAPA</h3>'+radarSVG(m)+
+  '<div class="mq-bcentro"><span>SUA MARCA</span><b>'+dom.n+'</b><span>'+Math.round(m.cont[m.dominante]/m.total*100)+'%</span></div>'+
+  '<div class="mq-legenda"><span>🟠 seu ponto em cada dimensão</span><span>🟣 sua área no mapa</span></div>'+
+  '<p class="mq-note" style="text-align:center;margin-top:8px">Quanto mais o ponto se afasta do centro, mais aquele fundo manda em você. <b>Cada zona aponta um caminho</b> — eles estão nas cartas abaixo.</p></div>'+
+  dimCardTipo(m.dominante,m)+dimCardTipo(m.segunda,m);
+  var resto=D.dims.map(function(_,d){return d;}).filter(function(d){return d!==m.dominante&&d!==m.segunda;});
+  html+=unlockHTML(resto.map(function(d){return dimCardTipo(d,m);}).join(''));
+ }
+ html+='<div class="mq-metodo"><b>Como ler este retrato:</b> '+D.metodo+'</div>'+
+ '<button class="mq-big mq-ghost" style="margin-top:6px" onclick="MQ.comecar()">Responder de novo</button>';
+ host.innerHTML=html;
+}
+window.MQ={comecar:comecar,continuar:continuar,irResultado:irResultado,responder:responder,voltar:voltar,ir:ir,mover:mover};
+window.__mq={motor:motor,faixaSoma:faixaSoma,faixaContagem:faixaContagem,embaralhar:embaralhar,D:D};
+/* vídeo da abertura: toque desmuta (padrão das páginas va) — só quando a página não tem handler próprio */
+if(D.hvidProprio){
+ var v=document.getElementById('hvid');
+ if(v){v.addEventListener('click',function(){if(v.muted){v.muted=false;v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){});}else{v.muted=true;}});}
+}
+atualizarRetomar();
+})();
+</script>
+
 <div class="wrap">
 <div class="screens">
 <figure class="screen">
@@ -341,46 +675,7 @@ footer p a.xhome{color:var(--petrol);font-weight:700;text-decoration:none;border
 <p style="margin-top:8px">Instrumento de autoconhecimento — não é diagnóstico nem substitui avaliação profissional.</p>
 </footer>
 </div>
-<script>
-(function(){
-var v=document.getElementById('hvid');
-if(v){v.addEventListener('click',function(){if(v.muted){v.muted=false;v.currentTime=0;v.play();}else{v.muted=true;}});}
-var T={S:{n:'Sanguíneo',c:'#ff8a3d',r:'Você acende rápido e contagia a sala — mas o que acende rápido também apaga rápido. Seu risco não é falta de energia: é começar dez coisas e terminar a que deu plateia.'},
-C:{n:'Colérico',c:'#ff3d5e',r:'Você decide no calor e tira do papel como ninguém — e cobra à noite o preço da pressa. Seu risco não é fraqueza: é atropelar gente no caminho e chamar isso de eficiência.'},
-M:{n:'Melancólico',c:'#8b5cf6',r:'Você sente fundo, guarda e remói — o que os outros esquecem em um dia, você carrega por um mês. Seu risco não é sensibilidade: é transformar profundidade em prisão.'},
-F:{n:'Fleumático',c:'#2dd4bf',r:'Você sustenta o que os outros largam no primeiro vento — calma rara. Seu risco não é preguiça: é adiar a própria vida chamando adiamento de paz.'}};
-var Q=[
-['Chegou um problema inesperado. Seu primeiro movimento?', [['Ligo pra alguém e já falo tudo','S'],['Decido e resolvo na hora','C'],['Fico remoendo o pior cenário','M'],['Respiro e espero a poeira baixar','F']]],
-['Numa festa onde você conhece pouca gente…',[['Em 10 minutos já fiz amigos','S'],['Observo quem manda no ambiente','C'],['Prefiro uma conversa profunda no canto','M'],['Fico de boa, sem precisar aparecer','F']]],
-['Alguém te critica na frente dos outros.',[['Dou risada e devolvo na brincadeira','S'],['Respondo na hora, sem baixar a cabeça','C'],['Guardo — e aquilo fica ecoando dias','M'],['Escuto, não reajo, sigo o dia','F']]],
-['Seu jeito de começar um projeto novo:',[['Empolgação total, conto pra todo mundo','S'],['Meta, prazo e mão na massa','C'],['Pesquiso tudo antes de dar o passo','M'],['Começo devagar, no meu ritmo','F']]],
-['O que mais te irrita nas pessoas?', [['Gente fria, sem energia','S'],['Lentidão e desculpa','C'],['Superficialidade','M'],['Pressão e cobrança o tempo todo','F']]],
-['Quando você está triste de verdade…',[['Procuro gente pra não ficar sozinho','S'],['Fico irritado e impaciente','C'],['Me fecho e sinto tudo em silêncio','M'],['Fico quieto, esperando passar','F']]],
-['Numa discussão com quem você ama:',[['Falo tudo, choro, depois passa','S'],['Quero resolver agora, do meu jeito','C'],['Lembro de cada palavra por semanas','M'],['Evito o confronto até onde dá','F']]],
-['Seu maior talento, segundo quem te conhece:',[['Alegrar e conectar pessoas','S'],['Fazer acontecer','C'],['Perceber o que ninguém percebe','M'],['Manter a calma quando tudo aperta','F']]],
-['Com prazos e rotina, você é…',[['Começo animado, termino no improviso','S'],['Entrego antes e cobro os outros','C'],['Perfeccionista: reviso até cansar','M'],['Constante, sem pressa e sem pausa','F']]],
-['Uma mudança grande na vida (cidade, emprego, relação):',[['Adoro a novidade','S'],['Encaro como desafio a vencer','C'],['Sofro antes, durante e depois','M'],['Prefiro que nada mude muito','F']]],
-['O que você mais teme ser?', [['Ignorado, sem ninguém por perto','S'],['Fraco, sem controle','C'],['Comum, sem profundidade','M'],['Pressionado, sem paz','F']]],
-['No fim do dia, sua bateria recarrega…',[['Com gente, conversa e risada','S'],['Com a sensação de missão cumprida','C'],['Sozinho, com música e pensamento','M'],['No silêncio, sem ninguém pedindo nada','F']]]];
-var i=0,score={S:0,C:0,M:0,F:0};
-var qs=document.getElementById('qstart'),qq=document.getElementById('qquiz'),qr=document.getElementById('qresult');
-function show(){document.getElementById('qcount').textContent='Pergunta '+(i+1)+' de 12';document.getElementById('qprog').style.width=(i/12*100)+'%';document.getElementById('qquestion').textContent=Q[i][0];
-document.getElementById('qopts').innerHTML=Q[i][1].map(function(o){return '<button class="qopt" data-k="'+o[1]+'">'+o[0]+'</button>';}).join('');
-Array.prototype.forEach.call(document.querySelectorAll('.qopt'),function(b){b.addEventListener('click',function(){pick(b.getAttribute('data-k'));});});}
-function pick(k){score[k]++;i++;if(i<12){show();}else{finish();}}
-function finish(){qq.classList.add('qhidden');qr.classList.remove('qhidden');
-var order=Object.keys(score).sort(function(a,b){return score[b]-score[a];});var d=order[0],s=order[1];
-document.getElementById('qheadline').innerHTML=T[d].n+' <em>manda.</em>';
-document.getElementById('qbars').innerHTML=order.map(function(k){return '<div class="qresbar"><label><span>'+T[k].n+'</span><span>'+Math.round(score[k]/12*100)+'%</span></label><div class="qtrack"><i style="width:'+(score[k]/12*100)+'%;background:'+T[k].c+'"></i></div></div>';}).join('');
-document.getElementById('qreading').innerHTML='<b>'+T[d].n+' dominante, com fundo '+T[s].n.toLowerCase()+'.</b><br>'+T[d].r+'<br><br>E o fundo '+T[s].n.toLowerCase()+' colore tudo: é ele que aparece quando você está cansado, pressionado ou sem plateia.';
-qr.scrollIntoView({behavior:'smooth',block:'start'});}
-function startQuiz(){qs.classList.add('qhidden');qr.classList.add('qhidden');qq.classList.remove('qhidden');i=0;score={S:0,C:0,M:0,F:0};show();}
-document.getElementById('qstartbtn').addEventListener('click',startQuiz);
-document.getElementById('herocta').addEventListener('click',startQuiz);
-document.getElementById('pricecta').addEventListener('click',startQuiz);
-document.getElementById('qredo').addEventListener('click',function(){qr.classList.add('qhidden');qs.classList.remove('qhidden');document.getElementById('quiz').scrollIntoView({behavior:'smooth',block:'start'});});
-})();
-</script>
+
 <div class="micro-assinatura" style="text-align:center;font-size:10px;line-height:1.5;letter-spacing:.02em;color:#7d8f85;opacity:.8;padding:12px 12px 16px">Licenciado por Kesler Soares Pereira | cronosDH</div>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"CronosDH","url":"https://cronosdh.com.br","sameAs":["https://www.instagram.com/cronosdh","https://www.linkedin.com/company/cronosdh"]},{"@type":"Person","name":"Kesler Soares Pereira","jobTitle":"Psicanalista","url":"https://cronosdh.com.br","worksFor":{"@type":"Organization","name":"CronosDH","url":"https://cronosdh.com.br"},"sameAs":["https://www.instagram.com/cronosdh","https://www.linkedin.com/company/cronosdh"]}]}</script>
 </body>

@@ -166,7 +166,364 @@ footer p{color:var(--mut);font-size:12.5px;margin-top:5px;line-height:1.5}
 </header>
 
 <div class="wrap">
-<section class="cv-sec"><h2 class="cv-h">Antes de ir pro teste, responde aqui</h2><p class="cv-sub">Três cenas do seu dia de trabalho, em formato de conversa. No fim, uma palhinha do seu jeito de comandar — e você decide se quer o retrato inteiro.</p><div class="cv-phone cv-chat" data-cv><div class="cv-head"><div class="cv-ava">C</div><div><b>Teste DISC</b><span>cronosDH · online agora</span></div></div><div class="cv-body"><div class="cv-msg">Posso te fazer 3 perguntas rápidas? É só uma palhinha do seu perfil — o DISC completo, com os 40 itens, é no site, grátis e sem cadastro. Responde pelo que você faz, não pelo que deveria fazer.</div><div class="cv-step" data-step><div class="cv-typing" aria-hidden="true"><i></i><i></i><i></i></div><div class="cv-msg" data-reveal>A reunião trava, ninguém decide e o relógio andando. Você…</div><div class="cv-opts" data-reveal><button type="button" class="cv-opt" data-v="0">Espero alguém puxar — observo primeiro</button><button type="button" class="cv-opt" data-v="1">Sugiro um caminho e vejo quem acompanha</button><button type="button" class="cv-opt" data-v="2">Decido na hora e puxo todo mundo junto</button></div></div><div class="cv-step" data-step><div class="cv-typing" aria-hidden="true"><i></i><i></i><i></i></div><div class="cv-msg" data-reveal>O prazo aperta e o plano começa a desandar. E aí?</div><div class="cv-opts" data-reveal><button type="button" class="cv-opt" data-v="0">Reviso o detalhe pra não errar na pressa</button><button type="button" class="cv-opt" data-v="1">Reorganizo as prioridades e sigo o plano</button><button type="button" class="cv-opt" data-v="2">Acelero, cobro resultado e resolvo no caminho</button></div></div><div class="cv-step" data-step><div class="cv-typing" aria-hidden="true"><i></i><i></i><i></i></div><div class="cv-msg" data-reveal>Você discorda de alguém na frente de todo mundo. Como sai?</div><div class="cv-opts" data-reveal><button type="button" class="cv-opt" data-v="0">Guardo pra não criar atrito — clima importa</button><button type="button" class="cv-opt" data-v="1">Negocio um meio-termo que funcione pros dois</button><button type="button" class="cv-opt" data-v="2">Falo direto, mesmo que incomode — rodeio não resolve</button></div></div><div class="cv-step" data-step data-result><div class="cv-typing" aria-hidden="true"><i></i><i></i><i></i></div><div data-reveal><div class="cv-msg"><div class="cv-band" data-band="leve"><div class="cv-key">Sua palhinha · tendência de bastidor</div><p>Pelas suas respostas, você não é quem invade a sala — é quem sustenta ela. Observa antes de falar, protege o clima e confere o detalhe que o apressado esqueceu. Isso cheira a S e C fortes: constância e precisão mandando no seu jeito. O risco? Ser atropelado por quem fala mais alto — e engolir o que devia ter dito.</p></div><div class="cv-band" data-band="mod"><div class="cv-key">Sua palhinha · tendência de equilíbrio</div><p>Você muda de marcha conforme a cena: decide quando precisa, segura quando o clima pede. É o perfil de quem tem os quatro fatores em doses parecidas — adapta fácil, mas às vezes ninguém sabe qual é o seu jeito de verdade. Nem você.</p></div><div class="cv-band" data-band="alto"><div class="cv-key">Sua palhinha · tendência de frente</div><p>Você decide antes do café esfriar — e cobra na mesma velocidade. Suas respostas desenham D e I puxando o volante: resultado, palco e pouca paciência pra rodeio. Ganha a sala rápido. O preço costuma ser o detalhe esquecido e a pessoa atropelada no caminho.</p></div></div><div class="cv-note" style="margin-top:9px">Isso é só a palhinha de 3 perguntas — ela não fecha o seu predominante. O DISC completo tem 40 itens em escala de 1 a 4 e mede a intensidade dos quatro fatores — D, I, S e C — com o resultado na hora. Fazer é grátis e sem cadastro; o relatório completo, se quiser, é R$ 19,90.</div><a class="cv-cta" style="margin-top:9px" href="https://cronosdh.com.br/personalidade#personalidade-disc">Fazer meu DISC completo<small>40 itens · grátis · sem cadastro · resultado na hora</small></a><button type="button" class="cv-restart">↺ responder de novo</button></div></div></div></div></section>
+<style>.mqsec{--roxo:#2e1065;--roxo2:#45207f;--violeta:#8b5cf6;--violeta2:#a78bfa;--pink:#ec4899;--gold:#f59e0b;--gold2:#fbbf24;--cyan:#22d3ee;--ink:#22103f;--soft:#5b4a85;--line:#e3d7f7;--paper:#ffffff;--selo:#b45309;--selo-bg:#fef3c7;--selo-line:#f59e0b}
+@keyframes mqflutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-26px)}}
+.mqsec .mq-hidden{display:none!important}
+.mqsec .mq-cardw{background:var(--paper);border-radius:24px;box-shadow:0 14px 30px rgba(0,0,0,.28);padding:20px;margin:16px 0}
+.mqsec .mq-note{font-size:15px;line-height:1.55;color:var(--soft)}
+.mqsec .mq-note b{color:var(--ink)}
+.mqsec .mq-big{display:block;width:100%;border:0;border-radius:999px;background:linear-gradient(92deg,var(--violeta),var(--pink));color:#fff;font-size:19px;font-weight:900;padding:19px;cursor:pointer;text-align:center;text-decoration:none;min-height:58px;box-shadow:0 12px 26px rgba(236,72,153,.35),inset 0 -4px 0 rgba(0,0,0,.18);transition:transform .12s}
+.mqsec .mq-big:active{transform:scale(.97)}
+.mqsec .mq-big small{display:block;font-size:13.5px;font-weight:600;opacity:.9;margin-top:3px}
+.mqsec .mq-big.mq-gold{background:linear-gradient(92deg,#d97706,var(--gold2));box-shadow:0 12px 26px rgba(245,158,11,.4),inset 0 -4px 0 rgba(0,0,0,.18);color:#2b1503;animation:mqpulsa 2.2s ease-in-out infinite}
+@keyframes mqpulsa{0%,100%{box-shadow:0 12px 26px rgba(245,158,11,.35),inset 0 -4px 0 rgba(0,0,0,.18)}50%{box-shadow:0 12px 34px rgba(245,158,11,.65),inset 0 -4px 0 rgba(0,0,0,.18)}}
+.mqsec .mq-big.mq-ghost{background:rgba(255,255,255,.12);color:#fff;border:2px solid rgba(167,139,250,.7);box-shadow:none}
+.mqsec /* ---------- QUIZ: UMA PERGUNTA POR TELA CHEIA ---------- */
+.mq-qwrap{min-height:calc(100dvh - 96px);display:flex;flex-direction:column;padding:14px 2px 26px}
+.mqsec .mq-qtop{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.mqsec .mq-qcount{font-weight:900;color:#fff;font-size:14px;letter-spacing:.04em}
+.mqsec .mq-qpct{font-weight:900;color:var(--gold2);font-size:14px}
+.mqsec .mq-progress{height:12px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden;margin:10px 0 6px;box-shadow:inset 0 2px 5px rgba(0,0,0,.3)}
+.mqsec .mq-progress i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--pink),var(--violeta));border-radius:99px;width:0;transition:width .55s cubic-bezier(.2,.9,.3,1.2);box-shadow:0 0 14px rgba(236,72,153,.7)}
+.mqsec .mq-qmodo{font-size:12px;font-weight:800;color:var(--violeta2);letter-spacing:.1em;text-transform:uppercase}
+.mqsec .mq-qdim{display:inline-block;background:linear-gradient(92deg,var(--violeta),var(--pink));color:#fff;font-weight:900;font-size:12.5px;padding:7px 13px;border-radius:999px;letter-spacing:.06em;box-shadow:0 6px 14px rgba(0,0,0,.3)}
+.mqsec .mq-qlabel{margin-top:16px;font-weight:900;font-size:12.5px;letter-spacing:.16em;color:var(--gold2)}
+.mqsec .mq-cena{font-size:26px;font-weight:900;line-height:1.3;color:#fff;margin-top:7px;text-shadow:0 3px 14px rgba(0,0,0,.3);animation:mqentra .35s ease}
+.mqsec .mq-cena.mq-flutuante{animation:mqentra .35s ease,mqflutua 6s ease-in-out .4s infinite}
+@keyframes mqentra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.mqsec .mq-rlabel{margin-top:20px;font-weight:900;font-size:12.5px;letter-spacing:.16em;color:var(--cyan)}
+.mqsec #mq-area{margin-top:10px;flex:1}
+.mqsec .mq-back{background:none;border:0;font-weight:800;color:rgba(255,255,255,.75);font-size:13.5px;padding:12px 2px;cursor:pointer;min-height:44px;text-align:left}
+.mqsec /* tipo A — carinhas grandes */
+.mq-faces{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mqsec .mq-face{background:var(--paper);border:0;border-radius:22px;padding:16px 13px 14px;cursor:pointer;text-align:center;box-shadow:0 10px 22px rgba(0,0,0,.28),inset 0 -4px 0 rgba(46,16,101,.10);animation:mqsobe .4s ease both;transition:transform .12s}
+.mqsec .mq-face .mq-emo{font-size:52px;line-height:1.15;display:block}
+.mqsec .mq-face .mq-txt{font-size:14.5px;font-weight:700;line-height:1.4;color:var(--ink);display:block;margin-top:7px}
+.mqsec .mq-face:active{transform:scale(.96)}
+.mqsec /* tipo B — SIM × NÃO */
+.mq-simnao{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mqsec .mq-sncol{border-radius:22px;padding:13px 11px 11px;animation:mqsobe .4s ease both}
+.mqsec .mq-snnao{background:linear-gradient(170deg,#3b0764,#581c87);border:2px solid #f472b6}
+.mqsec .mq-snsim{background:linear-gradient(170deg,#065f46,#047857);border:2px solid #34d399}
+.mqsec .mq-snhead{font-size:27px;font-weight:900;text-align:center;letter-spacing:.05em;margin-bottom:10px}
+.mqsec .mq-snnao .mq-snhead{color:#f9a8d4}
+.mqsec .mq-snsim .mq-snhead{color:#6ee7b7}
+.mqsec .mq-snopt{display:block;width:100%;background:rgba(255,255,255,.96);border:0;border-radius:16px;padding:14px 12px;font-size:14.5px;font-weight:700;line-height:1.4;color:var(--ink);cursor:pointer;margin-bottom:10px;min-height:64px;box-shadow:0 6px 14px rgba(0,0,0,.25);transition:transform .12s}
+.mqsec .mq-snopt:active{transform:scale(.96)}
+.mqsec /* tipo C — cartões deslizáveis + bolinhas */
+.mq-carrossel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.mqsec .mq-carrossel::-webkit-scrollbar{display:none}
+.mqsec .mq-scard{flex:0 0 80%;scroll-snap-align:center;background:var(--paper);border:3px solid transparent;border-radius:24px;padding:22px 19px;cursor:pointer;text-align:left;box-shadow:0 12px 26px rgba(0,0,0,.3);animation:mqsobe .4s ease both}
+.mqsec .mq-scard .mq-letra{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--violeta),var(--pink));color:#fff;font-weight:900;font-size:19px;display:grid;place-items:center;margin-bottom:12px}
+.mqsec .mq-scard .mq-txt{font-size:18px;font-weight:800;line-height:1.45;color:var(--ink)}
+.mqsec .mq-scard .mq-toque{margin-top:14px;font-size:12.5px;font-weight:800;color:var(--pink);letter-spacing:.05em}
+.mqsec .mq-setas{display:flex;justify-content:space-between;align-items:center;margin-top:2px}
+.mqsec .mq-seta{background:rgba(255,255,255,.15);border:2px solid rgba(167,139,250,.7);color:#fff;width:48px;height:48px;border-radius:50%;font-size:22px;font-weight:900;cursor:pointer}
+.mqsec .mq-bolinhas{display:flex;gap:12px;justify-content:center}
+.mqsec .mq-bolinha{width:22px;height:22px;border-radius:50%;border:3px solid #fff;background:transparent;cursor:pointer;padding:0;transition:transform .15s,background .15s}
+.mqsec .mq-bolinha.mq-on{background:var(--gold2);transform:scale(1.25)}
+.mqsec .mq-bolinha:active{transform:scale(1.35)}
+.mqsec /* tipo D — flutuantes */
+.mq-floatopts{display:grid;gap:12px}
+.mqsec .mq-fopt{background:var(--paper);border:0;border-radius:20px;padding:18px;font-size:16.5px;font-weight:800;line-height:1.45;color:var(--ink);cursor:pointer;text-align:left;box-shadow:0 12px 24px rgba(0,0,0,.3),inset 0 -4px 0 rgba(46,16,101,.10);animation:mqsobe .5s cubic-bezier(.2,.9,.3,1.25) both;transition:transform .12s}
+.mqsec .mq-fopt:active{transform:scale(.97)}
+@keyframes mqsobe{from{opacity:0;transform:translateY(26px) scale(.96)}to{opacity:1;transform:none}}
+.mqsec .mq-optsel{outline:4px solid var(--gold2)!important;transform:scale(1.03)!important}
+.mqsec .mq-confete{position:fixed;inset:0;pointer-events:none;z-index:80;overflow:hidden}
+.mqsec .mq-confete i{position:absolute;width:10px;height:10px;border-radius:3px;animation:mqcai 0.9s ease-out both}
+@keyframes mqcai{from{opacity:1;transform:translateY(0) rotate(0)}to{opacity:0;transform:translateY(120px) rotate(300deg)}}
+.mqsec #mq-toast{position:fixed;left:50%;top:16%;transform:translateX(-50%) scale(.9);z-index:90;background:var(--paper);color:var(--ink);border-radius:20px;padding:18px 20px;font-size:16px;font-weight:700;line-height:1.5;max-width:min(88vw,440px);box-shadow:0 20px 44px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;border-top:6px solid var(--gold)}
+#mq-toast.mq-on{opacity:1;transform:translateX(-50%) scale(1)}
+.mqsec /* ---------- RESULTADO ---------- */
+.mq-rtitle{color:#fff;font-size:27px;font-weight:900;line-height:1.22;margin-top:18px;text-shadow:0 3px 14px rgba(0,0,0,.3)}
+.mqsec .mq-rsub{color:var(--violeta2);font-size:15.5px;line-height:1.55;margin-top:8px;font-weight:600}
+.mqsec .mq-chartcard{background:var(--paper);border-radius:28px;box-shadow:0 18px 38px rgba(0,0,0,.35);padding:20px 14px 16px;margin:18px 0 6px;position:relative}
+.mqsec .mq-chartcard h3{text-align:center;font-size:14px;letter-spacing:.14em;font-weight:900;color:var(--roxo)}
+.mqsec .mq-bcentro{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);text-align:center;width:118px;pointer-events:none}
+.mqsec .mq-bcentro b{display:block;font-size:14.5px;line-height:1.25;color:var(--roxo)}
+.mqsec .mq-bcentro span{font-size:12px;font-weight:800;color:var(--pink)}
+.mqsec .mq-poly{transform-origin:190px 168px;animation:mqcresce 1.15s cubic-bezier(.2,.9,.3,1) .15s both}
+@keyframes mqcresce{from{transform:scale(.12);opacity:0}to{transform:scale(1);opacity:1}}
+.mqsec .mq-ponto{animation:mqaparece .5s ease both}
+@keyframes mqaparece{from{opacity:0}to{opacity:1}}
+.mqsec .mq-legenda{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font-size:12px;font-weight:800;color:var(--soft);margin-top:6px}
+.mqsec .mq-aberto{display:flex;align-items:center;gap:9px;background:#ecfdf5;border:1px solid #6ee7b7;color:#065f46;border-radius:14px;padding:12px 14px;font-weight:800;font-size:14px;margin:14px 0}
+.mqsec .mq-dimcard{background:var(--paper);border-radius:24px;box-shadow:0 12px 26px rgba(0,0,0,.26);padding:20px;margin:14px 0}
+.mqsec .mq-dimcard .mq-dhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.mqsec .mq-dimcard h4{font-size:19px;font-weight:900;color:var(--roxo);line-height:1.25}
+.mqsec .mq-score{font-size:13px;font-weight:900;color:#fff;background:var(--roxo);border-radius:999px;padding:6px 11px;white-space:nowrap}
+.mqsec .mq-zona{display:inline-block;font-weight:900;font-size:12.5px;padding:6px 12px;border-radius:999px;margin-top:10px;color:#fff}
+.mqsec .mq-zb{background:#db2777}
+.mqsec .mq-zm{background:#d97706}
+.mqsec .mq-za{background:#7c3aed}
+.mqsec .mq-minitrack{height:14px;border-radius:99px;background:linear-gradient(90deg,#f9a8d4 0 33%,#fbbf24 33% 66%,#a78bfa 66% 100%);position:relative;margin-top:10px}
+.mqsec .mq-minimark{position:absolute;top:-4px;width:7px;height:22px;background:var(--ink);border-radius:4px;transform:translateX(-3.5px);box-shadow:0 0 0 2px #fff}
+.mqsec .mq-polos{display:flex;justify-content:space-between;font-size:11px;color:var(--soft);font-weight:800;margin-top:5px}
+.mqsec .mq-oque{font-size:14px;font-weight:700;color:var(--soft);line-height:1.5;margin-top:11px}
+.mqsec .mq-leitura{font-size:15px;line-height:1.55;margin-top:9px;color:var(--ink)}
+.mqsec .mq-caminho{border-radius:16px;padding:15px 16px;margin-top:13px;font-size:14.5px;line-height:1.55}
+.mqsec .mq-caminho b.mq-nome{display:block;font-size:15px;margin-bottom:5px}
+.mqsec .mq-camb{background:#fdf2f8;border:2px dashed #f472b6;color:#831843}
+.mqsec .mq-camm{background:#fffbeb;border:2px dashed #f59e0b;color:#78350f}
+.mqsec .mq-cama{background:#f5f3ff;border:2px dashed #8b5cf6;color:#4c1d95}
+.mqsec .mq-metodo{background:rgba(255,255,255,.1);border:1.5px solid rgba(167,139,250,.5);border-radius:18px;padding:17px;font-size:13.5px;line-height:1.6;margin:16px 0;color:#ddd0fa}
+.mqsec .mq-kicker{color:var(--gold2);font-weight:900;letter-spacing:.15em;font-size:11.5px}
+.mqsec /* ---------- FECHO: PARCIAL EMBACADO + DESBLOQUEIO ---------- */
+.mq-tranca{margin:6px 0}
+.mqsec .mq-blurwrap{filter:blur(7px);-webkit-filter:blur(7px);user-select:none;pointer-events:none;max-height:320px;overflow:hidden;opacity:.75;-webkit-mask-image:linear-gradient(180deg,#000 50%,transparent 98%);mask-image:linear-gradient(180deg,#000 50%,transparent 98%)}
+.mqsec .mq-unlock{background:var(--paper);border-radius:24px;border:3px solid var(--gold);box-shadow:0 18px 38px rgba(0,0,0,.4);padding:22px 20px;margin-top:12px;text-align:center}
+.mqsec .mq-unlock h3{color:var(--roxo);font-size:21px;font-weight:900;line-height:1.3}
+.mqsec .mq-unlock ul{text-align:left;max-width:410px;margin:14px auto 4px;list-style:none}
+.mqsec .mq-unlock li{padding:5px 0;font-size:14.5px;color:var(--ink);line-height:1.5}
+.mqsec .mq-unlock li::before{content:"✓ ";color:#d97706;font-weight:900}
+.mqsec .mq-unlock .mq-preco{font-size:38px;font-weight:900;color:var(--roxo);line-height:1.1;margin-top:10px}
+.mqsec .mq-unlock .mq-per{color:var(--soft);font-size:13px;margin-bottom:14px}
+@media (prefers-reduced-motion: reduce){.mqsec *{animation:none!important;transition:none!important}}
+.mqsec{background:radial-gradient(130% 95% at 50% 0%,#6d28d9 0%,#2e1065 52%,#1d0845 100%);border-radius:28px;padding:28px 16px 36px;margin:30px 0 10px;color:#fff;position:relative;overflow:hidden;box-shadow:0 20px 44px rgba(46,16,101,.35);font-family:'Poppins',-apple-system,'Segoe UI',Roboto,sans-serif}
+.mqsec *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+.mqsec .mq-kick{color:var(--gold2);font-weight:900;letter-spacing:.15em;font-size:11.5px;text-align:center}
+.mqsec .mq-h{font-size:25px;font-weight:900;line-height:1.2;text-align:center;margin-top:8px;color:#fff}
+.mqsec .mq-sub2{text-align:center;color:#ddd0fa;font-size:14.5px;line-height:1.55;margin:9px auto 0;max-width:460px;font-weight:600}
+.mqsec .mq-intro{background:var(--paper);color:var(--ink);border-radius:20px;padding:16px 17px;font-size:14.5px;line-height:1.55;margin-top:16px;box-shadow:0 12px 26px rgba(0,0,0,.28)}
+.mqsec .mq-dimcard .mq-barra{height:12px;border-radius:99px;background:#e9e2fa;overflow:hidden;margin-top:10px}
+.mqsec .mq-dimcard .mq-barra i{display:block;height:100%;border-radius:99px}
+.mqsec .mq-gauge-leg{display:flex;justify-content:space-between;font-size:11px;font-weight:800;color:var(--soft);margin-top:2px}
+</style>
+<section class="mqsec" id="quiz">
+ <div class="mq-kick">DISC · PALHINHA GRÁTIS</div>
+ <h2 class="mq-h">Antes de ir pro teste, responde aqui</h2>
+ <p class="mq-sub2">Três cenas do seu dia de trabalho, em formato de conversa. No fim, uma palhinha do seu jeito de comandar — e você decide se quer o retrato inteiro.</p>
+ <div id="mq-abertura">
+  <button class="mq-big" style="margin-top:18px" onclick="MQ.comecar()">COMEÇAR AGORA<small>3 perguntas · 30 segundos · resultado na hora</small></button>
+  <div id="mq-retomar"></div>
+  <div class="mq-intro">Posso te fazer 3 perguntas rápidas? É só uma palhinha do seu perfil — o DISC completo, com os 40 itens, é no site, grátis e sem cadastro. Responde pelo que você faz, não pelo que deveria fazer.</div>
+ </div>
+ <div id="mq-quiz" class="mq-hidden">
+  <div class="mq-qwrap">
+   <div class="mq-qtop"><span class="mq-qcount" id="mq-qcount">PERGUNTA 1 DE 3</span><span class="mq-qpct" id="mq-qpct">0%</span></div>
+   <div class="mq-progress"><i id="mq-prog"></i></div>
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:4px"><span class="mq-qmodo" id="mq-qmodo"></span><span class="mq-qdim">RESPONDA PELA SUA VIDA REAL</span></div>
+   <div class="mq-qlabel">A CENA</div>
+   <div class="mq-cena" id="mq-cena"></div>
+   <div class="mq-rlabel">SUA RESPOSTA — TOQUE PRA RESPONDER</div>
+   <div id="mq-area"></div>
+   <button class="mq-back" id="mq-back" onclick="MQ.voltar()">‹ voltar</button>
+  </div>
+ </div>
+ <div id="mq-fim" class="mq-hidden"><div id="mq-resultado"></div></div>
+ <div class="mq-confete" id="mq-confete"></div>
+ <div id="mq-toast"></div>
+</section>
+<script>window.MQDATA={"tipo": "soma", "hvidProprio": false, "dims": [{"n": "Seu jeito de comandar", "pb": "bastidor", "pa": "frente", "oque": "É onde você se posiciona quando o trabalho aperta: sustenta a sala em silêncio — ou vai pra frente, decide e puxa todo mundo junto."}], "perguntas": [{"t": "A reunião trava, ninguém decide e o relógio andando. Você…", "o": [["Espero alguém puxar — observo primeiro", 0, "😌"], ["Sugiro um caminho e vejo quem acompanha", 1, "😐"], ["Decido na hora e puxo todo mundo junto", 2, "😖"]]}, {"t": "O prazo aperta e o plano começa a desandar. E aí?", "o": [["Reviso o detalhe pra não errar na pressa", 0, "😌"], ["Reorganizo as prioridades e sigo o plano", 1, "😐"], ["Acelero, cobro resultado e resolvo no caminho", 2, "😖"]]}, {"t": "Você discorda de alguém na frente de todo mundo. Como sai?", "o": [["Guardo pra não criar atrito — clima importa", 0, "😌"], ["Negocio um meio-termo que funcione pros dois", 1, "😐"], ["Falo direto, mesmo que incomode — rodeio não resolve", 2, "😖"]]}], "limiares": {"baixaMax": 1, "mediaMax": 3}, "scoreMax": 6, "bandas": {"baixa": {"key": "Sua palhinha · tendência de bastidor", "txt": "Pelas suas respostas, você não é quem invade a sala — é quem sustenta ela. Observa antes de falar, protege o clima e confere o detalhe que o apressado esqueceu. Isso cheira a S e C fortes: constância e precisão mandando no seu jeito. O risco? Ser atropelado por quem fala mais alto — e engolir o que devia ter dito.", "camNome": "➜ CAMINHO: OCUPAR A PRÓPRIA CADEIRA", "camTxt": "Você sustenta a sala — mas some nela. Escolha uma reunião por semana pra falar primeiro, antes de observar. Quem só sustenta, uma hora é atropelado."}, "media": {"key": "Sua palhinha · tendência de equilíbrio", "txt": "Você muda de marcha conforme a cena: decide quando precisa, segura quando o clima pede. É o perfil de quem tem os quatro fatores em doses parecidas — adapta fácil, mas às vezes ninguém sabe qual é o seu jeito de verdade. Nem você.", "camNome": "➜ CAMINHO: DOSAR BASTIDOR E FRENTE", "camTxt": "Você alterna observar e puxar. O ganho está em escolher a hora de cada um: bastidor pra ler, frente pra decidir — sem deixar o clima decidir por você."}, "alta": {"key": "Sua palhinha · tendência de frente", "txt": "Você decide antes do café esfriar — e cobra na mesma velocidade. Suas respostas desenham D e I puxando o volante: resultado, palco e pouca paciência pra rodeio. Ganha a sala rápido. O preço costuma ser o detalhe esquecido e a pessoa atropelada no caminho.", "camNome": "➜ CAMINHO: FRENTE COM ESCUTA", "camTxt": "Você decide e puxa — e paga quando atropela. Antes de decidir na hora, ouça uma pessoa até o fim. Frente que escuta não perde velocidade: ganha adesão."}}, "teaser": [{"n": "D — Dominância · o que decide antes do café esfriar", "oque": "Quer resultado, odeia rodeio. Sob pressão, vira trator: resolve — e às vezes atropela quem estava no caminho."}, {"n": "I — Influência · o que convence a sala inteira", "oque": "Vive de gente, ideia e palco. Anima qualquer ambiente — e promete no entusiasmo o que o calendário não entrega."}, {"n": "S — Estabilidade · o que sustenta o time em silêncio", "oque": "Constância, lealdade e paciência. Detesta mudança brusca: não trava por medo, trava porque precisa confiar no caminho."}, {"n": "C — Conformidade · o que confere o detalhe que ninguém viu", "oque": "Regra, dado e precisão. É a pessoa que acha o erro na planilha — e sofre quando pedem pra decidir \"no feeling\"."}], "unlock": {"titulo": "Tudo que o seu perfil enxerga", "itens": ["Os 4 fatores D, I, S e C medidos nos 40 itens", "Seu fator predominante — e o que vem logo atrás", "Como o seu perfil aparece no trabalho e sob pressão"], "href": "https://cronosdh.com.br/personalidade#personalidade-disc", "nota": "Isso é só a palhinha de 3 perguntas — ela não fecha o seu predominante. O DISC completo tem 40 itens em escala de 1 a 4 e mede a intensidade dos quatro fatores — D, I, S e C — com o resultado na hora. Fazer é grátis e sem cadastro; o relatório completo, se quiser, é R$ 19,90."}, "metodo": "leitura descritiva do seu autorrelato nesta palhinha — não é teste psicológico, não produz diagnóstico e não substitui a avaliação de um profissional. O retrato completo mede todas as dimensões da ferramenta, uma a uma, com a leitura de cada uma."};</script>
+<script>/* MOTOR PADRONIZADO va — molde aprovado no instrumento de 24 perguntas (19-20/12/2026).
+   Data-driven: window.MQDATA define a ferramenta. Dois modelos:
+   - 'soma': 1 dimensão medida, alternativas valem pontos, faixas por limiares.
+   - 'tipos': N dimensões, cada alternativa vota numa dimensão, faixas por contagem. */
+(function(){
+"use strict";
+var D=window.MQDATA; if(!D) return;
+var TOTAL=D.perguntas.length;
+var i=0,resp=[],concluido=false,ultimo=null,ocupado=false,slideAtual=0,ordemAtual=[];
+/*PURO-INICIO*/
+function embaralhar(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t;}return a;}
+function faixaSoma(score){return score<=D.limiares.baixaMax?'baixa':score<=D.limiares.mediaMax?'media':'alta';}
+function faixaContagem(c){return c>=D.bandasTipos.altaMin?'alta':c>=D.bandasTipos.mediaMin?'media':'baixa';}
+function motor(r){
+  if(D.tipo==='soma'){
+    var s=0; r.forEach(function(idx,k){s+=D.perguntas[k].o[idx][1];});
+    return {tipo:'soma',score:s,faixa:faixaSoma(s),max:D.scoreMax};
+  }
+  var cont=D.dims.map(function(){return 0;});
+  r.forEach(function(idx,k){cont[D.perguntas[k].o[idx][1]]++;});
+  var ordem=cont.map(function(c,d){return [c,d];}).sort(function(a,b){return b[0]-a[0];});
+  return {tipo:'tipos',cont:cont,faixas:cont.map(faixaContagem),dominante:ordem[0][1],segunda:ordem[1][1],total:D.perguntas.length};
+}
+/*PURO-FIM*/
+var MODOS=[
+ {id:'faces', nome:'😀 Responda com as carinhas'},
+ {id:'simnao',nome:'✅ SIM × NÃO'},
+ {id:'swipe', nome:'👉 Deslize os cartões'},
+ {id:'float', nome:'🎈 Pergunta flutuante'}];
+var FACES=['😖','😕','🙂','🤩'];
+var LETRAS=['A','B','C','D','E'];
+function el(id){return document.getElementById(id);}
+function mostrar(id){
+ ['mq-abertura','mq-quiz','mq-fim'].forEach(function(s){el(s).classList.toggle('mq-hidden',s!==id);});
+ if(id==='mq-abertura')atualizarRetomar();
+ var sec=el('quiz'); if(sec) sec.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function atualizarRetomar(){
+ var host=el('mq-retomar'); if(!host)return;
+ if(concluido&&ultimo){host.innerHTML='<button class="mq-big mq-ghost" style="margin-top:12px" onclick="MQ.irResultado()">Ver meu resultado<small>Seu retrato ficou guardado nesta página</small></button>';}
+ else if(i>0&&i<TOTAL){host.innerHTML='<button class="mq-big mq-ghost" style="margin-top:12px" onclick="MQ.continuar()">Continuar de onde parou<small>Você parou na pergunta '+(i+1)+' de '+TOTAL+' — suas respostas estão guardadas aqui</small></button>';}
+ else host.innerHTML='';
+}
+function comecar(){i=0;resp=[];concluido=false;ultimo=null;mostrar('mq-quiz');render();}
+function continuar(){mostrar('mq-quiz');render();}
+function irResultado(){if(!ultimo)return;mostrar('mq-fim');renderResultado(ultimo);}
+function emojiDe(q,orig){
+ var o=q.o[orig];
+ if(o[2])return o[2];
+ if(D.tipo==='soma'){var vals=q.o.map(function(x){return x[1];});var mx=Math.max.apply(null,vals);var mn=Math.min.apply(null,vals);var r=mx===mn?1:(o[1]-mn)/(mx-mn);return FACES[Math.round(r*3)];}
+ return FACES[orig%4];
+}
+function render(){
+ var q=D.perguntas[i],modo=MODOS[i%4];
+ ordemAtual=embaralhar(q.o.map(function(_,k){return k;}));
+ el('mq-prog').style.width=(i/TOTAL*100)+'%';
+ el('mq-qcount').textContent='PERGUNTA '+(i+1)+' DE '+TOTAL;
+ el('mq-qpct').textContent=Math.round(i/TOTAL*100)+'%';
+ el('mq-qmodo').textContent=modo.nome;
+ var cena=el('mq-cena'); cena.textContent=q.t; cena.className='mq-cena'+(modo.id==='float'?' mq-flutuante':'');
+ el('mq-back').style.visibility=i?'visible':'hidden';
+ var area=el('mq-area');
+ if(modo.id==='faces'){
+  area.innerHTML='<div class="mq-faces">'+ordemAtual.map(function(orig,pos){return '<button class="mq-face" style="animation-delay:'+(pos*0.07)+'s" onclick="MQ.responder('+orig+',this)"><span class="mq-emo">'+emojiDe(q,orig)+'</span><span class="mq-txt">'+q.o[orig][0]+'</span></button>';}).join('')+'</div>';
+ }else if(modo.id==='simnao'){
+  var ord=q.o.map(function(_,k){return k;});
+  if(D.tipo==='soma')ord.sort(function(a,b){return q.o[a][1]-q.o[b][1];});
+  var meio=Math.floor(ord.length/2);
+  var nao=embaralhar(ord.slice(0,meio)),sim=embaralhar(ord.slice(meio));
+  var opt=function(k){return '<button class="mq-snopt" onclick="MQ.responder('+k+',this)">'+q.o[k][0]+'</button>';};
+  area.innerHTML='<div class="mq-simnao"><div class="mq-sncol mq-snnao"><div class="mq-snhead">✋ NÃO</div>'+nao.map(opt).join('')+'</div><div class="mq-sncol mq-snsim"><div class="mq-snhead">SIM 👍</div>'+sim.map(opt).join('')+'</div></div><p style="text-align:center;color:rgba(255,255,255,.75);font-size:13px;font-weight:700;margin-top:10px">De um lado o NÃO, do outro o SIM — toque na frase que mais parece com você</p>';
+ }else if(modo.id==='swipe'){
+  slideAtual=0;
+  area.innerHTML='<div class="mq-carrossel" id="mq-carr">'+ordemAtual.map(function(orig,pos){return '<div class="mq-scard" style="animation-delay:'+(pos*0.06)+'s" onclick="MQ.responder('+orig+',this)"><div class="mq-letra">'+LETRAS[pos]+'</div><div class="mq-txt">'+q.o[orig][0]+'</div><div class="mq-toque">TOQUE PARA ESCOLHER ESTA →</div></div>';}).join('')+'</div>'+
+  '<div class="mq-setas"><button class="mq-seta" onclick="MQ.mover(-1)" aria-label="Cartão anterior">‹</button><div class="mq-bolinhas">'+ordemAtual.map(function(orig,pos){return '<button class="mq-bolinha'+(pos===0?' mq-on':'')+'" onclick="MQ.ir('+pos+')" aria-label="Ir para a alternativa '+(pos+1)+'"></button>';}).join('')+'</div><button class="mq-seta" onclick="MQ.mover(1)" aria-label="Próximo cartão">›</button></div>'+
+  '<p style="text-align:center;color:rgba(255,255,255,.75);font-size:13px;font-weight:700;margin-top:8px">Deslize os cartões ou toque numa bolinha — e toque no cartão pra responder</p>';
+  var carr=el('mq-carr');
+  carr.addEventListener('scroll',function(){var idx=Math.round(carr.scrollLeft/(carr.clientWidth*0.8+12));idx=Math.max(0,Math.min(q.o.length-1,idx));if(idx!==slideAtual){slideAtual=idx;pintarBolinhas();}},{passive:true});
+ }else{
+  area.innerHTML='<div class="mq-floatopts">'+ordemAtual.map(function(orig,pos){return '<button class="mq-fopt" style="animation-delay:'+(0.15+pos*0.13)+'s" onclick="MQ.responder('+orig+',this)">'+q.o[orig][0]+'</button>';}).join('')+'</div>';
+ }
+}
+function pintarBolinhas(){var bs=document.querySelectorAll('#mq-quiz .mq-bolinha');for(var k=0;k<bs.length;k++)bs[k].classList.toggle('mq-on',k===slideAtual);}
+function ir(k){var carr=el('mq-carr');if(!carr)return;slideAtual=k;carr.scrollTo({left:k*(carr.clientWidth*0.8+12),behavior:'smooth'});pintarBolinhas();}
+function mover(d){ir(Math.max(0,Math.min(D.perguntas[i].o.length-1,slideAtual+d)));}
+function confete(){
+ var host=el('mq-confete');if(!host)return;var cores=['#f59e0b','#ec4899','#8b5cf6','#22d3ee','#34d399'];
+ var h='';for(var k=0;k<16;k++){h+='<i style="left:'+(8+Math.random()*84)+'%;top:'+(Math.random()*30)+'%;background:'+cores[k%5]+';animation-delay:'+(Math.random()*0.25)+'s"></i>';}
+ host.innerHTML=h;setTimeout(function(){host.innerHTML='';},1400);
+}
+function toast(txt,cb){
+ var t=el('mq-toast');t.textContent=txt;t.classList.add('mq-on');
+ setTimeout(function(){t.classList.remove('mq-on');setTimeout(cb,260);},2100);
+}
+function responder(idx,elm){
+ if(ocupado)return;ocupado=true;
+ if(elm)elm.classList.add('mq-optsel');
+ confete();
+ resp[i]=idx;i++;
+ el('mq-prog').style.width=(i/TOTAL*100)+'%';
+ el('mq-qpct').textContent=Math.round(i/TOTAL*100)+'%';
+ setTimeout(function(){
+  if(i>=TOTAL){el('mq-qcount').textContent='DESENHANDO SEU RETRATO…';setTimeout(finalizar,700);ocupado=false;return;}
+  if(D.micro&&D.micro[i]){toast(D.micro[i],function(){render();ocupado=false;});}
+  else{render();ocupado=false;}
+ },430);
+}
+function voltar(){if(ocupado||i<=0)return;i--;render();}
+function finalizar(){ultimo=motor(resp);concluido=true;mostrar('mq-fim');renderResultado(ultimo);}
+/* ---------- gráficos ---------- */
+function zonaNome(f){return f==='baixa'?'ZONA BAIXA':f==='media'?'ZONA DO MEIO':'ZONA ALTA';}
+function zonaCls(f){return f==='baixa'?'mq-zb':f==='media'?'mq-zm':'mq-za';}
+function camCls(f){return f==='baixa'?'mq-camb':f==='media'?'mq-camm':'mq-cama';}
+function gaugeSVG(m){
+ var cx=190,cy=178,R=132,cores={baixa:'#db2777',media:'#d97706',alta:'#7c3aed'};
+ var f1=(D.limiares.baixaMax+0.5)/m.max, f2=(D.limiares.mediaMax+0.5)/m.max;
+ function pt(f,r){var a=Math.PI-(f*Math.PI);return [(cx+r*Math.cos(a)).toFixed(1),(cy-r*Math.sin(a)).toFixed(1)];}
+ function arco(fa,fb,cor){var p1=pt(fa,R),p2=pt(fb,R);return '<path d="M '+p1[0]+' '+p1[1]+' A '+R+' '+R+' 0 0 1 '+p2[0]+' '+p2[1]+'" fill="none" stroke="'+cor+'" stroke-width="26" stroke-linecap="butt" opacity="0.92"/>';}
+ var s='<svg viewBox="0 0 380 208" style="width:100%;height:auto;display:block" role="img" aria-label="Medidor do seu resultado">';
+ s+=arco(0,f1,cores.baixa)+arco(f1,f2,cores.media)+arco(f2,1,cores.alta);
+ var pd=pt(m.score/m.max,R);
+ s+='<circle cx="'+pd[0]+'" cy="'+pd[1]+'" r="11" fill="#f59e0b" stroke="#fff" stroke-width="3.5"/>';
+ s+='<text x="190" y="128" text-anchor="middle" font-size="44" font-weight="900" fill="#2e1065">'+m.score+'<tspan font-size="19" fill="#5b4a85"> de '+m.max+'</tspan></text>';
+ s+='<text x="190" y="156" text-anchor="middle" font-size="13.5" font-weight="900" fill="'+cores[m.faixa]+'">'+D.bandas[m.faixa].key.toUpperCase()+'</text>';
+ s+='<text x="34" y="200" font-size="11.5" font-weight="800" fill="#5b4a85">'+D.dims[0].pb+'</text>';
+ s+='<text x="346" y="200" text-anchor="end" font-size="11.5" font-weight="800" fill="#5b4a85">'+D.dims[0].pa+'</text>';
+ return s+'</svg>';
+}
+function radarSVG(m){
+ var N=D.dims.length,cx=190,cy=168,R=100;
+ var ang=function(k){return -Math.PI/2+k*2*Math.PI/N;};
+ var pt=function(k,r){return [(cx+r*Math.cos(ang(k))).toFixed(1),(cy+r*Math.sin(ang(k))).toFixed(1)];};
+ var s='<svg viewBox="0 0 380 336" style="width:100%;height:auto;display:block" role="img" aria-label="Gráfico com as suas dimensões">';
+ [1,0.66,0.33].forEach(function(f){s+='<polygon points="'+Array.from({length:N},function(_,k){return pt(k,R*f).join(',');}).join(' ')+'" fill="none" stroke="#e3d7f7" stroke-width="1.5"/>';});
+ for(var k=0;k<N;k++){var p=pt(k,R);s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0]+'" y2="'+p[1]+'" stroke="#e9e2fa" stroke-width="1.2"/>';}
+ s+='<polygon class="mq-poly" style="transform-origin:190px 168px" points="'+m.cont.map(function(c,k){return pt(k,R*Math.max(c/m.total,0.03)).join(',');}).join(' ')+'" fill="rgba(139,92,246,.42)" stroke="#7c3aed" stroke-width="3" stroke-linejoin="round"/>';
+ m.cont.forEach(function(c,k){var p=pt(k,Math.max(R*c/m.total,9));s+='<circle class="mq-ponto" style="animation-delay:'+(0.5+k*0.09)+'s" cx="'+p[0]+'" cy="'+p[1]+'" r="6.5" fill="'+(D.dims[k].cor||'#f59e0b')+'" stroke="#fff" stroke-width="2.5"/>';});
+ for(var k2=0;k2<N;k2++){var p2=pt(k2,R+20);var anch=Math.abs(Math.cos(ang(k2)))<0.35?'middle':(Math.cos(ang(k2))>0?'start':'end');
+  s+='<text x="'+p2[0]+'" y="'+(p2[1]+4)+'" text-anchor="'+anch+'" font-size="11.5" font-weight="800" fill="#2e1065">'+D.dims[k2].curto+' '+m.cont[k2]+'</text>';}
+ return s+'</svg>';
+}
+function dimCardSoma(m){
+ var dim=D.dims[0],b=D.bandas[m.faixa];
+ return '<div class="mq-dimcard"><div class="mq-dhead"><h4>'+dim.n+'</h4><span class="mq-score">'+m.score+' de '+m.max+'</span></div>'+
+ '<span class="mq-zona '+zonaCls(m.faixa)+'">'+zonaNome(m.faixa)+' · '+(m.faixa==='baixa'?dim.pb:m.faixa==='alta'?dim.pa:'faixa do meio')+'</span>'+
+ '<div class="mq-minitrack"><span class="mq-minimark" style="left:'+(m.score/m.max*100)+'%"></span></div><div class="mq-polos"><span>'+dim.pb+'</span><span>'+dim.pa+'</span></div>'+
+ '<p class="mq-oque">🧭 <b>O que é:</b> '+dim.oque+'</p>'+
+ '<p class="mq-leitura"><b>Onde você caiu:</b> '+b.txt+'</p>'+
+ '<div class="mq-caminho '+camCls(m.faixa)+'"><b class="mq-nome">'+b.camNome+'</b>'+b.camTxt+'</div></div>';
+}
+function dimCardTipo(d,m){
+ var dim=D.dims[d],c=m.cont[d],f=m.faixas[d],L=D.leituras[d][f],pct=Math.round(c/m.total*100);
+ return '<div class="mq-dimcard"><div class="mq-dhead"><h4>'+dim.n+'</h4><span class="mq-score">'+pct+'% · '+c+' de '+m.total+'</span></div>'+
+ '<span class="mq-zona '+zonaCls(f)+'">'+zonaNome(f)+' · '+(f==='baixa'?dim.pb:f==='alta'?dim.pa:'fundo presente')+'</span>'+
+ '<div class="mq-minitrack"><span class="mq-minimark" style="left:'+pct+'%"></span></div><div class="mq-polos"><span>'+dim.pb+'</span><span>'+dim.pa+'</span></div>'+
+ '<p class="mq-oque">🧭 <b>O que é:</b> '+dim.oque+'</p>'+
+ '<p class="mq-leitura"><b>Onde você caiu:</b> '+L.txt+'</p>'+
+ '<div class="mq-caminho '+camCls(f)+'"><b class="mq-nome">'+L.camNome+'</b>'+L.camTxt+'</div></div>';
+}
+function unlockHTML(teaser){
+ var u=D.unlock;
+ return '<div class="mq-tranca"><div class="mq-blurwrap" aria-hidden="true">'+teaser+'</div>'+
+ '<div class="mq-unlock"><div class="mq-kicker" style="color:var(--selo)">RELATÓRIO COMPLETO</div><h3>'+u.titulo+'</h3>'+
+ '<ul>'+u.itens.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul>'+
+ '<div class="mq-preco">R$ 19,90</div><div class="mq-per">o teste completo é grátis · o relatório completo, se quiser, é este valor único</div>'+
+ '<a class="mq-big mq-gold" href="'+u.href+'" style="text-decoration:none">Desbloquear relatório completo · R$ 19,90</a>'+
+ '<p class="mq-note" style="text-align:left;margin-top:12px">'+u.nota+'</p></div></div>';
+}
+function renderResultado(m){
+ var host=el('mq-resultado'),html='';
+ if(m.tipo==='soma'){
+  var b=D.bandas[m.faixa];
+  html+='<div class="mq-kicker" style="margin-top:6px">SEU RESULTADO PARCIAL · GRÁTIS, NA HORA</div>'+
+  '<div class="mq-rtitle">'+b.key+'</div>'+
+  '<p class="mq-rsub">Sua palhinha mediu <b style="color:#fff">'+D.dims[0].n.toLowerCase()+'</b>: você caiu na <b style="color:#fff">'+zonaNome(m.faixa).toLowerCase()+'</b> ('+m.score+' de '+m.max+'). A leitura dessa faixa está na carta abaixo — o retrato inteiro está no relatório completo.</p>'+
+  '<div class="mq-chartcard"><h3>🧭 SEU MEDIDOR</h3>'+gaugeSVG(m)+
+  '<div class="mq-legenda"><span>🟠 seu ponto</span><span>🌸 zona baixa</span><span>🟡 zona do meio</span><span>🟣 zona alta</span></div>'+
+  '<p class="mq-note" style="text-align:center;margin-top:8px">Onde o ponto para, a faixa se define — e <b>cada faixa aponta um caminho</b>, na carta abaixo.</p></div>'+
+  dimCardSoma(m);
+  var teaser=D.teaser.map(function(t){return '<div class="mq-dimcard"><div class="mq-dhead"><h4>'+t.n+'</h4></div><p class="mq-oque">🧭 <b>O que é:</b> '+t.oque+'</p><p class="mq-leitura"><b>Onde você caiu:</b> medido no teste completo, dimensão por dimensão, com a leitura do seu retrato.</p></div>';}).join('');
+  html+=unlockHTML(teaser);
+ }else{
+  var dom=D.dims[m.dominante],fundo=D.dims[m.segunda],Ld=D.leituras[m.dominante][m.faixas[m.dominante]];
+  html+='<div class="mq-kicker" style="margin-top:6px">SEU RESULTADO · GRÁTIS, NA HORA</div>'+
+  '<div class="mq-rtitle">'+dom.n+' <em style="font-style:normal;color:var(--gold2)">manda.</em></div>'+
+  '<p class="mq-rsub"><b style="color:#fff">'+dom.n+' dominante, com fundo '+fundo.n.toLowerCase()+'.</b> '+Ld.txt+'<br><br>'+D.fundoTxt.replace('{F}',fundo.n.toLowerCase())+'</p>'+
+  '<div class="mq-chartcard"><h3>🧭 SEU MAPA</h3>'+radarSVG(m)+
+  '<div class="mq-bcentro"><span>SUA MARCA</span><b>'+dom.n+'</b><span>'+Math.round(m.cont[m.dominante]/m.total*100)+'%</span></div>'+
+  '<div class="mq-legenda"><span>🟠 seu ponto em cada dimensão</span><span>🟣 sua área no mapa</span></div>'+
+  '<p class="mq-note" style="text-align:center;margin-top:8px">Quanto mais o ponto se afasta do centro, mais aquele fundo manda em você. <b>Cada zona aponta um caminho</b> — eles estão nas cartas abaixo.</p></div>'+
+  dimCardTipo(m.dominante,m)+dimCardTipo(m.segunda,m);
+  var resto=D.dims.map(function(_,d){return d;}).filter(function(d){return d!==m.dominante&&d!==m.segunda;});
+  html+=unlockHTML(resto.map(function(d){return dimCardTipo(d,m);}).join(''));
+ }
+ html+='<div class="mq-metodo"><b>Como ler este retrato:</b> '+D.metodo+'</div>'+
+ '<button class="mq-big mq-ghost" style="margin-top:6px" onclick="MQ.comecar()">Responder de novo</button>';
+ host.innerHTML=html;
+}
+window.MQ={comecar:comecar,continuar:continuar,irResultado:irResultado,responder:responder,voltar:voltar,ir:ir,mover:mover};
+window.__mq={motor:motor,faixaSoma:faixaSoma,faixaContagem:faixaContagem,embaralhar:embaralhar,D:D};
+/* vídeo da abertura: toque desmuta (padrão das páginas va) — só quando a página não tem handler próprio */
+if(D.hvidProprio){
+ var v=document.getElementById('hvid');
+ if(v){v.addEventListener('click',function(){if(v.muted){v.muted=false;v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){});}else{v.muted=true;}});}
+}
+atualizarRetomar();
+})();
+</script>
+
   <div class="screens">
     <figure class="screen">
       <span class="chip a">fator predominante + intensidade</span>
@@ -299,71 +656,7 @@ footer p a.xhome{color:var(--petrol);font-weight:700;text-decoration:none;border
 </div>
 
 
-<script>
-(function(){
-  var chat=document.querySelector('[data-cv]');
-  if(!chat)return;
-  chat.classList.add('live');
-  var steps=Array.prototype.slice.call(chat.querySelectorAll('[data-step]'));
-  var score=0,started=false;
-  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function scroll(el){try{el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'});}catch(e){}}
-  function reveal(step){
-    var t=step.querySelector('.cv-typing');
-    var rs=step.querySelectorAll('[data-reveal]');
-    Array.prototype.forEach.call(rs,function(el){el.style.visibility='hidden';});
-    if(t)t.style.display='flex';
-    setTimeout(function(){
-      if(t)t.style.display='none';
-      Array.prototype.forEach.call(rs,function(el){el.style.visibility='visible';});
-      scroll(step);
-    },reduce?60:800);
-  }
-  function pickBand(){
-    var bands=chat.querySelectorAll('.cv-band');
-    if(!bands.length)return;
-    var b=score<=1?'leve':(score<=3?'mod':'alto');
-    Array.prototype.forEach.call(bands,function(el){
-      if(el.getAttribute('data-band')===b)el.classList.add('pick');else el.classList.remove('pick');
-    });
-  }
-  function open(i){
-    var step=steps[i];if(!step)return;
-    if(step.hasAttribute('data-result'))pickBand();
-    step.classList.add('on');
-    reveal(step);
-  }
-  steps.forEach(function(step,i){
-    var opts=step.querySelector('.cv-opts');if(!opts)return;
-    Array.prototype.forEach.call(opts.querySelectorAll('.cv-opt'),function(btn){
-      btn.addEventListener('click',function(){
-        if(opts.classList.contains('done'))return;
-        opts.classList.add('done');btn.classList.add('sel');
-        score+=parseInt(btn.getAttribute('data-v')||'0',10);
-        var b=document.createElement('div');
-        b.className='cv-msg me';b.setAttribute('data-gen','1');b.textContent=btn.textContent;
-        step.appendChild(b);
-        setTimeout(function(){scroll(b);open(i+1);},reduce?80:550);
-      });
-    });
-  });
-  var rst=chat.querySelector('.cv-restart');
-  if(rst)rst.addEventListener('click',function(){
-    score=0;
-    steps.forEach(function(s){s.classList.remove('on');});
-    Array.prototype.forEach.call(chat.querySelectorAll('[data-gen]'),function(el){el.parentNode.removeChild(el);});
-    Array.prototype.forEach.call(chat.querySelectorAll('.cv-opts'),function(o){o.classList.remove('done');});
-    Array.prototype.forEach.call(chat.querySelectorAll('.cv-opt'),function(o){o.classList.remove('sel');});
-    open(0);
-  });
-  function start(){if(started)return;started=true;open(0);}
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){start();io.disconnect();}},{threshold:.2});
-    io.observe(chat);
-    setTimeout(start,5000);
-  }else{start();}
-})();
-</script>
+
 
 <div class="micro-assinatura" style="text-align:center;font-size:10px;line-height:1.5;letter-spacing:.02em;color:#7d8f85;opacity:.8;padding:12px 12px 16px">Licenciado por Kesler Soares Pereira | cronosDH</div>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"CronosDH","url":"https://cronosdh.com.br","sameAs":["https://www.instagram.com/cronosdh","https://www.linkedin.com/company/cronosdh"]},{"@type":"Person","name":"Kesler Soares Pereira","jobTitle":"Psicanalista","url":"https://cronosdh.com.br","worksFor":{"@type":"Organization","name":"CronosDH","url":"https://cronosdh.com.br"},"sameAs":["https://www.instagram.com/cronosdh","https://www.linkedin.com/company/cronosdh"]}]}</script>

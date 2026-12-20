@@ -14,6 +14,7 @@
 - [Teste DISC](https://va.cronosdh.com.br/disc): perfil comportamental DISC em 40 itens — fator predominante e intensidade por fator.
 - [Big Five](https://va.cronosdh.com.br/big-five): os cinco grandes fatores de personalidade.
 - [Eneagrama](https://va.cronosdh.com.br/eneagrama): os nove tipos do eneagrama e o tipo predominante da pessoa.
+- [Temperamentos](https://va.cronosdh.com.br/temperamentos): os quatro temperamentos clássicos — sanguíneo, colérico, melancólico e fleumático — em 12 perguntas, com o temperamento dominante e o fundo de cada pessoa.
 - [Todas as 213 ferramentas](https://cronosdh.com.br/testes): 159 checks e 54 mapas emocionais gratuitos; o relatório completo de cada um é opcional, por R$ 19,90. Não são testes psicológicos.
 
 ## Para profissionais

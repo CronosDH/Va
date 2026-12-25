@@ -337,43 +337,65 @@
   .programa h3{margin:.35rem 0 .4rem;color:var(--petrol);font-size:1.35rem;font-family:Georgia,serif}
   .programa p{margin:0 0 .8rem;color:#1D423C;font-size:1.02rem;line-height:1.6;text-wrap:balance}
   .programa .programa-note{font-size:.88rem;color:var(--muted);margin:0}
-  /* JOGO — fases e troca instantânea */
+  /* JOGO — blocos, bolinhas e ritmo */
   .segs i{width:24px;height:10px}
   .segs i.current{box-shadow:0 0 0 2px rgba(90,190,190,.4)}
-  /* Troca de pergunta INSTANTÂNEA: sem transição nem animação dentro da cena
-     (mata o ghosting da pergunta anterior sobre a próxima no Safari) e fundo
-     opaco na cena, pra repintura limpa a cada troca */
-  #phaseQuestion{background:#fff}
-  #phaseQuestion, #phaseQuestion *{transition:none !important;animation:none !important}
-  #phaseQuestion .ans:active{transform:none}
-  /* PAYWALL — resultado pronto, leitura lacrada */
+  /* Troca de bloco dura: sem transição nem animação dentro da cena
+     (mata o ghosting de uma tela sobre a outra no Safari) e fundo opaco */
+  #phaseBlock{background:#fff}
+  #phaseBlock, #phaseBlock *{transition:none !important;animation:none !important}
+  .block-title{font-family:Georgia,serif;color:var(--petrol);font-size:1.55rem;line-height:1.2;margin:.35rem 0 .3rem;text-align:center;text-wrap:balance}
+  .block-intro{text-align:center;color:#2E4F4A;font-size:1rem;margin:0 auto 14px;max-width:46ch;text-wrap:balance}
+  .scale-legend{display:flex;justify-content:space-between;max-width:520px;margin:0 auto 6px;padding:0 6px;font-size:.78rem;font-weight:700;color:var(--muted)}
+  .bq{border-top:1.5px solid #E3F1EF;padding:14px 4px 12px;max-width:520px;margin:0 auto}
+  .bq-text{font-size:1.02rem;line-height:1.45;color:var(--ink);font-weight:600;text-align:center;margin:0 0 10px;text-wrap:balance}
+  .balls{display:flex;align-items:flex-end;justify-content:center;gap:14px}
+  .ball{
+    border-radius:50%;border:2px solid #CFE4E1;background:#fff;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;padding:0;flex:none;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .ball .emo{line-height:1;pointer-events:none}
+  .ball[data-v="0"]{width:38px;height:38px}.ball[data-v="0"] .emo{font-size:19px}
+  .ball[data-v="1"]{width:44px;height:44px}.ball[data-v="1"] .emo{font-size:22px}
+  .ball[data-v="2"]{width:50px;height:50px}.ball[data-v="2"] .emo{font-size:25px}
+  .ball[data-v="3"]{width:58px;height:58px}.ball[data-v="3"] .emo{font-size:29px}
+  .bq.done .ball{opacity:.4}
+  .bq.done .ball.sel{opacity:1;background:var(--petrol);border-color:var(--petrol);box-shadow:0 0 0 3px rgba(90,190,190,.45)}
+  .block-count{text-align:center;color:var(--muted);font-weight:700;font-size:.9rem;margin:14px 0 2px;min-height:1.3em}
+  .block-count.full{color:var(--petrol)}
+  /* Emoticon que voa ao tocar */
+  .fly-emo{position:fixed;z-index:99;pointer-events:none;transform:translate(-50%,-50%)}
+  /* Linha ambiente (prova social) */
+  .ambient{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    font-size:.86rem;font-weight:700;color:var(--muted);margin:10px 0 0;min-height:1.4em;text-align:center;
+  }
+  .live-dot{width:8px;height:8px;border-radius:50%;background:#2FA84F;flex:none;animation:pulse-dot 1.6s ease-in-out infinite}
+  @keyframes pulse-dot{0%,100%{box-shadow:0 0 0 0 rgba(47,168,79,.45)}50%{box-shadow:0 0 0 6px rgba(47,168,79,0)}}
+  /* Ticker de dinheiro (matemática real) */
+  .ticker{
+    position:fixed;left:0;right:0;bottom:0;z-index:60;
+    background:var(--petrol);color:#fff;text-align:center;
+    font-weight:800;font-size:.92rem;line-height:1.35;
+    padding:12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+    box-shadow:0 -8px 24px rgba(2,81,75,.18);
+  }
+  .ticker .ticker-valor{color:var(--turq)}
+  body.jogando{padding-bottom:76px}
+  /* Interlúdio — virada de página animada */
+  .interlude-sub{text-align:center;color:#2E4F4A;font-size:1rem;margin:2px auto 0;max-width:40ch;text-wrap:balance}
+  /* TELA FINAL — resultado pronto, entrega por e-mail */
   .paywall-hero{
     background:linear-gradient(150deg,#DFF3F1,#EAF6F5);color:var(--petrol);border:1.5px solid #A9DCD9;border-radius:24px;padding:30px 24px;text-align:center;
   }
   .paywall-hero h2{font-family:Georgia,serif;font-size:clamp(1.9rem,6vw,2.5rem);line-height:1.12;margin:.4rem 0 .6rem;color:var(--petrol);text-wrap:balance}
   .paywall-sub{font-size:1.06rem;line-height:1.6;color:#1D423C;margin:0 auto;max-width:52ch;text-wrap:balance}
-  .teaser-wrap{max-width:440px;margin:14px auto 0;position:relative}
-  .teaser-wrap svg{width:100%;height:auto;display:block}
-  .teaser-lock{
-    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
-    background:var(--petrol);color:#fff;font-weight:800;font-size:.88rem;letter-spacing:.04em;
-    padding:.6rem 1.1rem;border-radius:999px;box-shadow:0 10px 24px rgba(2,81,75,.3);white-space:nowrap;
-  }
-  .paywall-note{font-size:.95rem;color:var(--muted);margin:14px auto 0;max-width:48ch;text-wrap:balance}
   .paywall-card{background:#fff;border:2px solid var(--petrol);border-radius:20px;padding:24px 22px;text-align:center;margin-top:20px;box-shadow:0 10px 28px rgba(2,81,75,.09)}
   .paywall-card .tag{font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--turq-dark)}
   .paywall-card .price{font-weight:800;font-size:1.7rem;color:var(--petrol);margin:.3rem 0}
   .paywall-card p{margin:.45rem 0 14px;color:#2E4F4A;text-wrap:balance}
   .paywall-card .note{font-size:.84rem;color:var(--muted);margin-top:10px;line-height:1.55;text-wrap:balance}
-  /* PÓS-PAGAMENTO — a celebração vem primeiro, o relatório depois */
-  .celebra{
-    background:linear-gradient(150deg,#02514B,#0A655C);color:#fff;border-radius:24px;
-    padding:30px 24px;text-align:center;margin-bottom:18px;box-shadow:0 14px 34px rgba(2,81,75,.18);
-  }
-  .celebra .tag{font-size:.75rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--turq)}
-  .celebra h2{font-family:Georgia,serif;font-size:clamp(1.8rem,6.4vw,2.5rem);line-height:1.15;margin:.5rem 0 .7rem;color:#fff;text-wrap:balance}
-  .celebra p{font-size:1.05rem;line-height:1.6;color:#EAF6F5;margin:0 auto .8rem;max-width:54ch;text-wrap:balance}
-  .celebra .celebra-note{font-size:.92rem;color:#BFE6E3;margin-bottom:0}
   .hidden{display:none !important}
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
@@ -400,10 +422,12 @@
   <section class="exp" id="experiencia">
     <!-- Progresso fino: parte + barrinha + mapa em 4 segmentinhos -->
     <div class="progress-strip" id="progressStrip">
-      <span class="ps-parte" id="parteLabel">Fase 1 de 4 · Onde dói</span>
+      <span class="ps-parte" id="parteLabel">Bloco 1 de 4 · Onde dói</span>
       <div class="ps-bar" aria-hidden="true"><div id="barFill"></div></div>
       <span class="ps-mapa"><span class="ps-mapa-txt">Seu mapa</span><span class="segs" id="segs" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>
     </div>
+
+    <div class="ambient hidden" id="ambientLine"><span class="live-dot"></span><span id="ambientText"></span></div>
 
     <!-- Idle -->
     <div class="phase-card start-idle" id="phaseIdle">
@@ -411,97 +435,44 @@
       <p style="text-align:center">Responda às 24 perguntas — no fim, o seu mapa está pronto.</p>
       <button class="btn btn-turq" id="btn-start-2" type="button">Começar meu mapa agora</button>
       <p class="hint" style="margin-top:12px">Grátis pra responder · Sem cadastro · 24 perguntas</p>
-      <p class="hint hidden" id="unlockNotice" style="margin-top:10px"></p>
-      <button class="btn-example hidden" id="btn-ja-desbloqueei" type="button">Já paguei · Ver meu relatório completo</button>
     </div>
 
-    <!-- Question -->
-    <div class="phase-card scene hidden" id="phaseQuestion">
-      <div class="kicker" id="qKicker">Pergunta 1 de 24</div>
-      <div class="chat-q" id="qText"></div>
-      <div class="answers" id="answers"></div>
-      <div class="exp-nav">
-        <button class="back-btn" id="btn-back" type="button">← Voltar</button>
-      </div>
+    <!-- Bloco: as 6 perguntas do território numa tela só, bolinhas com emoticons -->
+    <div class="phase-card scene hidden" id="phaseBlock">
+      <div class="kicker" id="blockKicker">Bloco 1 de 4</div>
+      <h2 class="block-title" id="blockTitle">Onde dói</h2>
+      <p class="block-intro" id="blockIntro"></p>
+      <div class="scale-legend" aria-hidden="true"><span>nada a ver comigo</span><span>sou eu, exatamente</span></div>
+      <div id="blockQuestions"></div>
+      <p class="block-count" id="blockCount"></p>
     </div>
 
     <!-- Interlúdio motivacional — sem botões: avança sozinho em ~2,4s ou com um toque -->
     <div class="phase-card scene hidden interlude-card" id="phaseInterlude">
-      <div class="celebrate" id="interludeTag">Território 1 de 4 · conquistado ✓</div>
+      <div class="celebrate" id="interludeTag">Bloco 1 de 4 · completo ✓</div>
       <p class="interlude-phrase" id="interludeText"></p>
+      <p class="interlude-sub" id="interludeSub"></p>
       <div class="interlude-mini" id="interludeBussola"></div>
     </div>
   </section>
 
-  <!-- RESULTADO — paywall (lacrado) ou relatório completo (pós-pagamento) -->
+  <!-- TELA FINAL — resultado pronto: paga e recebe no e-mail (nada de leitura aqui) -->
   <section class="result hidden" id="resultado">
-
-    <!-- ESTADO 1 · PAYWALL: acabou de responder — resultado pronto, nada entregue -->
-    <div id="paywallView">
-      <div class="paywall-hero">
-        <div class="kicker">Quiz Emocional · Fim das perguntas</div>
-        <h2>Seu resultado está pronto.</h2>
-        <p class="paywall-sub">Suas 24 respostas viraram um mapa: a ferida que dói, o jeito que você reage, o que você procura e a força que já tem — com a leitura completa do seu passado, do seu presente e de pra onde isso tá te levando.</p>
-        <div class="teaser-wrap" id="teaserWrap"></div>
-        <p class="paywall-note">A leitura está lacrada: ela abre inteira assim que o pagamento confirma — nesta página mesmo.</p>
-      </div>
-
-      <div class="paywall-card">
-        <div class="tag">Relatório completo do Quiz Emocional</div>
-        <div class="price">R$ 19,90</div>
-        <p>Pagamento único, dentro da CronosDH — Pix ou cartão. Sem responder mais nada: você já respondeu tudo aqui.</p>
-        <a class="btn btn-petrol" id="cta-relatorio" href="#">Ver meu resultado — R$ 19,90 →</a>
-        <div class="note">Na confirmação do pagamento, você recebe o seu link de desbloqueio (na tela e no e-mail) e volta pra cá com um toque. Pagou e voltou pra esta página neste aparelho? Seu resultado abre sozinho.</div>
-      </div>
-
-      <button class="btn btn-soft" id="btn-refazer-paywall" type="button" style="margin-top:14px">Refazer meu mapa</button>
+    <div class="paywall-hero">
+      <div class="kicker">Quiz Emocional · Fim do teste</div>
+      <h2>Seu resultado está pronto.</h2>
+      <p class="paywall-sub">Ele foi montado das suas 24 respostas: o seu padrão, as suas quatro medidas e a leitura completa do seu passado, do seu presente e de pra onde isso tá te levando. Assim que o pagamento confirmar, ele chega inteiro no seu e-mail.</p>
     </div>
 
-    <!-- ESTADO 2 · RELATÓRIO COMPLETO: celebração primeiro, relatório depois -->
-    <div id="fullView" class="hidden">
-      <div class="celebra">
-        <div class="tag">Pagamento confirmado · Seu relatório está aberto</div>
-        <h2>Ganhe dinheiro indicando seus amigos — pagamos no Pix</h2>
-        <p>Deixe seu pix aqui e receba o link pra enviar pros seus amigos. Aqui você ganha 50% do que faturar. É automático. Envie pra mais 1 pagante e já receba agora. Use esse link pra acumular Pix.</p>
-        <p class="celebra-note">O seu link de indicação nasce junto com a entrega do relatório, dentro da CronosDH — ele chegou com a sua confirmação de pagamento e está no seu e-mail. É esse link que você espalha: quem compra por ele recebe o relatório dela, e a sua metade cai no seu Pix.</p>
-      </div>
-
-      <div class="report-label hidden" id="fullExampleTag">Relatório de exemplo (perfil de teste)</div>
-
-      <div class="pattern-hero">
-        <div class="kicker">Seu padrão · O seu retrato</div>
-        <h2 id="resPattern"></h2>
-        <div class="bussola-wrap" id="resBussola"></div>
-        <div class="dim-lines" id="resDimLines"></div>
-      </div>
-      <p class="fecho-jornada" id="resFecho"></p>
-
-      <div id="resMovs"></div>
-
-      <div class="duplo">
-        <div class="box wound">
-          <div class="lbl">Ferida mais ativa</div>
-          <h3 id="destaqueFeridaNome"></h3>
-          <div class="score" id="destaqueFeridaScore"></div>
-          <div id="destaqueFeridaRotulo" style="font-weight:700;color:var(--petrol)"></div>
-          <p id="destaqueFeridaLeitura" style="margin:.5rem 0 0;color:#2E4F4A;font-size:.97rem"></p>
-        </div>
-        <div class="box force">
-          <div class="lbl">Recurso interno</div>
-          <h3 id="destaqueRecursoNome"></h3>
-          <div class="score" id="destaqueRecursoScore"></div>
-          <div id="destaqueRecursoRotulo" style="font-weight:700;color:var(--petrol)"></div>
-          <p id="destaqueRecursoLeitura" style="margin:.5rem 0 0;color:#1D423C;font-size:.97rem"></p>
-        </div>
-      </div>
-
-  <div class="report-close">
-        <p>Guarde este mapa com carinho: ele foi desenhado das suas respostas, no seu tempo — e ele é seu. O próximo passo também é seu: reler com calma, conversar sobre ele, ou só deixar ele trabalhar em silêncio por uns dias. Quando quiser ir mais fundo, a porta da conversa continua aberta.</p>
-        <p>E uma palavra de honestidade, pra fechar: este é um mapa de autoconhecimento, desenhado a partir das suas respostas. Ele não é um teste psicológico e não é um diagnóstico — é uma leitura da sua história e dos seus padrões, feita pra você se enxergar com mais clareza. Quem vive a sua vida é você; este mapa só acende a luz.</p>
-      </div>
-
-      <button class="btn btn-soft" id="btn-refazer" type="button" style="margin-top:14px">Refazer meu mapa</button>
+    <div class="paywall-card">
+      <div class="tag">Relatório completo do Quiz Emocional</div>
+      <div class="price">R$ 19,90</div>
+      <p>Pagamento único e rapidinho dentro da CronosDH — nome, e-mail e CPF, Pix ou cartão. É pro seu e-mail que o resultado vai.</p>
+      <a class="btn btn-petrol" id="cta-relatorio" href="#">Receber meu resultado — R$ 19,90 →</a>
+      <div class="note">Você já respondeu tudo aqui — lá dentro é só pagar. Nada de responder outro teste.</div>
     </div>
+
+    <button class="btn btn-soft" id="btn-refazer" type="button" style="margin-top:14px">Refazer meu mapa</button>
   </section>
 
   <footer id="siteFooter" class="hidden">
@@ -509,6 +480,8 @@
     <div class="themes">Insônia · Medos · Fobias · Ciúmes · Cansaço · Desespero · Ansiedade · Liderança · Psicanálise · Terapia</div>
   </footer>
 </div>
+
+<div class="ticker hidden" id="ticker"><span id="tickerText"></span></div>
 
 <script>
 /* ============ TEMA (manchete + links) ============ */
@@ -533,10 +506,10 @@ var temaOrigem = getTema();
 if(temaOrigem){
   document.getElementById("manchete").textContent = TEMAS[temaOrigem];
 }
-/* Checkout do relatório DESTE quiz: compra sem teste novo na plataforma.
-   A rota é criada pelo comando do builder (comando-checkout-quiz-va.md):
-   vende o "Relatório completo do Quiz Emocional" e devolve o link de
-   desbloqueio pra esta página (?desbloqueio=<token>). */
+/* Checkout do relatório DESTE quiz: a va entrega o resultado calculado
+   (payload) e a plataforma vende SEM teste novo — o relatório vai por e-mail.
+   A rota e a intake são criadas pelo comando do builder
+   (comando-checkout-quiz-va.md). */
 function checkoutQuizURL(){
   var base = "https://cronosdh.com.br/checkout/quiz-emocional?origem=va-quiz-emocional";
   var extra = [];
@@ -550,40 +523,55 @@ function checkoutQuizURL(){
   }catch(e){}
   return extra.length ? base + "&" + extra.join("&") : base;
 }
+var INTAKE_URL = "https://cronosdh.com.br/api/quiz-emocional/resultado";
 var ctaRelatorio = document.getElementById("cta-relatorio");
 ctaRelatorio.href = checkoutQuizURL();
-ctaRelatorio.addEventListener("click", function(){
-  gravarRespostas();
-  try{ localStorage.setItem("quizEmocionalPendente", JSON.stringify({ ts: Date.now() })); }catch(e){}
+ctaRelatorio.addEventListener("click", function(e){
+  e.preventDefault();
+  if(!lastResult) return;
+  var url = checkoutQuizURL();
+  var payload = montarPayload(lastResult);
+  try{ localStorage.setItem("quizEmocionalPayload", JSON.stringify(payload)); }catch(err){}
+  var ir = function(id){
+    window.location.href = id ? url + "&r=" + encodeURIComponent(id) : url;
+  };
+  try{
+    var ctrl = new AbortController();
+    var to = setTimeout(function(){ ctrl.abort(); }, 2500);
+    fetch(INTAKE_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload), signal: ctrl.signal, keepalive: true })
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(j){ clearTimeout(to); ir(j && (j.id || j.token)); })
+      .catch(function(){ clearTimeout(to); ir(null); });
+  }catch(err){ ir(null); }
 });
 
 /* ============ MOTOR — idêntico a mapa-novo-motor.js ============ */
 var OPCOES = ["Nada a ver comigo", "Um pouco a ver", "Muito a ver", "Sou eu, exatamente"];
 var ITENS = [
-  { id: "F1", dim: "feridas", sub: "abandono", peso: 1, t: "Alguém demora pra responder sua mensagem e, antes de qualquer explicação razoável, o que chega é uma certeza gelada: 'pronto, perdeu o interesse em mim.'" },
-  { id: "F2", dim: "feridas", sub: "desvalor", peso: 1, t: "Quando recebe uma crítica — mesmo pequena, mesmo justa — ela não dói como informação. Dói como prova de que você não é bom o bastante." },
-  { id: "F3", dim: "feridas", sub: "privacao", peso: 1, t: "Você aprendeu cedo a não pedir: colo, ajuda, atenção. Hoje, precisar de alguém ainda parece uma vergonha que precisa ser escondida." },
-  { id: "F4", dim: "feridas", sub: "abandono", peso: 1, t: "Quando alguém que você ama fica distante por uns dias, sua cabeça não descansa enquanto não tem certeza de que está tudo bem — mesmo sem nenhum sinal concreto de problema." },
-  { id: "F5", dim: "feridas", sub: "desvalor", peso: 1, t: "Você entra numa sala e, antes de falar qualquer coisa, já está se comparando — e quase sempre sai perdendo na comparação." },
-  { id: "F6", dim: "feridas", sub: "privacao", peso: 1, t: "Quando você está mal, sua primeira reação é se virar sozinho — pedir ajuda só passa pela sua cabeça quando você já não aguenta mais." },
-  { id: "R1", dim: "reacao", sub: "engolir", peso: 1, t: "Quando algo te machuca numa conversa, você sorri, muda de assunto — e desmonta sozinho depois, longe de todo mundo." },
-  { id: "R2", dim: "reacao", sub: "engolir", peso: 1, t: "Você já disse 'tá tudo bem' com a garganta fechada, e passou dias remoendo exatamente a frase que não disse." },
-  { id: "R3", dim: "reacao", sub: "agarrar", peso: 1, t: "Quando sente que vai perder alguém, você se agarra ou se adianta: ou cobra presença o tempo todo, ou vai embora antes de ser deixado." },
-  { id: "R4", dim: "reacao", sub: "agarrar", peso: 1, t: "Quando sente a pessoa escapando, você manda mais mensagem, pergunta mais, tenta resolver na hora — deixar pra depois parece impossível." },
-  { id: "R5", dim: "reacao", sub: "fugir", peso: 1, t: "Quando uma conversa começa a apertar, você arruma um jeito de sair dela: muda de assunto, pega o celular, lembra de um compromisso." },
-  { id: "R6", dim: "reacao", sub: "fugir", peso: 1, t: "Você já terminou — ou quase terminou — relação, amizade ou emprego num impulso, só pra não ficar esperando ser deixado pra trás." },
-  { id: "N1", dim: "necessidade", sub: "escolhido", peso: 1, t: "No fundo, o que você mais queria era simples: que alguém olhasse pra você e ficasse. Sem você precisar merecer, performar ou pedir direito." },
-  { id: "N2", dim: "necessidade", sub: "entendido", peso: 1, t: "Você se pega ensaiando conversas — explicando, justificando, se defendendo — pra pessoas que nem estão na sala. É a vontade de finalmente ser entendido sem precisar se defender." },
-  { id: "N3", dim: "necessidade", sub: "paz", peso: 1, t: "Tem dias em que você não quer conselho, festa nem solução. Quer só paz: um lugar — ou uma pessoa — onde não precise estar em alerta." },
-  { id: "N4", dim: "necessidade", sub: "escolhido", peso: 1, t: "Quando alguém escolhe outra pessoa — um plano, um convite, uma atenção — você sente como se tivesse perdido um lugar que era seu." },
-  { id: "N5", dim: "necessidade", sub: "entendido", peso: 1, t: "Você guarda uma lista mental de coisas que queria que as pessoas soubessem sobre você — e quase nunca diz nenhuma em voz alta." },
-  { id: "N6", dim: "necessidade", sub: "paz", peso: 1, t: "Sua cabeça raramente desliga de verdade: mesmo nos dias bons, uma parte sua fica vigiando, esperando o próximo problema." },
-  { id: "C1", dim: "recurso", sub: "resistencia", peso: 1, t: "Mesmo nos seus piores períodos, teve uma parte sua que levantou, trabalhou, cuidou de alguém, seguiu. Ela nunca foi embora — só fica quieta quando você está cansado." },
-  { id: "C2", dim: "recurso", sub: "cuidado", peso: 1, t: "Você sabe cuidar dos outros com uma precisão que ninguém te ensinou: percebe quem está mal antes da pessoa falar. Esse radar nasceu da sua história — ele é uma força, não um defeito." },
-  { id: "C3", dim: "recurso", sub: "compaixao", peso: 1, t: "Se a sua melhor amiga (ou amigo) contasse a sua história como se fosse dela, você teria por ela uma compaixão que você não tem por você. Essa compaixão existe aí dentro — ela só não foi apontada pra você ainda." },
-  { id: "C4", dim: "recurso", sub: "resistencia", peso: 1, t: "Você já recomeçou do zero mais de uma vez — e, por pior que tenha sido, sempre achou um jeito de montar a vida de novo." },
-  { id: "C5", dim: "recurso", sub: "cuidado", peso: 1, t: "As pessoas te procuram quando estão mal — porque sabem que você escuta de um jeito que não julga e não foge." },
-  { id: "C6", dim: "recurso", sub: "compaixao", peso: 1, t: "Quando você erra, sua conversa interna é dura — mas, no fundo, existe uma parte sua que sabe que você fez o melhor que podia com o que tinha." }
+  { id: "F1", dim: "feridas", sub: "abandono", peso: 1, t: "Se a pessoa demora pra responder minha mensagem, eu já penso que ela perdeu o interesse em mim." },
+  { id: "F2", dim: "feridas", sub: "desvalor", peso: 1, t: "Quando alguém me critica, mesmo uma coisinha, eu sinto que não sou bom o bastante." },
+  { id: "F3", dim: "feridas", sub: "privacao", peso: 1, t: "Eu aprendi a não pedir ajuda nem carinho. Precisar dos outros ainda me dá vergonha." },
+  { id: "F4", dim: "feridas", sub: "abandono", peso: 1, t: "Se alguém que eu amo some por uns dias, eu não sossego enquanto não sei que está tudo bem." },
+  { id: "F5", dim: "feridas", sub: "desvalor", peso: 1, t: "Quando eu entro num lugar, me comparo com todo mundo — e quase sempre me acho pior." },
+  { id: "F6", dim: "feridas", sub: "privacao", peso: 1, t: "Quando eu estou mal, eu me viro sozinho. Pedir ajuda é a última coisa que eu faço." },
+  { id: "R1", dim: "reacao", sub: "engolir", peso: 1, t: "Quando algo me machuca numa conversa, eu sorrio, mudo de assunto — e fico remoendo depois, sozinho." },
+  { id: "R2", dim: "reacao", sub: "engolir", peso: 1, t: "Eu já disse 'tá tudo bem' com a garganta apertada, e passei dias pensando na frase que eu não falei." },
+  { id: "R3", dim: "reacao", sub: "agarrar", peso: 1, t: "Quando sinto que vou perder alguém, eu cobro presença toda hora — ou vou embora antes de ser deixado." },
+  { id: "R4", dim: "reacao", sub: "agarrar", peso: 1, t: "Se a pessoa está escapando, eu mando mais mensagem e quero resolver na hora. Esperar é impossível." },
+  { id: "R5", dim: "reacao", sub: "fugir", peso: 1, t: "Quando a conversa aperta, eu dou um jeito de sair: mudo de assunto, pego o celular, lembro de um compromisso." },
+  { id: "R6", dim: "reacao", sub: "fugir", peso: 1, t: "Eu já larguei relação, amizade ou emprego no impulso, só pra não ficar esperando ser deixado pra trás." },
+  { id: "N1", dim: "necessidade", sub: "escolhido", peso: 1, t: "No fundo, eu só queria isto: alguém que olhasse pra mim e ficasse — sem eu precisar merecer nem pedir." },
+  { id: "N2", dim: "necessidade", sub: "entendido", peso: 1, t: "Eu ensaio conversas na cabeça, me explicando pra gente que nem está na sala. Eu só quero ser entendido de verdade." },
+  { id: "N3", dim: "necessidade", sub: "paz", peso: 1, t: "Tem dia que eu não quero conselho nem festa. Só quero paz: um lugar ou uma pessoa onde eu não precise ficar em alerta." },
+  { id: "N4", dim: "necessidade", sub: "escolhido", peso: 1, t: "Quando alguém escolhe outra pessoa — um plano, um convite, uma atenção — eu sinto que perdi um lugar que era meu." },
+  { id: "N5", dim: "necessidade", sub: "entendido", peso: 1, t: "Eu guardo um monte de coisas que queria que soubessem sobre mim — e quase nunca falo nenhuma em voz alta." },
+  { id: "N6", dim: "necessidade", sub: "paz", peso: 1, t: "Minha cabeça quase nunca desliga: mesmo nos dias bons, uma parte minha fica vigiando, esperando o próximo problema." },
+  { id: "C1", dim: "recurso", sub: "resistencia", peso: 1, t: "Nos meus piores tempos, uma parte minha sempre levantou, trabalhou, cuidou de alguém e seguiu em frente." },
+  { id: "C2", dim: "recurso", sub: "cuidado", peso: 1, t: "Eu percebo que alguém está mal antes de a pessoa falar. Ninguém me ensinou: esse radar é uma força minha." },
+  { id: "C3", dim: "recurso", sub: "compaixao", peso: 1, t: "Se um amigo contasse a minha história como se fosse dele, eu teria por ele um carinho que eu não tenho por mim." },
+  { id: "C4", dim: "recurso", sub: "resistencia", peso: 1, t: "Eu já recomecei do zero mais de uma vez — e sempre achei um jeito de montar a minha vida de novo." },
+  { id: "C5", dim: "recurso", sub: "cuidado", peso: 1, t: "As pessoas me procuram quando estão mal, porque eu escuto sem julgar e sem fugir." },
+  { id: "C6", dim: "recurso", sub: "compaixao", peso: 1, t: "Quando eu erro, eu me cobro duro. Mas, no fundo, eu sei que fiz o melhor que eu podia com o que eu tinha." }
 ];
 var DIMENSOES = {
   feridas:     { nome: "Feridas ativas",        dimensao: "Onde dói",                  faixas: ["Em cicatrização", "Sensível ao toque", "Aberta"] },
@@ -759,78 +747,6 @@ function needleInfo(res){
   };
   return { dx: dx, dy: dy, mag: mag, dom: dom, frase: frases[dom || "centro"], angulo: Math.atan2(dy, dx) };
 }
-function fmtScoreB(n){
-  return (Math.round(n*10)/10).toFixed(1).replace(".", ",");
-}
-function bussolaSVG(res){
-  var cx = 240, cy = 172, R = 98, N = 4;
-  var ang = function(k){ return -Math.PI/2 + k*2*Math.PI/N; };
-  var pt = function(k, r){ return [(cx + r*Math.cos(ang(k))).toFixed(1), (cy + r*Math.sin(ang(k))).toFixed(1)]; };
-  var vals = BUSSOLA_KEYS.map(function(k){ return res.dimensoes[k].escore; });
-  var ni = needleInfo(res);
-  var s = '<svg class="bussola" viewBox="0 0 480 350" role="img" aria-label="Bússola Cronos: gráfico com as quatro dimensões do seu mapa">';
-  // anéis externos da marca + ticks cardeais
-  s += '<circle cx="'+cx+'" cy="'+cy+'" r="'+(R+15)+'" fill="none" stroke="#A9DCD9" stroke-width="1.5"/>';
-  s += '<circle cx="'+cx+'" cy="'+cy+'" r="'+(R+9)+'" fill="none" stroke="#CFE4E1" stroke-width="1"/>';
-  for(var t = 0; t < 8; t++){
-    var a8 = t*Math.PI/4, cardeal = (t % 2 === 0);
-    var r1 = R + 9, r2 = cardeal ? R + 15 : R + 12.5;
-    s += '<line x1="'+(cx + r1*Math.cos(a8)).toFixed(1)+'" y1="'+(cy + r1*Math.sin(a8)).toFixed(1)+'" x2="'+(cx + r2*Math.cos(a8)).toFixed(1)+'" y2="'+(cy + r2*Math.sin(a8)).toFixed(1)+'" stroke="'+(cardeal ? "#02514B" : "#5ABEBE")+'" stroke-width="'+(cardeal ? 2.5 : 1.5)+'"/>';
-  }
-  // anéis de grade (as três zonas) + spokes
-  [1, 0.66, 0.33].forEach(function(fr){
-    var pts = [];
-    for(var k = 0; k < N; k++) pts.push(pt(k, R*fr).join(","));
-    s += '<polygon points="'+pts.join(" ")+'" fill="none" stroke="#BFE0DC" stroke-width="1.5"/>';
-  });
-  for(var k2 = 0; k2 < N; k2++){
-    var pe = pt(k2, R);
-    s += '<line x1="'+cx+'" y1="'+cy+'" x2="'+pe[0]+'" y2="'+pe[1]+'" stroke="#D8EAE7" stroke-width="1.2"/>';
-  }
-  // agulha — losango da marca, metade cheia / metade suave, na direção de trajeto
-  if(ni.mag >= 0.3){
-    var len = Math.min(R*0.88, 30 + ni.mag*6.5);
-    var tail = len*0.42, w = 8;
-    var ca = Math.cos(ni.angulo), sa = Math.sin(ni.angulo);
-    var tip = [(cx + len*ca).toFixed(1), (cy + len*sa).toFixed(1)];
-    var tal = [(cx - tail*ca).toFixed(1), (cy - tail*sa).toFixed(1)];
-    var s1 = [(cx + w*(-sa)).toFixed(1), (cy + w*ca).toFixed(1)];
-    var s2 = [(cx - w*(-sa)).toFixed(1), (cy - w*ca).toFixed(1)];
-    s += '<g class="needle"><polygon points="'+tip.join(",")+" "+s1.join(",")+" "+tal.join(",")+'" fill="#02514B"/><polygon points="'+tip.join(",")+" "+s2.join(",")+" "+tal.join(",")+'" fill="#5ABEBE" opacity="0.55"/></g>';
-  }
-  // polígono dos valores
-  var polyPts = vals.map(function(v, k){ return pt(k, R*v/9).join(","); }).join(" ");
-  s += '<polygon class="poly" points="'+polyPts+'" fill="rgba(90,190,190,.38)" stroke="#02514B" stroke-width="3" stroke-linejoin="round"/>';
-  // marcador da virada — losango turquesa sobre o eixo SUL, na altura do Recurso
-  var mv = pt(2, R*vals[2]/9);
-  s += '<polygon class="virada" points="'+mv[0]+','+(mv[1]-9)+' '+(parseFloat(mv[0])+6.5)+','+mv[1]+' '+mv[0]+','+(parseFloat(mv[1])+9)+' '+(parseFloat(mv[0])-6.5)+','+mv[1]+'" fill="#5ABEBE" stroke="#02514B" stroke-width="1.5"/>';
-  // pontos nos vértices
-  vals.forEach(function(v, k){
-    var p = pt(k, R*v/9);
-    s += '<circle class="vertex" cx="'+p[0]+'" cy="'+p[1]+'" r="6.5" fill="#02514B" stroke="#ffffff" stroke-width="2.5" style="animation-delay:'+(0.5 + k*0.09).toFixed(2)+'s"/>';
-  });
-  s += '<circle cx="'+cx+'" cy="'+cy+'" r="4.5" fill="#ffffff" stroke="#02514B" stroke-width="2"/>';
-  // rótulos — nome e escore em duas linhas, folga calculada pro anel
-  vals.forEach(function(v, k){
-    var lp = pt(k, R + 26);
-    var lx = parseFloat(lp[0]), ly = parseFloat(lp[1]);
-    if(k === 0){
-      s += '<text x="'+lx+'" y="'+(ly-10)+'" text-anchor="middle" font-size="15" font-weight="800" fill="#02514B">'+BUSSOLA_CURTO[k]+'</text>';
-      s += '<text x="'+lx+'" y="'+(ly+7)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#3F615B">'+fmtScoreB(v)+' de 9</text>';
-    } else if(k === 2){
-      s += '<text x="'+lx+'" y="'+(ly+16)+'" text-anchor="middle" font-size="15" font-weight="800" fill="#02514B">'+BUSSOLA_CURTO[k]+'</text>';
-      s += '<text x="'+lx+'" y="'+(ly+33)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#3F615B">'+fmtScoreB(v)+' de 9</text>';
-    } else if(k === 1){
-      s += '<text x="'+(lx+4)+'" y="'+(ly-2)+'" text-anchor="start" font-size="15" font-weight="800" fill="#02514B">'+BUSSOLA_CURTO[k]+'</text>';
-      s += '<text x="'+(lx+4)+'" y="'+(ly+15)+'" text-anchor="start" font-size="13" font-weight="700" fill="#3F615B">'+fmtScoreB(v)+' de 9</text>';
-    } else {
-      s += '<text x="'+(lx-4)+'" y="'+(ly-2)+'" text-anchor="end" font-size="15" font-weight="800" fill="#02514B">'+BUSSOLA_CURTO[k]+'</text>';
-      s += '<text x="'+(lx-4)+'" y="'+(ly+15)+'" text-anchor="end" font-size="13" font-weight="700" fill="#3F615B">'+fmtScoreB(v)+' de 9</text>';
-    }
-  });
-  s += '</svg>';
-  return s;
-}
 function bussolaMiniSVG(ateParte){
   // valores parciais: só os eixos das partes já completadas entram; os demais ficam no centro
   var ordemDim = ["feridas","reacao","necessidade","recurso"]; // ordem das partes 1..4
@@ -867,293 +783,263 @@ function bussolaMiniSVG(ateParte){
   return s;
 }
 
-/* ============ BÚSSOLA LACRADA (paywall) — o desenho, sem a leitura ============ */
-function bussolaTeaserSVG(){
-  var cx = 240, cy = 172, R = 98, N = 4;
-  var ang = function(k){ return -Math.PI/2 + k*2*Math.PI/N; };
-  var pt = function(k, r){ return [(cx + r*Math.cos(ang(k))).toFixed(1), (cy + r*Math.sin(ang(k))).toFixed(1)]; };
-  var s = '<svg class="bussola" viewBox="0 0 480 350" role="img" aria-label="A sua bússola, ainda lacrada">';
-  s += '<defs><filter id="teaserBlur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter></defs>';
-  s += '<circle cx="'+cx+'" cy="'+cy+'" r="'+(R+15)+'" fill="none" stroke="#A9DCD9" stroke-width="1.5"/>';
-  s += '<circle cx="'+cx+'" cy="'+cy+'" r="'+(R+9)+'" fill="none" stroke="#CFE4E1" stroke-width="1"/>';
-  [1, 0.66, 0.33].forEach(function(fr){
-    var pts = [];
-    for(var k = 0; k < N; k++) pts.push(pt(k, R*fr).join(","));
-    s += '<polygon points="'+pts.join(" ")+'" fill="none" stroke="#BFE0DC" stroke-width="1.5"/>';
-  });
-  for(var k2 = 0; k2 < N; k2++){
-    var pe = pt(k2, R);
-    s += '<line x1="'+cx+'" y1="'+cy+'" x2="'+pe[0]+'" y2="'+pe[1]+'" stroke="#D8EAE7" stroke-width="1.2"/>';
-  }
-  // forma fantasma FIXA (não vem das respostas de ninguém), borrada: a leitura fica lacrada
-  var ghost = [5.4, 4.7, 5.9, 4.8];
-  var gPts = ghost.map(function(v, k){ return pt(k, R*v/9).join(","); }).join(" ");
-  s += '<g filter="url(#teaserBlur)"><polygon points="'+gPts+'" fill="rgba(90,190,190,.5)" stroke="#02514B" stroke-width="3" stroke-linejoin="round"/></g>';
-  s += '<circle cx="'+cx+'" cy="'+cy+'" r="4.5" fill="#ffffff" stroke="#02514B" stroke-width="2"/>';
-  // rótulos: só os nomes dos territórios — nenhum escore
-  BUSSOLA_CURTO.forEach(function(nome, k){
-    var lp = pt(k, R + 26);
-    var lx = parseFloat(lp[0]), ly = parseFloat(lp[1]);
-    var anchor = (k === 1) ? "start" : (k === 3 ? "end" : "middle");
-    var xx = (k === 1) ? lx + 4 : (k === 3 ? lx - 4 : lx);
-    var yy = (k === 0) ? ly - 2 : (k === 2 ? ly + 24 : ly + 5);
-    s += '<text x="'+xx+'" y="'+yy+'" text-anchor="'+anchor+'" font-size="15" font-weight="800" fill="#02514B">'+nome+'</text>';
-  });
-  s += '</svg>';
-  return s;
-}
-
-/* ============ DESBLOQUEIO — o retorno do pagamento ============ */
-var LS_UNLOCK = "quizEmocionalDesbloqueio";
-var LS_ANSWERS = "quizEmocionalRespostas";
-var unlockToken = null;
-var exemploAtivo = false;
-function lerDesbloqueio(){
-  try{
-    var raw = localStorage.getItem(LS_UNLOCK);
-    if(!raw) return null;
-    var d = JSON.parse(raw);
-    return (d && d.token) ? String(d.token) : null;
-  }catch(e){ return null; }
-}
-function gravarDesbloqueio(token){
-  unlockToken = token;
-  try{ localStorage.setItem(LS_UNLOCK, JSON.stringify({ token: token, ts: Date.now() })); }catch(e){}
-}
-function gravarRespostas(){
-  try{ localStorage.setItem(LS_ANSWERS, JSON.stringify(answers)); }catch(e){}
-}
-function respostasSalvas(){
-  try{
-    var raw = localStorage.getItem(LS_ANSWERS);
-    if(!raw) return null;
-    var a = JSON.parse(raw);
-    return (a && a.length === 24) ? a : null;
-  }catch(e){ return null; }
-}
-function tokenDaURL(){
-  try{
-    var t = new URLSearchParams(window.location.search).get("desbloqueio");
-    return (t && t.length >= 8) ? t : null;
-  }catch(e){ return null; }
-}
-function desbloqueado(){
-  if(!unlockToken) unlockToken = lerDesbloqueio();
-  return !!unlockToken;
-}
-function dimLinesHTML(res){
-  var html = "";
-  BUSSOLA_KEYS.forEach(function(key){
-    var d = res.dimensoes[key];
-    html += '<div class="dim-line"><div class="dl-top"><span class="dl-name">' + d.nome + '</span><span class="dl-score">' + fmtScoreB(d.escore) + ' / 9</span></div><span class="dl-zone">' + d.rotulo + '</span></div>';
-  });
-  return html;
-}
-function mkEl(tag, cls, text){
-  var e = document.createElement(tag);
-  if(cls) e.className = cls;
-  if(text != null) e.textContent = text;
-  return e;
-}
-function dimLeituraBox(res, key, comDominante){
-  var d = res.dimensoes[key];
-  var box = mkEl("div", "dim-leitura");
-  var head = mkEl("div", "dl-head");
-  head.appendChild(mkEl("strong", null, d.nome));
-  head.appendChild(mkEl("span", "dl-score", fmtScoreB(d.escore) + " / 9"));
-  head.appendChild(mkEl("span", "dl-zone", d.rotulo));
-  box.appendChild(head);
-  box.appendChild(mkEl("p", null, d.leitura));
-  if(comDominante){
-    var dom = mkEl("p", "dl-dom");
-    dom.appendChild(document.createTextNode("Dominante aqui: "));
-    dom.appendChild(mkEl("strong", null, SUBTEMAS[d.dominante]));
-    box.appendChild(dom);
-  }
-  return box;
-}
-function movSection(kicker, titulo){
-  var sec = mkEl("div", "mov");
-  var head = mkEl("div", "mov-head");
-  head.appendChild(mkEl("span", "mov-kicker", kicker));
-  head.appendChild(mkEl("span", "mov-title", titulo));
-  sec.appendChild(head);
-  var card = mkEl("div", "mov-card");
-  sec.appendChild(card);
-  return { sec: sec, card: card };
-}
-function blocoLabel(card, texto, primeiro){
-  var lab = mkEl("span", "bloco-label" + (primeiro ? " first-label" : ""), texto);
-  card.appendChild(lab);
-  return lab;
-}
-function buildMovements(res, completo){
-  var frag = document.createDocumentFragment();
+/* ============ PAYLOAD DO RESULTADO — viaja com a compra, volta por e-mail ============ */
+function montarTextoRelatorio(res){
   var ni = needleInfo(res);
-  // PASSADO — De onde eu vim
-  var pas = movSection("Passado", "De onde eu vim");
-  pas.card.appendChild(mkEl("p", null, res.padrao.paragrafos[0]));
-  pas.card.appendChild(mkEl("p", null, res.padrao.paragrafos[1]));
-  pas.card.appendChild(dimLeituraBox(res, "feridas", completo));
-  frag.appendChild(pas.sec);
-  // PRESENTE — abertura com a frase-síntese
-  var pre = movSection("Presente", "Onde você está agora");
-  pre.card.appendChild(mkEl("p", "sintese-line", res.sintese));
-  blocoLabel(pre.card, "Sou feito de quê", false);
+  var d = res.dimensoes;
   var constituicao = "Por dentro, a sua composição é esta: uma ferida de " + SUBTEMAS[res.dominantes.ferida] + " que aparece primeiro, um reflexo de " + SUBTEMAS[res.dominantes.reacao] + " que assume quando dói — e, sustentando tudo por baixo, um recurso de " + SUBTEMAS[res.dominantes.recurso] + " que você trata como detalhe, mas é estrutura.";
-  pre.card.appendChild(mkEl("p", null, constituicao));
-  pre.card.appendChild(mkEl("p", null, res.padrao.paragrafos[3]));
-  if(completo) pre.card.appendChild(dimLeituraBox(res, "recurso", true));
-  blocoLabel(pre.card, "O que me move", false);
-  pre.card.appendChild(mkEl("p", null, res.padrao.paragrafos[2]));
-  if(completo) pre.card.appendChild(dimLeituraBox(res, "necessidade", true));
-  blocoLabel(pre.card, "Onde estou", false);
-  pre.card.appendChild(dimLeituraBox(res, "reacao", completo));
-  frag.appendChild(pre.sec);
-  // FUTURO — Pra onde isso tá me levando
-  var fut = movSection("Futuro", "Pra onde isso tá me levando");
-  fut.card.appendChild(mkEl("p", "needle-frase", ni.frase));
-  blocoLabel(fut.card, "A trajetória", true);
-  fut.card.appendChild(mkEl("p", null, res.futuro.trajetoria));
-  blocoLabel(fut.card, "A virada", false);
-  fut.card.appendChild(mkEl("p", null, res.futuro.virada));
-  frag.appendChild(fut.sec);
-  return frag;
+  var linhas = [];
+  linhas.push("RELATÓRIO COMPLETO DO QUIZ EMOCIONAL — CRONOSDH");
+  linhas.push("");
+  linhas.push("SEU PADRÃO: " + res.padrao.nome);
+  linhas.push(res.sintese);
+  linhas.push(ni.frase);
+  linhas.push("");
+  linhas.push("SUAS QUATRO MEDIDAS");
+  BUSSOLA_KEYS.forEach(function(k){
+    linhas.push("- " + d[k].nome + ": " + fmtScore(d[k].escore) + " de 9 — " + d[k].rotulo);
+  });
+  linhas.push("");
+  linhas.push("PASSADO — DE ONDE EU VIM");
+  linhas.push(res.padrao.paragrafos[0]);
+  linhas.push(res.padrao.paragrafos[1]);
+  linhas.push(d.feridas.leitura);
+  linhas.push("");
+  linhas.push("PRESENTE — ONDE VOCÊ ESTÁ AGORA");
+  linhas.push(res.sintese);
+  linhas.push("Sou feito de quê: " + constituicao);
+  linhas.push(res.padrao.paragrafos[3]);
+  linhas.push(d.recurso.leitura);
+  linhas.push("O que me move: " + res.padrao.paragrafos[2]);
+  linhas.push(d.necessidade.leitura);
+  linhas.push("Onde estou: " + d.reacao.leitura);
+  linhas.push("");
+  linhas.push("FUTURO — PRA ONDE ISSO TÁ ME LEVANDO");
+  linhas.push(ni.frase);
+  linhas.push("A trajetória: " + res.futuro.trajetoria);
+  linhas.push("A virada: " + res.futuro.virada);
+  linhas.push("");
+  linhas.push("Guarde este mapa com carinho: ele foi desenhado das suas respostas, no seu tempo — e ele é seu. O próximo passo também é seu: reler com calma, conversar sobre ele, ou só deixar ele trabalhar em silêncio por uns dias.");
+  linhas.push("E uma palavra de honestidade, pra fechar: este é um mapa de autoconhecimento, desenhado a partir das suas respostas. Ele não é um teste psicológico e não é um diagnóstico — é uma leitura da sua história e dos seus padrões, feita pra você se enxergar com mais clareza. Quem vive a sua vida é você; este mapa só acende a luz.");
+  return linhas.join("\n");
 }
-
-/* ============ FLUXO ============ */
+function montarPayload(res){
+  var dims = {};
+  BUSSOLA_KEYS.forEach(function(k){
+    var dd = res.dimensoes[k];
+    dims[k] = { nome: dd.nome, escore: dd.escore, rotulo: dd.rotulo, leitura: dd.leitura, dominante: SUBTEMAS[dd.dominante] };
+  });
+  return {
+    produto: "quiz-emocional",
+    versao: 1,
+    geradoEm: new Date().toISOString(),
+    tema: temaOrigem || null,
+    padrao: res.padrao.nome,
+    sintese: res.sintese,
+    agulhaFrase: needleInfo(res).frase,
+    dimensoes: dims,
+    dominantes: {
+      ferida: SUBTEMAS[res.dominantes.ferida],
+      reacao: SUBTEMAS[res.dominantes.reacao],
+      necessidade: SUBTEMAS[res.dominantes.necessidade],
+      recurso: SUBTEMAS[res.dominantes.recurso]
+    },
+    paragrafos: res.padrao.paragrafos,
+    futuro: res.futuro,
+    respostas: (typeof answers !== "undefined" && answers) ? answers.slice() : [],
+    relatorioTexto: montarTextoRelatorio(res)
+  };
+}
+/* ============ FLUXO — O JOGO ============ */
 var PARTES = [
-  { dim:"feridas", nome:"Onde dói", curto:"Onde dói", abertura:"A gente começa onde dói. Sem rodeio e sem pressa.", retorno:"Isso aqui já diz muito sobre você: a gente acabou de tocar onde dói." },
-  { dim:"reacao", nome:"O que você faz quando dói", curto:"Sua reação", abertura:"Dor todo mundo sente. O que muda a vida é o que você faz nos dez minutos depois dela.", retorno:"Viu? Você não é 'difícil'. Você tem um jeito automático de se proteger — e ele tem uma história." },
-  { dim:"necessidade", nome:"O que você procura", curto:"O que procura", abertura:"Por trás de quase toda cobrança mora um pedido sem nome. Vamos achar o seu.", retorno:"Quase lá. O que você procura nos outros costuma ser exatamente o que faltou lá atrás." },
-  { dim:"recurso", nome:"A força que já mora aí", curto:"Sua força", abertura:"O mapa não termina na ferida. Termina no que você já tem pra atravessar isso.", retorno:"Pronto. Seu mapa está desenhado — e ele é seu: não é o exemplo de ninguém." }
+  { dim:"feridas", nome:"Onde dói", curto:"Onde dói", abertura:"A gente começa onde dói. Sem rodeio e sem pressa.", elogio:"Você está indo bem", elogioSub:"Bloco 1 pronto — e começar era a parte mais difícil." },
+  { dim:"reacao", nome:"O que você faz quando dói", curto:"Sua reação", abertura:"Dor todo mundo sente. O que muda a vida é o que você faz nos dez minutos depois dela.", elogio:"Muito bem", elogioSub:"Metade do caminho já foi. Continua assim." },
+  { dim:"necessidade", nome:"O que você procura", curto:"O que procura", abertura:"Por trás de quase toda cobrança mora um pedido sem nome. Vamos achar o seu.", elogio:"Tá indo muito bem", elogioSub:"Só falta 1 bloco. Seu resultado já está quase pronto." },
+  { dim:"recurso", nome:"A força que já mora aí", curto:"Sua força", abertura:"O mapa não termina na ferida. Termina no que você já tem pra atravessar isso.", elogio:"Pronto", elogioSub:"Seu mapa está desenhado." }
+];
+var EMOJIS = ["😕", "😐", "🙂", "😍"];
+var AMBIENTE = [
+  "200 pessoas fazendo o teste agora",
+  "Uma pessoa entrou pro teste agora",
+  "Alguém acabou de terminar o Bloco 1",
+  "Tem gente fazendo o teste neste momento",
+  "Alguém acabou de receber o resultado no e-mail",
+  "Uma pessoa começou o teste agora há pouco"
+];
+var TICKER = [
+  'A cada venda pelo seu link: <span class="ticker-valor">R$ 9,95 no seu Pix</span>',
+  'Quem compra pelo seu link paga R$ 19,90 — e <span class="ticker-valor">R$ 9,95 é seu</span>',
+  '2 vendas pelo seu link e <span class="ticker-valor">os seus R$ 19,90 voltam pra você</span>',
+  'Da 3ª venda em diante, <span class="ticker-valor">é lucro direto no seu Pix</span>',
+  'Sem limite: cada venda pelo seu link paga <span class="ticker-valor">R$ 9,95 pra você</span>'
 ];
 var answers = new Array(24).fill(null);
 var lastResult = null;
-var current = 0; // 0..23
-var phase = "idle"; // idle | question | interlude | result
-var currentParte = 0;
-var advancing = false;
+var currentBlock = 0;
+var phase = "idle"; // idle | block | interlude | result
+var ambientIdx = 0, tickerIdx = 0, ambientTimer = null, tickerTimer = null;
 
 var elIdle = document.getElementById("phaseIdle");
-var elQ = document.getElementById("phaseQuestion");
+var elBlock = document.getElementById("phaseBlock");
 var elInterlude = document.getElementById("phaseInterlude");
 var interludeTimer = null;
 var interludeToken = 0;
 var elResult = document.getElementById("resultado");
 var elFooter = document.getElementById("siteFooter");
+var elAmbient = document.getElementById("ambientLine");
+var elAmbientText = document.getElementById("ambientText");
+var elTicker = document.getElementById("ticker");
+var elTickerText = document.getElementById("tickerText");
 function setFooter(v){ elFooter.classList.toggle("hidden", !v); }
 
 function showPhase(p){
   phase = p;
   elIdle.classList.toggle("hidden", p!=="idle");
-  elQ.classList.toggle("hidden", p!=="question");
+  elBlock.classList.toggle("hidden", p!=="block");
   elInterlude.classList.toggle("hidden", p!=="interlude");
+  elAmbient.classList.toggle("hidden", !(p==="block" || p==="interlude"));
 }
 function parteOf(idx){ return Math.floor(idx/6); }
 function answeredCount(){ return answers.filter(function(a){return a!==null;}).length; }
+function blockAnswered(b){
+  var c = 0;
+  for(var j=b*6;j<b*6+6;j++){ if(answers[j]!==null) c++; }
+  return c;
+}
 function updatePanel(){
-  var done = answeredCount();
-  var t = (phase==="question") ? parteOf(current) : (phase==="result" ? 3 : currentParte);
-  document.getElementById("parteLabel").textContent = "Fase " + (t+1) + " de 4 · " + PARTES[t].curto;
-  document.getElementById("barFill").style.width = (done/24*100) + "%";
-  // Segmentinhos do "seu mapa" na faixa fina
+  var b = (phase==="result") ? 3 : currentBlock;
+  document.getElementById("parteLabel").textContent = "Bloco " + (b+1) + " de 4 · " + PARTES[b].curto;
+  document.getElementById("barFill").style.width = (answeredCount()/24*100) + "%";
   var segs = document.querySelectorAll("#segs i");
   segs.forEach(function(s, i){
-    var c = 0;
-    for(var j=i*6;j<i*6+6;j++){ if(answers[j]!==null) c++; }
+    var c = blockAnswered(i);
     s.classList.toggle("full", c===6);
-    s.classList.toggle("current", i===t && c<6 && phase!=="result");
+    s.classList.toggle("current", i===b && c<6 && phase!=="result");
   });
-  // Painel completo do mapa — só existe nas telas de revelação
-  var regions = document.querySelectorAll(".reveal-region");
-  regions.forEach(function(r, ri){
-    var c = 0;
-    for(var i=ri*6;i<ri*6+6;i++){ if(answers[i]!==null) c++; }
-    r.querySelector(".mini-fill").style.width = (c/6*100) + "%";
-    r.querySelector(".pct").textContent = c + " de 6";
-    r.classList.toggle("done", c===6);
-    r.classList.toggle("active", ri===t && phase!=="result");
-  });
-  updateJourneys(t);
 }
-function updateJourneys(t){
-  document.querySelectorAll(".journey").forEach(function(j){
-    var stops = j.querySelectorAll(".j-stop");
-    stops.forEach(function(s, i){
-      var isDone = i < t || (i===t && phase==="done");
-      s.classList.toggle("done", isDone);
-      s.classList.toggle("current", i===t && phase!=="done");
-      s.querySelector(".j-dot").textContent = isDone ? "✓" : (i+1);
-    });
-  });
+function updateBlockCount(){
+  var c = blockAnswered(currentBlock);
+  var el = document.getElementById("blockCount");
+  el.textContent = (c===6) ? "Bloco completo ✓" : (c + " de 6 respondidas");
+  el.classList.toggle("full", c===6);
 }
 function scrollToExp(){
   document.getElementById("experiencia").scrollIntoView({behavior:"smooth", block:"start"});
 }
+function rotateAmbient(){
+  elAmbientText.textContent = AMBIENTE[ambientIdx % AMBIENTE.length];
+  ambientIdx++;
+}
+function rotateTicker(){
+  elTickerText.innerHTML = TICKER[tickerIdx % TICKER.length];
+  tickerIdx++;
+}
+function startRotations(){
+  rotateAmbient(); rotateTicker();
+  if(!ambientTimer) ambientTimer = setInterval(rotateAmbient, 4200);
+  if(!tickerTimer) tickerTimer = setInterval(rotateTicker, 4600);
+}
 function startJourney(){
   answers = new Array(24).fill(null);
   lastResult = null;
-  current = 0; currentParte = 0;
+  currentBlock = 0;
   elResult.classList.add("hidden");
   setFooter(false);
-  exemploAtivo = false;
   document.getElementById("experiencia").classList.remove("hidden");
   document.getElementById("progressStrip").classList.remove("hidden");
-  showQuestion(0);
+  elTicker.classList.remove("hidden");
+  document.body.classList.add("jogando");
+  startRotations();
+  showBlock(0);
   scrollToExp();
 }
-function showQuestion(idx){
-  current = idx;
-  currentParte = parteOf(idx);
-  elQ.style.visibility = "hidden"; // troca dura: a pergunta nova pinta de uma vez, sem rastro da anterior
-  var item = ITENS[idx];
-  document.getElementById("qKicker").textContent = PARTES[currentParte].curto + " · Pergunta " + (idx+1) + " de 24";
-  document.getElementById("qText").textContent = item.t;
-  var box = document.getElementById("answers");
+function showBlock(b){
+  currentBlock = b;
+  elBlock.style.visibility = "hidden"; // troca dura: o bloco novo pinta de uma vez
+  document.getElementById("blockKicker").textContent = "Bloco " + (b+1) + " de 4";
+  document.getElementById("blockTitle").textContent = PARTES[b].nome;
+  document.getElementById("blockIntro").textContent = PARTES[b].abertura;
+  var box = document.getElementById("blockQuestions");
   box.innerHTML = "";
-  OPCOES.forEach(function(op, v){
-    var b = document.createElement("button");
-    b.type = "button";
-    b.className = "ans" + (answers[idx]===v ? " sel" : "");
-    b.innerHTML = '<span class="dot">' + (v+1) + '</span><span></span>';
-    b.querySelectorAll("span")[1].textContent = op;
-    b.addEventListener("click", function(){ pickAnswer(v, b); });
-    box.appendChild(b);
-  });
-  var back = document.getElementById("btn-back");
-  back.disabled = (idx === 0);
-  back.textContent = (idx === 0) ? "← Início" : "← Voltar à anterior";
-  showPhase("question");
+  for(var j=0;j<6;j++){
+    (function(idx){
+      var item = ITENS[idx];
+      var row = document.createElement("div");
+      row.className = "bq" + (answers[idx]!==null ? " done" : "");
+      row.setAttribute("data-idx", idx);
+      var p = document.createElement("p");
+      p.className = "bq-text";
+      p.textContent = item.t;
+      row.appendChild(p);
+      var balls = document.createElement("div");
+      balls.className = "balls";
+      OPCOES.forEach(function(op, v){
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "ball" + (answers[idx]===v ? " sel" : "");
+        btn.setAttribute("data-v", v);
+        btn.setAttribute("aria-label", op);
+        var em = document.createElement("span");
+        em.className = "emo";
+        em.textContent = EMOJIS[v];
+        btn.appendChild(em);
+        btn.addEventListener("click", function(){ answerInBlock(idx, v, btn); });
+        balls.appendChild(btn);
+      });
+      row.appendChild(balls);
+      box.appendChild(row);
+    })(b*6+j);
+  }
+  showPhase("block");
   updatePanel();
-  void elQ.offsetWidth;
-  elQ.style.visibility = "visible";
+  updateBlockCount();
+  void elBlock.offsetWidth;
+  elBlock.style.visibility = "visible";
 }
-function pickAnswer(v, btn){
-  if(advancing) return;
-  advancing = true;
-  answers[current] = v;
-  var all = document.querySelectorAll(".ans");
-  all.forEach(function(a){ a.classList.remove("sel"); });
-  if(btn) btn.classList.add("sel");
+function flyEmoticon(btn){
+  try{
+    var r = btn.getBoundingClientRect();
+    var s = document.createElement("span");
+    s.className = "fly-emo";
+    s.textContent = btn.querySelector(".emo").textContent;
+    s.style.left = (r.left + r.width/2) + "px";
+    s.style.top = (r.top + r.height/2) + "px";
+    s.style.fontSize = "36px";
+    document.body.appendChild(s);
+    var anim = s.animate([
+      { transform: "translate(-50%,-50%) scale(1) rotate(0deg)", opacity: 1 },
+      { transform: "translate(calc(-50% + 30vw), calc(-50% - 24vh)) scale(1.6) rotate(22deg)", opacity: .95, offset: .65 },
+      { transform: "translate(calc(-50% + 55vw), calc(-50% - 36vh)) scale(2.1) rotate(42deg)", opacity: 0 }
+    ], { duration: 850, easing: "cubic-bezier(.2,.7,.3,1)" });
+    if(anim && anim.finished) anim.finished.then(function(){ s.remove(); }).catch(function(){ s.remove(); });
+    setTimeout(function(){ if(s.parentNode) s.remove(); }, 1200);
+  }catch(e){}
+}
+function answerInBlock(idx, v, btn){
+  var wasComplete = blockAnswered(currentBlock) === 6;
+  answers[idx] = v;
+  flyEmoticon(btn);
+  var row = btn.closest(".bq");
+  if(row){
+    row.classList.add("done");
+    row.querySelectorAll(".ball").forEach(function(b2){ b2.classList.toggle("sel", b2===btn); });
+  }
   updatePanel();
-  setTimeout(function(){
-    advancing = false;
-    var idx = current;
-    var isLastInParte = ((idx+1) % 6 === 0);
-    if(isLastInParte && idx === 23){
-      renderResult();
-    } else if(isLastInParte){
-      showInterlude(parteOf(idx));
-    } else {
-      showQuestion(idx+1);
-    }
-  }, 200);
+  updateBlockCount();
+  if(!wasComplete && blockAnswered(currentBlock) === 6){
+    var b = currentBlock;
+    setTimeout(function(){
+      if(phase !== "block" || currentBlock !== b) return;
+      if(b === 3) finishGame();
+      else showInterlude(b);
+    }, 750);
+  }
 }
 function showInterlude(t){
-  currentParte = t;
-  document.getElementById("interludeTag").textContent = "Território " + (t+1) + " de 4 · conquistado ✓";
-  document.getElementById("interludeText").textContent = PARTES[t].retorno;
+  currentBlock = t;
+  document.getElementById("interludeTag").textContent = "Bloco " + (t+1) + " de 4 · completo ✓";
+  document.getElementById("interludeText").textContent = PARTES[t].elogio;
+  document.getElementById("interludeSub").textContent = PARTES[t].elogioSub;
   document.getElementById("interludeBussola").innerHTML = bussolaMiniSVG(t);
   showPhase("interlude");
   updatePanel();
@@ -1162,102 +1048,36 @@ function showInterlude(t){
   if(interludeTimer) clearTimeout(interludeTimer);
   interludeTimer = setTimeout(function(){
     if(token === interludeToken && phase === "interlude") advanceInterlude();
-  }, 2400);
+  }, 2200);
 }
 function advanceInterlude(){
   if(phase !== "interlude") return;
   interludeToken++;
   if(interludeTimer) clearTimeout(interludeTimer);
-  showQuestion((currentParte+1)*6);
+  showBlock(currentBlock+1);
   scrollToExp();
 }
 function fmtScore(n){
   return (Math.round(n*10)/10).toString().replace(".", ",");
 }
-function renderResult(){
-  gravarRespostas();
+function finishGame(){
   var res = computeResult(answers.map(function(a){ return a===null?0:a; }));
   lastResult = res;
   showPhase("result");
   document.getElementById("progressStrip").classList.add("hidden");
   elResult.classList.remove("hidden");
   setFooter(true);
-  if(desbloqueado()) renderFullResult(res);
-  else renderPaywall();
   updatePanel();
   document.getElementById("resultado").scrollIntoView({behavior:"smooth", block:"start"});
-}
-function renderPaywall(){
-  document.getElementById("fullView").classList.add("hidden");
-  document.getElementById("paywallView").classList.remove("hidden");
-  document.getElementById("teaserWrap").innerHTML = bussolaTeaserSVG() + '<span class="teaser-lock">Leitura lacrada</span>';
-}
-function renderFullResult(res){
-  document.getElementById("paywallView").classList.add("hidden");
-  document.getElementById("fullView").classList.remove("hidden");
-  document.getElementById("fullExampleTag").classList.toggle("hidden", !exemploAtivo);
-  document.getElementById("resPattern").textContent = res.padrao.nome;
-  document.getElementById("resFecho").textContent = PARTES[3].retorno;
-  document.getElementById("resBussola").innerHTML = bussolaSVG(res);
-  document.getElementById("resDimLines").innerHTML = dimLinesHTML(res);
-  var movs = document.getElementById("resMovs");
-  movs.innerHTML = "";
-  movs.appendChild(buildMovements(res, true));
-  var f = res.dimensoes.feridas, r = res.dimensoes.recurso;
-  document.getElementById("destaqueFeridaNome").textContent = "Ferida de " + SUBTEMAS[res.dominantes.ferida];
-  document.getElementById("destaqueFeridaScore").textContent = fmtScore(f.escore) + " de 9";
-  document.getElementById("destaqueFeridaRotulo").textContent = f.rotulo;
-  document.getElementById("destaqueFeridaLeitura").textContent = f.leitura;
-  document.getElementById("destaqueRecursoNome").textContent = "Recurso de " + SUBTEMAS[res.dominantes.recurso];
-  document.getElementById("destaqueRecursoScore").textContent = fmtScore(r.escore) + " de 9";
-  document.getElementById("destaqueRecursoRotulo").textContent = r.rotulo;
-  document.getElementById("destaqueRecursoLeitura").textContent = r.leitura;
 }
 
 document.getElementById("btn-start-hero").addEventListener("click", startJourney);
 document.getElementById("btn-start-2").addEventListener("click", startJourney);
 elInterlude.addEventListener("click", advanceInterlude);
-document.getElementById("btn-back").addEventListener("click", function(){
-  if(current === 0) return;
-  showQuestion(current-1);
-});
 document.getElementById("btn-refazer").addEventListener("click", function(){
   startJourney();
 });
-document.getElementById("btn-refazer-paywall").addEventListener("click", function(){
-  startJourney();
-});
 
-/* ============ RETORNO DO PAGAMENTO ============ */
-document.getElementById("btn-ja-desbloqueei").addEventListener("click", function(){
-  var salvas = respostasSalvas();
-  if(!salvas) return;
-  answers = salvas.slice();
-  exemploAtivo = false;
-  document.getElementById("experiencia").classList.remove("hidden");
-  renderResult();
-});
-(function bootDesbloqueio(){
-  var tk = tokenDaURL();
-  if(tk) gravarDesbloqueio(tk);
-  else unlockToken = lerDesbloqueio();
-  if(!unlockToken) return;
-  var salvas = respostasSalvas();
-  if(salvas){
-    document.getElementById("btn-ja-desbloqueei").classList.remove("hidden");
-    if(tk){
-      answers = salvas.slice();
-      exemploAtivo = false;
-      renderResult();
-    }
-  } else if(tk){
-    var n = document.getElementById("unlockNotice");
-    if(n){
-      n.textContent = "Desbloqueio registrado neste aparelho ✓ — responda o quiz e o seu relatório completo abre no final, sem pagar de novo.";
-      n.classList.remove("hidden");
-    }
-  }
-})();
 updatePanel();
 </script>
 </body>

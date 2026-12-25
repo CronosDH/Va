@@ -27,6 +27,10 @@
 - [Pesquisa de Clima Organizacional](https://cronosdh.com.br/empresas): pesquisa de clima anônima para empresas, com painel de leitura gerencial e análise de riscos psicossociais (NR-1).
 - [Avaliação 360 — Pesquisa de Clima](https://va.cronosdh.com.br/avaliacao-360): a pesquisa de clima da CronosDH em formato de quiz animado (75 itens, escala de carinhas, ~5 minutos, 100% anônima), com a logo da empresa cliente na tela de resposta, painel de leitura gerencial com zonas de saúde e plano de 30/60/90 dias; teste gratuito para empresas.
 
+## Indique e Ganhe
+
+- [Renda Extra — Indique e Ganhe](https://va.cronosdh.com.br/renda-extra): programa de indicação da CronosDH. A pessoa responde o quiz emocional ou faz um dos testes de personalidade, compra o próprio relatório e recebe um link dela; metade de cada venda feita por esse link é paga a quem indicou — no Pix, cai automático; no cartão, depois que o pagamento entra.
+
 ---
 
 Licenciado por Kesler Soares Pereira | cronosDH — Kesler Soares Pereira é psicanalista clínico e o responsável pela CronosDH (cronosdh.com.br), clínica de psicanálise em Campo Grande/MS com atendimento online para todo o Brasil.

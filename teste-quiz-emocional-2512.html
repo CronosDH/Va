@@ -283,6 +283,44 @@
   }
   .report-nav{display:flex;justify-content:center;margin:6px 0 14px}
   .report-nav.bottom{margin:18px 0 0}
+  /* INTERLÚDIO MOTIVACIONAL — sem botões, avança sozinho */
+  .interlude-card{cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .interlude-phrase{font-family:Georgia,serif;font-size:clamp(1.5rem,6vw,2rem);line-height:1.35;color:var(--petrol);font-weight:700;max-width:32ch;margin:12px auto 6px;text-wrap:balance}
+  .interlude-mini{max-width:230px;margin:16px auto 4px}
+  .interlude-mini svg{width:100%;height:auto;display:block}
+  /* BÚSSOLA CRONOS */
+  .bussola-wrap{max-width:440px;margin:18px auto 2px;position:relative;z-index:1}
+  .bussola-wrap svg{width:100%;height:auto;display:block}
+  @keyframes bussolaIn{0%{opacity:0}100%{opacity:1}}
+  .bussola .poly{animation:bussolaIn 1s ease both}
+  .bussola .needle{animation:bussolaIn 1.3s ease both}
+  .bussola .vertex{animation:pop .5s ease both}
+  .dim-lines{max-width:440px;margin:12px auto 0;display:grid;gap:6px;position:relative;z-index:1}
+  .dim-line{display:flex;justify-content:space-between;align-items:baseline;gap:10px;background:rgba(255,255,255,.75);border:1.5px solid #A9DCD9;border-radius:12px;padding:8px 14px;font-size:.92rem;text-align:left}
+  .dim-line .dl-name{font-weight:800;color:var(--petrol)}
+  .dim-line .dl-zone{color:var(--muted);flex:1}
+  .dim-line .dl-score{font-weight:800;color:var(--petrol);white-space:nowrap}
+  /* MOVIMENTOS — PASSADO · PRESENTE · FUTURO */
+  .mov{margin-top:22px}
+  .mov-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:2px solid var(--turq);padding-bottom:8px;margin-bottom:14px}
+  .mov-kicker{font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--petrol);background:var(--turq-soft);border:1.5px solid #A9DCD9;padding:.3rem .7rem;border-radius:999px}
+  .mov-title{font-family:Georgia,serif;font-size:1.3rem;color:var(--petrol);font-weight:700}
+  .mov-card{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:22px}
+  .mov-card p{font-size:1.05rem;line-height:1.68;color:#17332E;margin:0 0 1rem;text-align:center;text-wrap:balance}
+  .mov-card p:last-child{margin-bottom:0}
+  .bloco-label{font-size:.78rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--turq-dark);display:block;text-align:center;margin:1.25rem 0 .4rem}
+  .mov-card .first-label{margin-top:0}
+  .dim-leitura{background:#F4FAF9;border:1.5px solid #D8EAE7;border-radius:14px;padding:14px 16px;margin-top:12px}
+  .dim-leitura .dl-head{display:flex;justify-content:center;gap:6px 10px;flex-wrap:wrap;align-items:baseline;margin-bottom:5px;text-align:center}
+  .dim-leitura .dl-head strong{color:var(--petrol)}
+  .dim-leitura .dl-score{font-weight:800;color:var(--petrol)}
+  .dim-leitura .dl-zone{font-size:.82rem;font-weight:800;color:var(--turq-dark)}
+  .dim-leitura p{font-size:.99rem;margin:0}
+  .dim-leitura .dl-dom{font-size:.88rem;color:var(--muted);margin-top:.45rem}
+  .dim-leitura .dl-dom strong{color:var(--petrol)}
+  .needle-frase{font-family:Georgia,serif;font-size:1.18rem;font-weight:700;color:var(--petrol);text-align:center;line-height:1.45;margin:0 0 1rem;text-wrap:balance}
+  .sintese-line{font-size:1.1rem;line-height:1.6;color:var(--petrol);font-weight:600;text-align:center;margin:0 0 .4rem;text-wrap:balance}
+  .fecho-jornada{text-align:center;color:var(--muted);font-size:.96rem;margin:16px auto 0;max-width:52ch;text-wrap:balance}
   .hidden{display:none !important}
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
@@ -343,15 +381,6 @@
       <button class="btn-example" id="btn-exemplo" type="button">Prévia interna · Ver um relatório de exemplo</button>
     </div>
 
-    <!-- Parte intro -->
-    <div class="phase-card scene hidden" id="phaseIntro">
-      <div class="journey" aria-hidden="true"><div class="j-stop"><span class="j-dot">1</span></div><div class="j-stop"><span class="j-dot">2</span></div><div class="j-stop"><span class="j-dot">3</span></div><div class="j-stop"><span class="j-dot">4</span></div></div>
-      <div class="kicker" id="introKicker">Parte 1 de 4</div>
-      <h2 id="introTitle">Onde dói</h2>
-      <p id="introText"></p>
-      <button class="btn btn-petrol" id="btn-intro-go" type="button">Começar esta parte →</button>
-    </div>
-
     <!-- Question -->
     <div class="phase-card scene hidden" id="phaseQuestion">
       <div class="kicker" id="qKicker">Pergunta 1 de 24</div>
@@ -362,22 +391,11 @@
       </div>
     </div>
 
-    <!-- Parte done — REVELAÇÃO: o mapa se desenhando -->
-    <div class="phase-card scene hidden" id="phaseDone">
-      <div class="celebrate">Parte completa ✓</div>
-      <div class="journey" aria-hidden="true"><div class="j-stop"><span class="j-dot">1</span></div><div class="j-stop"><span class="j-dot">2</span></div><div class="j-stop"><span class="j-dot">3</span></div><div class="j-stop"><span class="j-dot">4</span></div></div>
-      <h2 id="doneTitle">Onde dói</h2>
-      <p id="doneText"></p>
-      <div class="reveal-map">
-        <div class="reveal-map-title">Seu mapa</div>
-        <div class="regions">
-          <div class="region reveal-region" data-r="0"><div class="row-top"><div class="name">Onde dói</div><div class="pct">0 de 6</div></div><div class="mini-bar"><div class="mini-fill"></div></div></div>
-          <div class="region reveal-region" data-r="1"><div class="row-top"><div class="name">O que você faz quando dói</div><div class="pct">0 de 6</div></div><div class="mini-bar"><div class="mini-fill"></div></div></div>
-          <div class="region reveal-region" data-r="2"><div class="row-top"><div class="name">O que você procura</div><div class="pct">0 de 6</div></div><div class="mini-bar"><div class="mini-fill"></div></div></div>
-          <div class="region reveal-region" data-r="3"><div class="row-top"><div class="name">A força que já mora aí</div><div class="pct">0 de 6</div></div><div class="mini-bar"><div class="mini-fill"></div></div></div>
-        </div>
-      </div>
-      <button class="btn btn-petrol" id="btn-done-go" type="button">Continuar →</button>
+    <!-- Interlúdio motivacional — sem botões: avança sozinho em ~2,4s ou com um toque -->
+    <div class="phase-card scene hidden interlude-card" id="phaseInterlude">
+      <div class="celebrate" id="interludeTag">Parte 1 de 4 · completa</div>
+      <p class="interlude-phrase" id="interludeText"></p>
+      <div class="interlude-mini" id="interludeBussola"></div>
     </div>
   </section>
 
@@ -386,10 +404,12 @@
     <div class="pattern-hero">
       <div class="kicker">Seu padrão · O seu retrato</div>
       <h2 id="resPattern"></h2>
-      <p class="sintese" id="resSintese"></p>
+      <div class="bussola-wrap" id="resBussola"></div>
+      <div class="dim-lines" id="resDimLines"></div>
     </div>
+    <p class="fecho-jornada" id="resFecho"></p>
 
-    <div class="paras" id="resParas"></div>
+    <div id="resMovs"></div>
 
     <div class="duplo">
       <div class="box wound">
@@ -407,8 +427,6 @@
         <p id="destaqueRecursoLeitura" style="margin:.5rem 0 0;color:#1D423C;font-size:.97rem"></p>
       </div>
     </div>
-
-    <div class="dims" id="resDims"></div>
 
     <div class="report-cta">
       <p>Na prévia, você pode abrir agora a vista de teste do relatório completo — o mesmo que chega pra quem desbloqueia.</p>
@@ -432,8 +450,8 @@
         <h3>Relatório completo do Mapa</h3>
         <div class="price">R$ 19,90</div>
         <p>O aprofundamento das suas 4 dimensões, pra reler com calma e guardar.</p>
-        <a class="btn btn-soft" href="#relatorio-previa" id="relatorio-previa">Quero o relatório completo</a>
-        <div class="note">Destino de checkout confirmado na publicação.</div>
+        <a class="btn btn-soft" href="https://cronosdh.com.br/mapa-emocional-inicial?origem=va-quiz-emocional" id="cta-relatorio">Quero o relatório completo</a>
+        <div class="note">O pagamento é finalizado na CronosDH — Pix ou cartão, no checkout que já funciona.</div>
       </div>
 
       <div class="step">
@@ -463,13 +481,11 @@
     <div class="report-hero">
       <div class="kicker">Relatório completo · Quiz Emocional</div>
       <h2 id="repPattern"></h2>
+      <div class="bussola-wrap" id="repBussola"></div>
+      <div class="dim-lines" id="repDimLines"></div>
     </div>
 
-    <div class="report-paras" id="repParas"></div>
-
-    <p class="report-sintese" id="repSintese"></p>
-
-    <div class="dims" id="repDims"></div>
+    <div id="repMovs"></div>
 
     <div class="duplo">
       <div class="box wound">
@@ -533,6 +549,11 @@ function consultaComOrigem(){
 }
 document.getElementById("cta-escada-main").href = consultaComOrigem();
 document.getElementById("cta-escada-online").href = consultaComOrigem();
+function relatorioComOrigem(){
+  var base = "https://cronosdh.com.br/mapa-emocional-inicial?origem=va-quiz-emocional";
+  return temaOrigem ? base + "&tema=" + encodeURIComponent(temaOrigem) : base;
+}
+document.getElementById("cta-relatorio").href = relatorioComOrigem();
 
 /* ============ MOTOR — idêntico a mapa-novo-motor.js ============ */
 var OPCOES = ["Nada a ver comigo", "Um pouco a ver", "Muito a ver", "Sou eu, exatamente"];
@@ -635,6 +656,44 @@ var LEITURA_RECURSO = {
   cuidado: "E a sua força mais viva é o cuidado: você lê as pessoas como ninguém. O convite é virar esse radar pra dentro, na mesma medida em que ele sempre apontou pros outros.",
   compaixao: "E a sua força mais viva é uma compaixão que você distribui pra todo mundo — menos pra você. Ela existe aí dentro; só precisa mudar de endereço de vez em quando."
 };
+var FUTURO_TEXTOS = {
+  "O silêncio que implora": {
+    trajetoria: "Se esse padrão continuar dirigindo, o roteiro se repete: você vai colecionando silêncios — e cada silêncio vira, na sua cabeça, mais uma prova de que ninguém fica. As relações não acabam em briga; acabam em distância, com a outra pessoa sem nunca saber o que você precisava. E o pedido que você nunca fez vai ficando mais pesado de carregar sozinho.",
+    virada: "Quando você enxerga o padrão, a cena muda de lugar: o pedido aprende a sair em voz alta, pequeno e direto, antes de virar mágoa. Quem fica, fica sabendo por quê — e você descobre, talvez pela primeira vez, que dá pra ser escolhido sem implorar em silêncio."
+  },
+  "O abraço que aperta": {
+    trajetoria: "Se esse padrão continuar dirigindo, cada relação vira uma vigília: você gasta a energia que era pra viver o amor tentando impedir o fim dele. O aperto produz exatamente o afastamento que você teme — e cada afastamento confirma, na sua cabeça, que era preciso apertar mais. O ciclo se alimenta dele mesmo.",
+    virada: "Quando você enxerga o padrão, a urgência perde o volante: dá pra esperar a resposta sem transformar a espera em sentença. O abraço vira abraço — presença sem aperto — e você descobre quem fica quando não precisa ser segurado."
+  },
+  "Quem vai embora primeiro": {
+    trajetoria: "Se esse padrão continuar dirigindo, você vai seguir ganhando todas as despedidas — e perdendo todas as permanências. Cada saída por impulso confirma a profecia: 'viu? ninguém fica.' Só que quem nunca fica é você. A anestesia funciona, mas a conta chega em forma de uma vida de começos que nunca viram meio.",
+    virada: "Quando você enxerga o padrão, ir embora deixa de ser reflexo e vira escolha — e ficar, mesmo com medo, vira uma experiência nova pra testar. A primeira vez que você ficar e a pessoa também ficar, a história antiga perde a melhor prova dela."
+  },
+  "A prova que ninguém pediu": {
+    trajetoria: "Se esse padrão continuar dirigindo, o julgamento interno não aposenta: cada conquista vira só um adiamento da próxima cobrança. Você vai carregando sozinho um peso que ninguém te vê carregar — e o cansaço de se provar em silêncio começa a parecer falta de vontade de viver as coisas.",
+    virada: "Quando você enxerga o padrão, a crítica perde o cargo de verdade e vira o que ela é: informação, não veredito. E o peso dito em voz alta — pra uma pessoa certa — se divide. Você descobre que 'bom o bastante' não é uma sentença que se conquista; é um lugar de onde se parte."
+  },
+  "O aplauso que nunca basta": {
+    trajetoria: "Se esse padrão continuar dirigindo, sua paz fica terceirizada: ela passa a depender da última resposta, do último elogio, do último 'tá tudo bem'. Como nenhum aplauso dura, a busca não descansa — e você vai se sentindo cada vez mais cansado de precisar de plateia pra acreditar no próprio valor.",
+    virada: "Quando você enxerga o padrão, a confirmação muda de endereço: ela começa a nascer dentro, e o elogio de fora vira o que ele devia ser — um presente, não um remédio. A dúvida não some; ela só perde o poder de dirigir o seu dia."
+  },
+  "Antes que descubram": {
+    trajetoria: "Se esse padrão continuar dirigindo, sua vida vai ficando do tamanho do esconderijo: só entra nela o que não te expõe. As oportunidades que pedem visibilidade passam pros outros — não por falta de capacidade, mas por excesso de proteção. E o medo de ser descoberto como fraude vai governando escolhas que eram pra ser suas.",
+    virada: "Quando você enxerga o padrão, dá pra se mostrar em doses que você aguenta — e descobrir, na prática, que quem olha de perto não encontra a fraude: encontra a pessoa. O reconhecimento que você evitava vira a prova que faltava contra a história antiga."
+  },
+  "O forte que não pede": {
+    trajetoria: "Se esse padrão continuar dirigindo, a conta da força chega: você vai desmontando em particular cada vez mais seguido, enquanto todo mundo — inclusive você — continua achando que está tudo sob controle. A independência vira isolamento com outro nome, e o corpo costuma ser o primeiro a apresentar a fatura.",
+    virada: "Quando você enxerga o padrão, pedir deixa de ser vergonha e vira o que sempre foi: uma frase. Pequena, direta, pra pessoa certa. E você descobre que a força de verdade não é precisar de ninguém — é poder precisar sem desmontar."
+  },
+  "A cobrança sem pedido": {
+    trajetoria: "Se esse padrão continuar dirigindo, suas relações vão acumulando cobranças que ninguém entende — nem você. O outro se defende da exigência que ouve, você se frustra com a resposta que recebe, e o pedido de colo escondido embaixo continua sem ser atendido. A distância cresce justamente onde você queria proximidade.",
+    virada: "Quando você enxerga o padrão, a cobrança aprende a virar pedido: 'eu preciso de você' — dito assim, sem disfarce. É assustador na primeira vez. E é a primeira vez que o outro tem a chance de responder ao que você realmente pediu."
+  },
+  "A ilha": {
+    trajetoria: "Se esse padrão continuar dirigindo, a ilha vai ficando mais confortável e mais vazia ao mesmo tempo. Ninguém te decepciona — verdade. Mas ninguém te alcança também, e um dia a solidão que era proteção começa a parecer destino. O preço da segurança total é uma vida sem testemunhas.",
+    virada: "Quando você enxerga o padrão, dá pra construir uma ponte de cada vez: uma pessoa, um pedido pequeno, uma presença tolerada. A ilha não precisa afundar — ela só precisa de um porto. E quem chega por ele descobre o que você sempre escondeu: que aí dentro mora alguém que vale a travessia."
+  }
+};
 function zonaDe(norm){ return norm < 3.5 ? 0 : (norm < 6.5 ? 1 : 2); }
 function dominante(subtotais, ordem){
   var melhor = ordem[0];
@@ -672,7 +731,206 @@ function computeResult(respostas){
   var padrao = PADROES[feridaDom + "|" + reacaoDom];
   var paragrafos = [padrao.paragrafos[0], padrao.paragrafos[1], LEITURA_NECESSIDADE[necessidadeDom], LEITURA_RECURSO[recursoDom]];
   var sintese = "Ferida de " + SUBTEMAS[feridaDom] + " " + dimensoes.feridas.rotulo.toLowerCase() + ", reação de " + SUBTEMAS[reacaoDom] + ", necessidade de " + SUBTEMAS[necessidadeDom] + " — e um recurso de " + SUBTEMAS[recursoDom] + " que você subestima.";
-  return { dimensoes: dimensoes, dominantes:{ferida:feridaDom,reacao:reacaoDom,necessidade:necessidadeDom,recurso:recursoDom}, padrao:{nome:padrao.nome, paragrafos:paragrafos}, sintese:sintese, destaque:{ferida:dimensoes.feridas, recurso:dimensoes.recurso} };
+  return { dimensoes: dimensoes, dominantes:{ferida:feridaDom,reacao:reacaoDom,necessidade:necessidadeDom,recurso:recursoDom}, padrao:{nome:padrao.nome, paragrafos:paragrafos}, sintese:sintese, futuro: FUTURO_TEXTOS[padrao.nome], destaque:{ferida:dimensoes.feridas, recurso:dimensoes.recurso} };
+}
+
+/* ============ BÚSSOLA CRONOS (4 eixos) + AGULHA + MOVIMENTOS ============ */
+var BUSSOLA_KEYS = ["feridas","necessidade","recurso","reacao"];
+var BUSSOLA_CURTO = ["Feridas","Necessidade","Recurso","Reação"];
+function needleInfo(res){
+  var f = res.dimensoes.feridas.escore, n = res.dimensoes.necessidade.escore,
+      r = res.dimensoes.recurso.escore, re = res.dimensoes.reacao.escore;
+  var dx = n - re;        // + leste (Necessidade) / − oeste (Reação)
+  var dy = r - f;         // + sul (Recurso) / − norte (Feridas), em coordenadas de tela
+  var mag = Math.sqrt(dx*dx + dy*dy);
+  var dom = null;
+  if(mag >= 1.2){
+    if(Math.abs(dx) >= Math.abs(dy)) dom = dx > 0 ? "necessidade" : "reacao";
+    else dom = dy > 0 ? "recurso" : "feridas";
+  }
+  var frases = {
+    feridas: "A agulha da sua bússola hoje aponta pro passado: é a ferida quem está dirigindo.",
+    reacao: "A agulha da sua bússola hoje aponta pro automático: é a reação quem está dirigindo.",
+    necessidade: "A agulha da sua bússola hoje aponta pro que você procura.",
+    recurso: "A agulha da sua bússola hoje aponta pra sua força: é ela quem pode dirigir.",
+    centro: "A agulha da sua bússola está quase no centro: nenhum puxão manda sozinho — e isso também é uma leitura."
+  };
+  return { dx: dx, dy: dy, mag: mag, dom: dom, frase: frases[dom || "centro"], angulo: Math.atan2(dy, dx) };
+}
+function fmtScoreB(n){
+  return (Math.round(n*10)/10).toFixed(1).replace(".", ",");
+}
+function bussolaSVG(res){
+  var cx = 230, cy = 168, R = 98, N = 4;
+  var ang = function(k){ return -Math.PI/2 + k*2*Math.PI/N; };
+  var pt = function(k, r){ return [(cx + r*Math.cos(ang(k))).toFixed(1), (cy + r*Math.sin(ang(k))).toFixed(1)]; };
+  var vals = BUSSOLA_KEYS.map(function(k){ return res.dimensoes[k].escore; });
+  var ni = needleInfo(res);
+  var s = '<svg class="bussola" viewBox="0 0 460 340" role="img" aria-label="Bússola Cronos: gráfico com as quatro dimensões do seu mapa">';
+  // anéis externos da marca + ticks cardeais
+  s += '<circle cx="'+cx+'" cy="'+cy+'" r="'+(R+15)+'" fill="none" stroke="#A9DCD9" stroke-width="1.5"/>';
+  s += '<circle cx="'+cx+'" cy="'+cy+'" r="'+(R+9)+'" fill="none" stroke="#CFE4E1" stroke-width="1"/>';
+  for(var t = 0; t < 8; t++){
+    var a8 = t*Math.PI/4, cardeal = (t % 2 === 0);
+    var r1 = R + 9, r2 = cardeal ? R + 15 : R + 12.5;
+    s += '<line x1="'+(cx + r1*Math.cos(a8)).toFixed(1)+'" y1="'+(cy + r1*Math.sin(a8)).toFixed(1)+'" x2="'+(cx + r2*Math.cos(a8)).toFixed(1)+'" y2="'+(cy + r2*Math.sin(a8)).toFixed(1)+'" stroke="'+(cardeal ? "#02514B" : "#5ABEBE")+'" stroke-width="'+(cardeal ? 2.5 : 1.5)+'"/>';
+  }
+  // anéis de grade (as três zonas) + spokes
+  [1, 0.66, 0.33].forEach(function(fr){
+    var pts = [];
+    for(var k = 0; k < N; k++) pts.push(pt(k, R*fr).join(","));
+    s += '<polygon points="'+pts.join(" ")+'" fill="none" stroke="#BFE0DC" stroke-width="1.5"/>';
+  });
+  for(var k2 = 0; k2 < N; k2++){
+    var pe = pt(k2, R);
+    s += '<line x1="'+cx+'" y1="'+cy+'" x2="'+pe[0]+'" y2="'+pe[1]+'" stroke="#D8EAE7" stroke-width="1.2"/>';
+  }
+  // agulha — losango da marca, metade cheia / metade suave, na direção de trajeto
+  if(ni.mag >= 0.3){
+    var len = Math.min(R*0.88, 30 + ni.mag*6.5);
+    var tail = len*0.42, w = 8;
+    var ca = Math.cos(ni.angulo), sa = Math.sin(ni.angulo);
+    var tip = [(cx + len*ca).toFixed(1), (cy + len*sa).toFixed(1)];
+    var tal = [(cx - tail*ca).toFixed(1), (cy - tail*sa).toFixed(1)];
+    var s1 = [(cx + w*(-sa)).toFixed(1), (cy + w*ca).toFixed(1)];
+    var s2 = [(cx - w*(-sa)).toFixed(1), (cy - w*ca).toFixed(1)];
+    s += '<g class="needle"><polygon points="'+tip.join(",")+" "+s1.join(",")+" "+tal.join(",")+'" fill="#02514B"/><polygon points="'+tip.join(",")+" "+s2.join(",")+" "+tal.join(",")+'" fill="#5ABEBE" opacity="0.55"/></g>';
+  }
+  // polígono dos valores
+  var polyPts = vals.map(function(v, k){ return pt(k, R*v/9).join(","); }).join(" ");
+  s += '<polygon class="poly" points="'+polyPts+'" fill="rgba(90,190,190,.38)" stroke="#02514B" stroke-width="3" stroke-linejoin="round"/>';
+  // marcador da virada — losango turquesa sobre o eixo SUL, na altura do Recurso
+  var mv = pt(2, R*vals[2]/9);
+  s += '<polygon class="virada" points="'+mv[0]+','+(mv[1]-9)+' '+(parseFloat(mv[0])+6.5)+','+mv[1]+' '+mv[0]+','+(parseFloat(mv[1])+9)+' '+(parseFloat(mv[0])-6.5)+','+mv[1]+'" fill="#5ABEBE" stroke="#02514B" stroke-width="1.5"/>';
+  // pontos nos vértices
+  vals.forEach(function(v, k){
+    var p = pt(k, R*v/9);
+    s += '<circle class="vertex" cx="'+p[0]+'" cy="'+p[1]+'" r="6.5" fill="#02514B" stroke="#ffffff" stroke-width="2.5" style="animation-delay:'+(0.5 + k*0.09).toFixed(2)+'s"/>';
+  });
+  s += '<circle cx="'+cx+'" cy="'+cy+'" r="4.5" fill="#ffffff" stroke="#02514B" stroke-width="2"/>';
+  // rótulos
+  var anchors = ["middle", "start", "middle", "end"];
+  vals.forEach(function(v, k){
+    var lp = pt(k, R + 30);
+    var ly = (k === 0) ? parseFloat(lp[1]) - 2 : (k === 2 ? parseFloat(lp[1]) + 8 : parseFloat(lp[1]) + 4);
+    s += '<text x="'+lp[0]+'" y="'+ly+'" text-anchor="'+anchors[k]+'" font-size="12" font-weight="800" fill="#02514B">'+BUSSOLA_CURTO[k]+' '+fmtScoreB(v)+'</text>';
+  });
+  s += '</svg>';
+  return s;
+}
+function bussolaMiniSVG(ateParte){
+  // valores parciais: só os eixos das partes já completadas entram; os demais ficam no centro
+  var ordemDim = ["feridas","reacao","necessidade","recurso"]; // ordem das partes 1..4
+  var valsPorEixo = { feridas: 0, necessidade: 0, recurso: 0, reacao: 0 };
+  for(var p = 0; p <= ateParte; p++){
+    var soma = 0;
+    for(var j = p*6; j < p*6 + 6; j++){ soma += (answers[j] === null ? 0 : answers[j]); }
+    valsPorEixo[ordemDim[p]] = Math.round((soma/2)*10)/10;
+  }
+  var cx = 100, cy = 100, R = 62, N = 4;
+  var ang = function(k){ return -Math.PI/2 + k*2*Math.PI/N; };
+  var pt = function(k, r){ return [(cx + r*Math.cos(ang(k))).toFixed(1), (cy + r*Math.sin(ang(k))).toFixed(1)]; };
+  var vals = BUSSOLA_KEYS.map(function(k){ return valsPorEixo[k]; });
+  var s = '<svg class="bussola" viewBox="0 0 200 200" role="img" aria-label="Bússola Cronos: o seu mapa se desenhando">';
+  s += '<circle cx="'+cx+'" cy="'+cy+'" r="'+(R+10)+'" fill="none" stroke="#A9DCD9" stroke-width="1.5"/>';
+  s += '<circle cx="'+cx+'" cy="'+cy+'" r="'+(R+5)+'" fill="none" stroke="#CFE4E1" stroke-width="1"/>';
+  [1, 0.66, 0.33].forEach(function(fr){
+    var pts = [];
+    for(var k = 0; k < N; k++) pts.push(pt(k, R*fr).join(","));
+    s += '<polygon points="'+pts.join(" ")+'" fill="none" stroke="#BFE0DC" stroke-width="1.2"/>';
+  });
+  for(var k2 = 0; k2 < N; k2++){
+    var pe = pt(k2, R);
+    s += '<line x1="'+cx+'" y1="'+cy+'" x2="'+pe[0]+'" y2="'+pe[1]+'" stroke="#D8EAE7" stroke-width="1"/>';
+  }
+  var polyPts = vals.map(function(v, k){ return pt(k, R*v/9).join(","); }).join(" ");
+  s += '<polygon class="poly" points="'+polyPts+'" fill="rgba(90,190,190,.38)" stroke="#02514B" stroke-width="2.5" stroke-linejoin="round"/>';
+  vals.forEach(function(v, k){
+    if(v <= 0) return;
+    var p = pt(k, R*v/9);
+    s += '<circle class="vertex" cx="'+p[0]+'" cy="'+p[1]+'" r="5" fill="#02514B" stroke="#ffffff" stroke-width="2" style="animation-delay:'+(0.3 + k*0.09).toFixed(2)+'s"/>';
+  });
+  s += '</svg>';
+  return s;
+}
+function dimLinesHTML(res){
+  var html = "";
+  BUSSOLA_KEYS.forEach(function(key){
+    var d = res.dimensoes[key];
+    html += '<div class="dim-line"><span class="dl-name">' + d.nome + '</span><span class="dl-zone">' + d.rotulo + '</span><span class="dl-score">' + fmtScoreB(d.escore) + ' / 9</span></div>';
+  });
+  return html;
+}
+function mkEl(tag, cls, text){
+  var e = document.createElement(tag);
+  if(cls) e.className = cls;
+  if(text != null) e.textContent = text;
+  return e;
+}
+function dimLeituraBox(res, key, comDominante){
+  var d = res.dimensoes[key];
+  var box = mkEl("div", "dim-leitura");
+  var head = mkEl("div", "dl-head");
+  head.appendChild(mkEl("strong", null, d.nome));
+  head.appendChild(mkEl("span", "dl-score", fmtScoreB(d.escore) + " / 9"));
+  head.appendChild(mkEl("span", "dl-zone", d.rotulo));
+  box.appendChild(head);
+  box.appendChild(mkEl("p", null, d.leitura));
+  if(comDominante){
+    var dom = mkEl("p", "dl-dom");
+    dom.appendChild(document.createTextNode("Dominante aqui: "));
+    dom.appendChild(mkEl("strong", null, SUBTEMAS[d.dominante]));
+    box.appendChild(dom);
+  }
+  return box;
+}
+function movSection(kicker, titulo){
+  var sec = mkEl("div", "mov");
+  var head = mkEl("div", "mov-head");
+  head.appendChild(mkEl("span", "mov-kicker", kicker));
+  head.appendChild(mkEl("span", "mov-title", titulo));
+  sec.appendChild(head);
+  var card = mkEl("div", "mov-card");
+  sec.appendChild(card);
+  return { sec: sec, card: card };
+}
+function blocoLabel(card, texto, primeiro){
+  var lab = mkEl("span", "bloco-label" + (primeiro ? " first-label" : ""), texto);
+  card.appendChild(lab);
+  return lab;
+}
+function buildMovements(res, completo){
+  var frag = document.createDocumentFragment();
+  var ni = needleInfo(res);
+  // PASSADO — De onde eu vim
+  var pas = movSection("Passado", "De onde eu vim");
+  pas.card.appendChild(mkEl("p", null, res.padrao.paragrafos[0]));
+  pas.card.appendChild(mkEl("p", null, res.padrao.paragrafos[1]));
+  pas.card.appendChild(dimLeituraBox(res, "feridas", completo));
+  frag.appendChild(pas.sec);
+  // PRESENTE — abertura com a frase-síntese
+  var pre = movSection("Presente", "Onde você está agora");
+  pre.card.appendChild(mkEl("p", "sintese-line", res.sintese));
+  blocoLabel(pre.card, "Sou feito de quê", false);
+  var constituicao = "Por dentro, a sua composição é esta: uma ferida de " + SUBTEMAS[res.dominantes.ferida] + " que aparece primeiro, um reflexo de " + SUBTEMAS[res.dominantes.reacao] + " que assume quando dói — e, sustentando tudo por baixo, um recurso de " + SUBTEMAS[res.dominantes.recurso] + " que você trata como detalhe, mas é estrutura.";
+  pre.card.appendChild(mkEl("p", null, constituicao));
+  pre.card.appendChild(mkEl("p", null, res.padrao.paragrafos[3]));
+  if(completo) pre.card.appendChild(dimLeituraBox(res, "recurso", true));
+  blocoLabel(pre.card, "O que me move", false);
+  pre.card.appendChild(mkEl("p", null, res.padrao.paragrafos[2]));
+  if(completo) pre.card.appendChild(dimLeituraBox(res, "necessidade", true));
+  blocoLabel(pre.card, "Onde estou", false);
+  pre.card.appendChild(dimLeituraBox(res, "reacao", completo));
+  frag.appendChild(pre.sec);
+  // FUTURO — Pra onde isso tá me levando
+  var fut = movSection("Futuro", "Pra onde isso tá me levando");
+  fut.card.appendChild(mkEl("p", "needle-frase", ni.frase));
+  blocoLabel(fut.card, "A trajetória", true);
+  fut.card.appendChild(mkEl("p", null, res.futuro.trajetoria));
+  blocoLabel(fut.card, "A virada", false);
+  fut.card.appendChild(mkEl("p", null, res.futuro.virada));
+  frag.appendChild(fut.sec);
+  return frag;
 }
 
 /* ============ FLUXO ============ */
@@ -686,14 +944,15 @@ var answers = new Array(24).fill(null);
 var lastResult = null;
 var reportReturnTo = "start";
 var current = 0; // 0..23
-var phase = "idle"; // idle | intro | question | done | result
+var phase = "idle"; // idle | question | interlude | result
 var currentParte = 0;
 var advancing = false;
 
 var elIdle = document.getElementById("phaseIdle");
-var elIntro = document.getElementById("phaseIntro");
 var elQ = document.getElementById("phaseQuestion");
-var elDone = document.getElementById("phaseDone");
+var elInterlude = document.getElementById("phaseInterlude");
+var interludeTimer = null;
+var interludeToken = 0;
 var elResult = document.getElementById("resultado");
 var elFooter = document.getElementById("siteFooter");
 function setFooter(v){ elFooter.classList.toggle("hidden", !v); }
@@ -701,9 +960,8 @@ function setFooter(v){ elFooter.classList.toggle("hidden", !v); }
 function showPhase(p){
   phase = p;
   elIdle.classList.toggle("hidden", p!=="idle");
-  elIntro.classList.toggle("hidden", p!=="intro");
   elQ.classList.toggle("hidden", p!=="question");
-  elDone.classList.toggle("hidden", p!=="done");
+  elInterlude.classList.toggle("hidden", p!=="interlude");
 }
 function parteOf(idx){ return Math.floor(idx/6); }
 function answeredCount(){ return answers.filter(function(a){return a!==null;}).length; }
@@ -754,16 +1012,8 @@ function startJourney(){
   setFooter(false);
   document.getElementById("relatorioView").classList.add("hidden");
   document.getElementById("experiencia").classList.remove("hidden");
-  showIntro(0);
+  showQuestion(0);
   scrollToExp();
-}
-function showIntro(t){
-  currentParte = t;
-  document.getElementById("introKicker").textContent = "Parte " + (t+1) + " de 4";
-  document.getElementById("introTitle").textContent = PARTES[t].nome;
-  document.getElementById("introText").textContent = PARTES[t].abertura;
-  showPhase("intro");
-  updatePanel();
 }
 function showQuestion(idx){
   current = idx;
@@ -783,9 +1033,8 @@ function showQuestion(idx){
     box.appendChild(b);
   });
   var back = document.getElementById("btn-back");
-  var firstInParte = (idx % 6 === 0);
-  back.disabled = firstInParte;
-  back.textContent = firstInParte ? "← Início da parte" : "← Voltar à anterior";
+  back.disabled = (idx === 0);
+  back.textContent = (idx === 0) ? "← Início" : "← Voltar à anterior";
   showPhase("question");
   updatePanel();
 }
@@ -801,34 +1050,34 @@ function pickAnswer(v, btn){
     advancing = false;
     var idx = current;
     var isLastInParte = ((idx+1) % 6 === 0);
-    if(isLastInParte){
-      showDone(parteOf(idx));
+    if(isLastInParte && idx === 23){
+      renderResult();
+    } else if(isLastInParte){
+      showInterlude(parteOf(idx));
     } else {
       showQuestion(idx+1);
     }
   }, 300);
 }
-function showDone(t){
+function showInterlude(t){
   currentParte = t;
-  document.getElementById("doneTitle").textContent = PARTES[t].nome;
-  document.getElementById("doneText").textContent = PARTES[t].retorno;
-  var btn = document.getElementById("btn-done-go");
-  btn.textContent = (t===3) ? "Ver meu retrato →" : "Continuar pra próxima parte →";
-  showPhase("done");
+  document.getElementById("interludeTag").textContent = "Parte " + (t+1) + " de 4 · completa ✓";
+  document.getElementById("interludeText").textContent = PARTES[t].retorno;
+  document.getElementById("interludeBussola").innerHTML = bussolaMiniSVG(t);
+  showPhase("interlude");
   updatePanel();
-  // A revelação: a dimensão da parte se desenha (5/6 → 6/6) com brilho de celebração
-  var allRegions = document.querySelectorAll(".reveal-region");
-  allRegions.forEach(function(r){ r.classList.remove("just-done"); });
-  var rr = allRegions[t];
-  if(rr){
-    var fill = rr.querySelector(".mini-fill");
-    fill.style.transition = "none";
-    fill.style.width = (5/6*100) + "%";
-    void fill.offsetWidth;
-    fill.style.transition = "";
-    fill.style.width = "100%";
-    rr.classList.add("just-done");
-  }
+  scrollToExp();
+  var token = ++interludeToken;
+  if(interludeTimer) clearTimeout(interludeTimer);
+  interludeTimer = setTimeout(function(){
+    if(token === interludeToken && phase === "interlude") advanceInterlude();
+  }, 2400);
+}
+function advanceInterlude(){
+  if(phase !== "interlude") return;
+  interludeToken++;
+  if(interludeTimer) clearTimeout(interludeTimer);
+  showQuestion((currentParte+1)*6);
   scrollToExp();
 }
 function fmtScore(n){
@@ -838,19 +1087,12 @@ function renderResult(){
   var res = computeResult(answers.map(function(a){ return a===null?0:a; }));
   lastResult = res;
   document.getElementById("resPattern").textContent = res.padrao.nome;
-  document.getElementById("resSintese").textContent = res.sintese;
-  var labels = ["Onde dói", "Como você reage — e o preço", "O que você procura de verdade", "A força que já mora aí"];
-  var parasBox = document.getElementById("resParas");
-  parasBox.innerHTML = "";
-  res.padrao.paragrafos.forEach(function(p, i){
-    var wrap = document.createElement("p");
-    var lab = document.createElement("span");
-    lab.className = "p-label";
-    lab.textContent = labels[i];
-    wrap.appendChild(lab);
-    wrap.appendChild(document.createTextNode(p));
-    parasBox.appendChild(wrap);
-  });
+  document.getElementById("resFecho").textContent = PARTES[3].retorno;
+  document.getElementById("resBussola").innerHTML = bussolaSVG(res);
+  document.getElementById("resDimLines").innerHTML = dimLinesHTML(res);
+  var movs = document.getElementById("resMovs");
+  movs.innerHTML = "";
+  movs.appendChild(buildMovements(res, false));
   // destaque duplo
   var f = res.dimensoes.feridas, r = res.dimensoes.recurso;
   document.getElementById("destaqueFeridaNome").textContent = "Ferida de " + SUBTEMAS[res.dominantes.ferida];
@@ -861,30 +1103,8 @@ function renderResult(){
   document.getElementById("destaqueRecursoScore").textContent = fmtScore(r.escore) + " de 9";
   document.getElementById("destaqueRecursoRotulo").textContent = r.rotulo;
   document.getElementById("destaqueRecursoLeitura").textContent = r.leitura;
-  // dims
-  var order = ["feridas","reacao","necessidade","recurso"];
-  var dimsBox = document.getElementById("resDims");
-  dimsBox.innerHTML = "";
-  order.forEach(function(key){
-    var d = res.dimensoes[key];
-    var div = document.createElement("div");
-    div.className = "dim";
-    var pct = (d.escore/9*100);
-    div.innerHTML =
-      '<div class="dim-head"><h3></h3><div class="sc"></div></div>' +
-      '<span class="zone"></span>' +
-      '<div class="bar"><div style="width:'+pct+'%"></div></div>' +
-      '<p class="leitura"></p>' +
-      '<div class="dom">Dominante aqui: <strong></strong></div>';
-    div.querySelector("h3").textContent = d.nome + " · " + DIMENSOES[key].dimensao;
-    div.querySelector(".sc").textContent = fmtScore(d.escore) + " / 9";
-    div.querySelector(".zone").textContent = d.rotulo;
-    div.querySelector(".leitura").textContent = d.leitura;
-    div.querySelector(".dom strong").textContent = SUBTEMAS[d.dominante];
-    dimsBox.appendChild(div);
-  });
   showPhase("result");
-  // hide all phase cards: showPhase("result") hides idle/intro/question/done since none matches
+  // showPhase("result") esconde idle/question/interlude, pois nenhum combina
   elResult.classList.remove("hidden");
   setFooter(true);
   updatePanel();
@@ -893,16 +1113,9 @@ function renderResult(){
 
 document.getElementById("btn-start-hero").addEventListener("click", startJourney);
 document.getElementById("btn-start-2").addEventListener("click", startJourney);
-document.getElementById("btn-intro-go").addEventListener("click", function(){
-  showQuestion(currentParte*6);
-  scrollToExp();
-});
-document.getElementById("btn-done-go").addEventListener("click", function(){
-  if(currentParte===3){ renderResult(); }
-  else { showIntro(currentParte+1); scrollToExp(); }
-});
+elInterlude.addEventListener("click", advanceInterlude);
 document.getElementById("btn-back").addEventListener("click", function(){
-  if(current % 6 === 0) return;
+  if(current === 0) return;
   showQuestion(current-1);
 });
 document.getElementById("btn-refazer").addEventListener("click", function(){
@@ -915,35 +1128,11 @@ function renderReport(res, isExample){
     ? "Relatório de exemplo (perfil de teste)"
     : "";
   document.getElementById("repPattern").textContent = res.padrao.nome;
-  var parasBox = document.getElementById("repParas");
-  parasBox.innerHTML = "";
-  res.padrao.paragrafos.forEach(function(p){
-    var el = document.createElement("p");
-    el.textContent = p;
-    parasBox.appendChild(el);
-  });
-  document.getElementById("repSintese").textContent = res.sintese;
-  var order = ["feridas","reacao","necessidade","recurso"];
-  var dimsBox = document.getElementById("repDims");
-  dimsBox.innerHTML = "";
-  order.forEach(function(key){
-    var d = res.dimensoes[key];
-    var div = document.createElement("div");
-    div.className = "dim";
-    var pct = (d.escore/9*100);
-    div.innerHTML =
-      '<div class="dim-head"><h3></h3><div class="sc"></div></div>' +
-      '<span class="zone"></span>' +
-      '<div class="bar"><div style="width:'+pct+'%"></div></div>' +
-      '<p class="leitura"></p>' +
-      '<div class="dom">Dominante aqui: <strong></strong></div>';
-    div.querySelector("h3").textContent = d.nome + " · " + DIMENSOES[key].dimensao;
-    div.querySelector(".sc").textContent = fmtScore(d.escore) + " / 9";
-    div.querySelector(".zone").textContent = d.rotulo;
-    div.querySelector(".leitura").textContent = d.leitura;
-    div.querySelector(".dom strong").textContent = SUBTEMAS[d.dominante];
-    dimsBox.appendChild(div);
-  });
+  document.getElementById("repBussola").innerHTML = bussolaSVG(res);
+  document.getElementById("repDimLines").innerHTML = dimLinesHTML(res);
+  var movs = document.getElementById("repMovs");
+  movs.innerHTML = "";
+  movs.appendChild(buildMovements(res, true));
   var f = res.destaque.ferida, r = res.destaque.recurso;
   document.getElementById("repFeridaNome").textContent = "Ferida de " + SUBTEMAS[res.dominantes.ferida];
   document.getElementById("repFeridaScore").textContent = fmtScore(f.escore) + " de 9";

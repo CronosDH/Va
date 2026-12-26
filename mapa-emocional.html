@@ -48,7 +48,7 @@
   .preview-banner span{color:var(--turq)}
   .wrap{max-width:760px;margin:0 auto;padding:0 18px 48px}
   /* HERO */
-  .hero{padding:28px 0 8px;text-align:center}
+  .hero{padding:14px 0 4px;text-align:center}
   .selo{
     display:inline-flex;align-items:center;gap:.5rem;
     background:#fff;border:1.5px solid var(--turq);color:var(--petrol);
@@ -67,14 +67,14 @@
   h1{
     font-family: Georgia, "Times New Roman", serif;
     font-weight:700;
-    font-size:clamp(2rem, 7vw, 3.1rem);
+    font-size:clamp(1.75rem, 6.2vw, 2.5rem);
     line-height:1.12;
     color:var(--petrol);
-    margin:.4rem 0 1rem;
+    margin:.3rem 0 .55rem;
     letter-spacing:-.01em;
     text-wrap:balance;
   }
-  .hero-sub{font-size:1.08rem;color:#1D423C;max-width:56ch;margin:0 auto 22px;text-align:center;text-wrap:balance}
+  .hero-sub{font-size:1rem;color:#1D423C;max-width:56ch;margin:0 auto 14px;text-align:center;text-wrap:balance}
   /* Bloco da clareza */
   .clareza{display:flex;flex-direction:column;gap:14px;margin:8px 0 18px}
   .card-main{
@@ -281,11 +281,6 @@
   }
   .report-nav{display:flex;justify-content:center;margin:6px 0 14px}
   .report-nav.bottom{margin:18px 0 0}
-  /* INTERLÚDIO MOTIVACIONAL — sem botões, avança sozinho */
-  .interlude-card{cursor:pointer;-webkit-tap-highlight-color:transparent}
-  .interlude-phrase{font-family:Georgia,serif;font-size:clamp(1.5rem,6vw,2rem);line-height:1.35;color:var(--petrol);font-weight:700;max-width:32ch;margin:12px auto 6px;text-wrap:balance}
-  .interlude-mini{max-width:118px;margin:12px auto 2px}
-  .interlude-mini svg{width:100%;height:auto;display:block}
   /* BÚSSOLA CRONOS */
   .bussola-wrap{max-width:480px;margin:18px auto 2px;position:relative;z-index:1}
   .bussola-wrap svg{width:100%;height:auto;display:block}
@@ -346,23 +341,23 @@
   #phaseBlock, #phaseBlock *{transition:none !important;animation:none !important}
   .block-title{font-family:Georgia,serif;color:var(--petrol);font-size:1.55rem;line-height:1.2;margin:.35rem 0 .3rem;text-align:center;text-wrap:balance}
   .block-intro{text-align:center;color:#2E4F4A;font-size:1rem;margin:0 auto 14px;max-width:46ch;text-wrap:balance}
-  .scale-legend{display:flex;justify-content:space-between;max-width:520px;margin:0 auto 6px;padding:0 6px;font-size:.78rem;font-weight:700;color:var(--muted)}
+  .scale-legend{display:flex;justify-content:space-between;max-width:520px;margin:0 auto 6px;padding:0 6px;font-size:.9rem;font-weight:700;color:var(--muted)}
   .bq{border-top:1.5px solid #E3F1EF;padding:14px 4px 12px;max-width:520px;margin:0 auto}
-  .bq-text{font-size:1.02rem;line-height:1.45;color:var(--ink);font-weight:600;text-align:center;margin:0 0 10px;text-wrap:balance}
-  .balls{display:flex;align-items:flex-end;justify-content:center;gap:14px}
+  .bq-text{font-size:1.22rem;line-height:1.5;color:var(--ink);font-weight:600;text-align:center;margin:0 0 12px;text-wrap:balance}
+  .balls{display:flex;align-items:flex-end;justify-content:center;gap:16px}
   .ball{
     border-radius:50%;border:2px solid #CFE4E1;background:#fff;cursor:pointer;
     display:flex;align-items:center;justify-content:center;padding:0;flex:none;
     -webkit-tap-highlight-color:transparent;
   }
   .ball .emo{line-height:1;pointer-events:none}
-  .ball[data-v="0"]{width:38px;height:38px}.ball[data-v="0"] .emo{font-size:19px}
-  .ball[data-v="1"]{width:44px;height:44px}.ball[data-v="1"] .emo{font-size:22px}
-  .ball[data-v="2"]{width:50px;height:50px}.ball[data-v="2"] .emo{font-size:25px}
-  .ball[data-v="3"]{width:58px;height:58px}.ball[data-v="3"] .emo{font-size:29px}
+  .ball[data-v="0"]{width:48px;height:48px}.ball[data-v="0"] .emo{font-size:24px}
+  .ball[data-v="1"]{width:56px;height:56px}.ball[data-v="1"] .emo{font-size:28px}
+  .ball[data-v="2"]{width:64px;height:64px}.ball[data-v="2"] .emo{font-size:32px}
+  .ball[data-v="3"]{width:74px;height:74px}.ball[data-v="3"] .emo{font-size:38px}
   .bq.done .ball{opacity:.4}
   .bq.done .ball.sel{opacity:1;background:var(--petrol);border-color:var(--petrol);box-shadow:0 0 0 3px rgba(90,190,190,.45)}
-  .block-count{text-align:center;color:var(--muted);font-weight:700;font-size:.9rem;margin:14px 0 2px;min-height:1.3em}
+  .block-count{text-align:center;color:var(--muted);font-weight:700;font-size:1rem;margin:14px 0 2px;min-height:1.3em}
   .block-count.full{color:var(--petrol)}
   /* Emoticon que voa ao tocar */
   .fly-emo{position:fixed;z-index:99;pointer-events:none;transform:translate(-50%,-50%)}
@@ -383,8 +378,6 @@
   }
   .ticker .ticker-valor{color:var(--turq)}
   body.jogando{padding-bottom:88px}
-  /* Interlúdio — virada de página animada */
-  .interlude-sub{text-align:center;color:#2E4F4A;font-size:1rem;margin:2px auto 0;max-width:40ch;text-wrap:balance}
   /* TELA FINAL — resultado pronto, entrega por e-mail */
   .paywall-hero{
     background:linear-gradient(150deg,#DFF3F1,#EAF6F5);color:var(--petrol);border:1.5px solid #A9DCD9;border-radius:24px;padding:30px 24px;text-align:center;
@@ -447,13 +440,6 @@
       <p class="block-count" id="blockCount"></p>
     </div>
 
-    <!-- Interlúdio motivacional — sem botões: avança sozinho em ~2,4s ou com um toque -->
-    <div class="phase-card scene hidden interlude-card" id="phaseInterlude">
-      <div class="celebrate" id="interludeTag">Bloco 1 de 4 · completo ✓</div>
-      <p class="interlude-phrase" id="interludeText"></p>
-      <p class="interlude-sub" id="interludeSub"></p>
-      <div class="interlude-mini" id="interludeBussola"></div>
-    </div>
   </section>
 
   <!-- TELA FINAL — resultado pronto: paga e recebe no e-mail (nada de leitura aqui) -->
@@ -904,14 +890,11 @@ var TICKER = [
 var answers = new Array(24).fill(null);
 var lastResult = null;
 var currentBlock = 0;
-var phase = "idle"; // idle | block | interlude | result
+var phase = "idle"; // idle | block | result
 var ambientIdx = 0, tickerIdx = 0, ambientTimer = null, tickerTimer = null;
 
 var elIdle = document.getElementById("phaseIdle");
 var elBlock = document.getElementById("phaseBlock");
-var elInterlude = document.getElementById("phaseInterlude");
-var interludeTimer = null;
-var interludeToken = 0;
 var elResult = document.getElementById("resultado");
 var elFooter = document.getElementById("siteFooter");
 var elAmbient = document.getElementById("ambientLine");
@@ -924,8 +907,7 @@ function showPhase(p){
   phase = p;
   elIdle.classList.toggle("hidden", p!=="idle");
   elBlock.classList.toggle("hidden", p!=="block");
-  elInterlude.classList.toggle("hidden", p!=="interlude");
-  elAmbient.classList.toggle("hidden", !(p==="block" || p==="interlude"));
+  elAmbient.classList.toggle("hidden", p!=="block");
 }
 function parteOf(idx){ return Math.floor(idx/6); }
 function answeredCount(){ return answers.filter(function(a){return a!==null;}).length; }
@@ -1059,31 +1041,9 @@ function answerInBlock(idx, v, btn){
     setTimeout(function(){
       if(phase !== "block" || currentBlock !== b) return;
       if(b === 3) finishGame();
-      else showInterlude(b);
+      else { showBlock(b+1); scrollToExp(); }
     }, 750);
   }
-}
-function showInterlude(t){
-  currentBlock = t;
-  document.getElementById("interludeTag").textContent = "Bloco " + (t+1) + " de 4 · completo ✓";
-  document.getElementById("interludeText").textContent = PARTES[t].elogio;
-  document.getElementById("interludeSub").textContent = PARTES[t].elogioSub;
-  document.getElementById("interludeBussola").innerHTML = bussolaMiniSVG(t);
-  showPhase("interlude");
-  updatePanel();
-  scrollToExp();
-  var token = ++interludeToken;
-  if(interludeTimer) clearTimeout(interludeTimer);
-  interludeTimer = setTimeout(function(){
-    if(token === interludeToken && phase === "interlude") advanceInterlude();
-  }, 2200);
-}
-function advanceInterlude(){
-  if(phase !== "interlude") return;
-  interludeToken++;
-  if(interludeTimer) clearTimeout(interludeTimer);
-  showBlock(currentBlock+1);
-  scrollToExp();
 }
 function fmtScore(n){
   return (Math.round(n*10)/10).toString().replace(".", ",");
@@ -1101,7 +1061,6 @@ function finishGame(){
 
 document.getElementById("btn-start-hero").addEventListener("click", startJourney);
 document.getElementById("btn-start-2").addEventListener("click", startJourney);
-elInterlude.addEventListener("click", advanceInterlude);
 document.getElementById("btn-refazer").addEventListener("click", function(){
   startJourney();
 });

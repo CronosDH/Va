@@ -178,7 +178,6 @@
   .interlude-card{cursor:pointer;-webkit-tap-highlight-color:transparent}
   .interlude-phrase{font-family:Georgia,serif;font-size:clamp(1.5rem,6vw,2rem);line-height:1.35;color:var(--petrol);font-weight:700;max-width:32ch;margin:12px auto 6px;text-wrap:balance}
   .interlude-sub{text-align:center;color:#2E4F4A;font-size:1rem;margin:2px auto 0;max-width:40ch;text-wrap:balance}
-  .interlude-placar{max-width:520px;margin:18px auto 4px;text-align:left}
   /* TELA FINAL — paywall */
   .result{margin-top:26px}
   .paywall-hero{
@@ -266,7 +265,6 @@
       <div class="celebrate" id="interludeTag">Bloco 1 de 4 · completo ✓</div>
       <p class="interlude-phrase" id="interludeText"></p>
       <p class="interlude-sub" id="interludeSub"></p>
-      <div class="interlude-placar" id="interludePlacar"></div>
     </div>
   </section>
 
@@ -785,13 +783,6 @@ function showInterlude(t){
   document.getElementById("interludeTag").textContent = "Bloco " + (t+1) + " de 4 · completo ✓";
   document.getElementById("interludeText").textContent = ELOGIOS[t].elogio;
   document.getElementById("interludeSub").textContent = ELOGIOS[t].sub;
-  var box = document.getElementById("interludePlacar");
-  box.innerHTML = "";
-  var clone = elPlacar.cloneNode(true);
-  clone.removeAttribute("id");
-  clone.classList.remove("hidden");
-  clone.style.margin = "0 auto";
-  box.appendChild(clone);
   showPhase("interlude");
   updatePanel();
   scrollToExp();

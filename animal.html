@@ -284,6 +284,7 @@
       <div class="price">R$ 19,90</div>
       <p>Pagamento único e rapidinho dentro da CronosDH — nome, e-mail e CPF, Pix ou cartão. É pro seu e-mail que o resultado vai: o retrato completo do seu animal, a força que te protege, a sombra que te sabota, a sua segunda voz e a sua virada.</p>
       <a class="btn btn-petrol" id="cta-relatorio" href="#">Receber meu resultado — R$ 19,90 →</a>
+      <p class="note hidden" id="aviso-retry" style="margin-top:10px"></p>
       <div class="note">Você já respondeu tudo aqui — lá dentro é só pagar. Nada de responder outro teste.</div>
     </div>
 
@@ -409,8 +410,8 @@ LEITURAS.lobo = {
 /* ============ CHECKOUT — a va entrega o resultado calculado (payload) e a
    plataforma vende SEM teste novo; o relatório vai por e-mail.
    A rota e a intake são criadas pelo comando do builder
-   (comando-checkout-animal-va.md). Se a intake falhar, navega mesmo assim —
-   sem payload, sem cobrança (regra do comando). ============ */
+   (comando-checkout-animal-va.md). A navegação só acontece com o id
+   devolvido pela intake; sem id, a pessoa tenta de novo na mesma tela. ============ */
 function checkoutAnimalURL(){
   var base = "https://cronosdh.com.br/checkout/teste-animal?origem=va-teste-animal";
   var extra = [];
@@ -426,23 +427,50 @@ function checkoutAnimalURL(){
 var INTAKE_URL = "https://cronosdh.com.br/api/teste-animal/resultado";
 var ctaRelatorio = document.getElementById("cta-relatorio");
 ctaRelatorio.href = checkoutAnimalURL();
-ctaRelatorio.addEventListener("click", function(e){
-  e.preventDefault();
-  if(!lastResult) return;
+/* Envio orientado a evento: só navega pro checkout DEPOIS que a intake
+   devolve o id do resultado. Se a conexão demorar (até 15s) ou falhar,
+   mostra o aviso e o botão vira "Tentar de novo" — nunca navega sem id
+   e as respostas ficam guardadas (payload em memória + localStorage). */
+var avisoRetry = document.getElementById("aviso-retry");
+var enviandoResultado = false;
+function enviarResultadoAnimal(){
+  if(enviandoResultado || !lastResult) return;
+  enviandoResultado = true;
   var url = checkoutAnimalURL();
   var payload = montarPayload(lastResult);
   try{ localStorage.setItem("testeAnimalPayload", JSON.stringify(payload)); }catch(err){}
-  var ir = function(id){
-    window.location.href = id ? url + "&r=" + encodeURIComponent(id) : url;
+  ctaRelatorio.textContent = "Preparando seu resultado…";
+  if(avisoRetry) avisoRetry.classList.add("hidden");
+  var ctrl = ("AbortController" in window) ? new AbortController() : null;
+  var terminou = false;
+  var falhou = function(){
+    if(terminou) return;
+    terminou = true;
+    clearTimeout(to);
+    enviandoResultado = false;
+    ctaRelatorio.textContent = "Tentar de novo";
+    if(avisoRetry){
+      avisoRetry.textContent = "A conexão demorou um pouquinho. Suas respostas estão guardadas aqui — é só tocar em Tentar de novo.";
+      avisoRetry.classList.remove("hidden");
+    }
   };
-  try{
-    var ctrl = new AbortController();
-    var to = setTimeout(function(){ ctrl.abort(); }, 2500);
-    fetch(INTAKE_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload), signal: ctrl.signal, keepalive: true })
-      .then(function(r){ return r.ok ? r.json() : null; })
-      .then(function(j){ clearTimeout(to); ir(j && (j.id || j.token)); })
-      .catch(function(){ clearTimeout(to); ir(null); });
-  }catch(err){ ir(null); }
+  var to = setTimeout(function(){ if(ctrl) ctrl.abort(); falhou(); }, 15000);
+  var opcoes = { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) };
+  if(ctrl) opcoes.signal = ctrl.signal;
+  fetch(INTAKE_URL, opcoes)
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(j){
+      var id = j && (j.id || j.token);
+      if(!id){ falhou(); return; }
+      terminou = true;
+      clearTimeout(to);
+      window.location.href = url + "&r=" + encodeURIComponent(id);
+    })
+    .catch(function(){ falhou(); });
+}
+ctaRelatorio.addEventListener("click", function(e){
+  e.preventDefault();
+  enviarResultadoAnimal();
 });
 
 /* ============ MOTOR — o mesmo jogo do Quiz Emocional ============ */

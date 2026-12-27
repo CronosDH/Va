@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Testes de personalidade e Quiz Emocional: sete jeitos de se conhecer | CronosDH</title>
+<meta name="description" content="Quiz Emocional, Teste do Animal, DISC, Big Five, Eneagrama, Arquétipos e Temperamentos: responda grátis, sem cadastro, e receba o relatório completo no seu e-mail. Uma vitrine da CronosDH, por Kesler Soares Pereira.">
+<meta name="author" content="Kesler Soares Pereira">
+<meta property="og:title" content="Sete jeitos de se conhecer. Um deles é o seu.">
+<meta property="og:description" content="Quiz Emocional, Animal, DISC, Big Five, Eneagrama, Arquétipos e Temperamentos. Grátis pra responder, relatório completo no seu e-mail.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://va.cronosdh.com.br/promocional">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Testes e quizzes da CronosDH",
+  "description": "Sete testes de personalidade e autoconhecimento: Quiz Emocional, Teste do Animal, DISC, Big Five, Eneagrama, Arquétipos e Temperamentos.",
+  "author": { "@type": "Person", "name": "Kesler Soares Pereira", "jobTitle": "Psicanalista clínico e integrativo", "worksFor": { "@type": "Organization", "name": "CronosDH", "url": "https://cronosdh.com.br" } },
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Quiz Emocional", "url": "https://va.cronosdh.com.br/mapa-emocional" },
+    { "@type": "ListItem", "position": 2, "name": "Teste do Animal", "url": "https://va.cronosdh.com.br/animal" },
+    { "@type": "ListItem", "position": 3, "name": "DISC", "url": "https://va.cronosdh.com.br/disc" },
+    { "@type": "ListItem", "position": 4, "name": "Big Five", "url": "https://va.cronosdh.com.br/big-five" },
+    { "@type": "ListItem", "position": 5, "name": "Eneagrama", "url": "https://va.cronosdh.com.br/eneagrama" },
+    { "@type": "ListItem", "position": 6, "name": "Arquétipos", "url": "https://va.cronosdh.com.br/arquetipos" },
+    { "@type": "ListItem", "position": 7, "name": "Temperamentos", "url": "https://va.cronosdh.com.br/temperamentos" }
+  ]
+}
+</script>
+<style>
+  :root{
+    --fundo:#FFF9EF;
+    --petrol:#04332B;
+    --petrol-suave:#0B4A3E;
+    --turq:#00BFA0;
+    --ciano:#12A5D4;
+    --ambar:#FF9F1C;
+    --coral:#FF6B4A;
+    --violeta:#7C5DF0;
+    --texto:#07332B;
+    --suave:rgba(4,51,43,.68);
+    --vidro:#FFFFFF;
+    --borda:rgba(2,81,75,.16);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--fundo);color:var(--texto);
+    font-family: ui-sans-system, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height:1.5;min-height:100vh;overflow-x:hidden;
+  }
+  .aurora{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+    background:radial-gradient(120% 70% at 50% -10%, #FFE9BD 0%, rgba(255,233,189,0) 55%), linear-gradient(180deg,#FFF9EF 0%, #F2FCF5 52%, #EAF6FF 100%);}
+  .aurora i{position:absolute;border-radius:50%;filter:blur(56px)}
+  .aurora .a1{width:74vw;height:74vw;left:-22vw;top:-26vw;background:radial-gradient(circle,#2EE6C8 0%,transparent 65%);opacity:.5;animation:flutua 16s ease-in-out infinite alternate}
+  .aurora .a2{width:62vw;height:62vw;right:-20vw;top:24vh;background:radial-gradient(circle,#4FC3E8 0%,transparent 65%);opacity:.45;animation:flutua 20s ease-in-out infinite alternate-reverse}
+  .aurora .a3{width:50vw;height:50vw;left:-14vw;bottom:-18vw;background:radial-gradient(circle,#FFB59E 0%,transparent 65%);opacity:.5;animation:flutua 18s ease-in-out infinite alternate}
+  @keyframes flutua{from{transform:translate(0,0) scale(1)}to{transform:translate(4vw,3vh) scale(1.08)}}
+  main{position:relative;z-index:1;max-width:1060px;margin:0 auto;padding:34px 18px 10px}
+  .marca{font-size:12px;letter-spacing:.34em;color:var(--suave);text-align:center;margin:6px 0 20px}
+  h1{font-size:clamp(34px,8.4vw,58px);line-height:1.04;color:var(--petrol);text-align:center;margin:0 auto 14px;max-width:16ch;font-weight:800;letter-spacing:-.01em}
+  h1 .grad{background:linear-gradient(92deg,var(--turq),var(--ciano) 55%,var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{font-size:clamp(16px,4.4vw,20px);color:var(--suave);text-align:center;max-width:56ch;margin:0 auto 8px}
+  .faixa{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px auto 30px}
+  .faixa span{background:#fff;border:1px solid var(--borda);border-radius:999px;padding:7px 14px;font-size:13.5px;color:var(--petrol-suave);box-shadow:0 4px 14px rgba(2,81,75,.06)}
+  .grade{display:grid;grid-template-columns:1fr;gap:16px}
+  @media(min-width:720px){.grade{grid-template-columns:1fr 1fr}}
+  @media(min-width:1020px){.grade{grid-template-columns:1fr 1fr 1fr}.card.destaque{grid-column:span 1}}
+  .card{
+    background:var(--vidro);border:1px solid var(--borda);border-radius:22px;
+    padding:22px 20px 20px;display:flex;flex-direction:column;gap:10px;
+    box-shadow:0 10px 30px rgba(2,81,75,.07);position:relative;overflow:hidden;
+  }
+  .card::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:var(--acento,linear-gradient(90deg,var(--turq),var(--ciano)))}
+  .card .ico{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:27px;background:var(--fundoico,#EAFBF5)}
+  .card h2{font-size:23px;margin:2px 0 0;color:var(--petrol);font-weight:800}
+  .card p.desejo{margin:0;color:var(--suave);font-size:15.5px;flex:1}
+  .card .meta{font-size:13px;color:var(--petrol-suave);letter-spacing:.02em}
+  .card .preco{font-size:13.5px;color:var(--suave)}
+  .card .preco b{color:var(--petrol)}
+  a.btn{
+    display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;
+    text-decoration:none;font-weight:700;font-size:16.5px;color:#fff;
+    background:linear-gradient(92deg,var(--ambar),var(--coral));
+    box-shadow:0 8px 20px rgba(255,111,60,.32);transition:transform .15s ease, box-shadow .15s ease;
+  }
+  a.btn:active{transform:scale(.98)}
+  .card.quiz{--acento:linear-gradient(90deg,var(--turq),var(--ciano),var(--coral));--fundoico:#EAFBF5}
+  .card.animal{--acento:linear-gradient(90deg,var(--ambar),var(--coral));--fundoico:#FFF3E0}
+  .card.disc{--acento:linear-gradient(90deg,#02514B,var(--turq));--fundoico:#E6F4F1}
+  .card.bigfive{--acento:linear-gradient(90deg,var(--ciano),var(--violeta));--fundoico:#EAF6FF}
+  .card.eneagrama{--acento:linear-gradient(90deg,var(--violeta),var(--coral));--fundoico:#F1ECFF}
+  .card.arquetipos{--acento:linear-gradient(90deg,var(--coral),var(--ambar));--fundoico:#FFEEE7}
+  .card.temperamentos{--acento:linear-gradient(90deg,var(--turq),var(--ambar));--fundoico:#EAFBF5}
+  .como{margin:38px auto 6px;max-width:640px;text-align:center}
+  .como h3{font-size:21px;color:var(--petrol);margin:0 0 8px}
+  .como p{color:var(--suave);font-size:15.5px;margin:0}
+  .passos{display:grid;grid-template-columns:1fr;gap:10px;margin:18px auto 0;max-width:820px}
+  @media(min-width:720px){.passos{grid-template-columns:1fr 1fr 1fr}}
+  .passo{background:#fff;border:1px solid var(--borda);border-radius:16px;padding:14px 16px;font-size:14.5px;color:var(--suave)}
+  .passo b{display:block;color:var(--petrol);font-size:15.5px;margin-bottom:2px}
+  footer.assinatura{position:relative;z-index:1;text-align:center;padding:34px 18px 40px}
+  footer .sig{font-size:12.5px;color:var(--suave);margin:0}
+  footer .temas{font-size:11.5px;color:rgba(4,51,43,.45);margin:6px 0 0;letter-spacing:.04em}
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
+<main>
+  <p class="marca">C R O N O S &nbsp; D H</p>
+  <h1>Sete jeitos de se conhecer. <span class="grad">Um deles é o seu.</span></h1>
+  <p class="sub">Testes rápidos de personalidade e autoconhecimento. Você responde aqui, grátis e sem cadastro, e recebe o relatório completo no seu e-mail.</p>
+  <div class="faixa" aria-hidden="true">
+    <span>Responder é grátis</span>
+    <span>Sem cadastro</span>
+    <span>Relatório completo: R$ 19,90</span>
+    <span>Resultado só no seu e-mail</span>
+  </div>
+
+  <section class="grade" id="grade">
+    <article class="card quiz">
+      <div class="ico" aria-hidden="true">💛</div>
+      <h2>Quiz Emocional</h2>
+      <p class="desejo">Suas emoções têm um desenho. Alegria, medo, desejo e calma se cruzam nele: veja o seu se formar, traço a traço, e receba a leitura completa do que ele conta sobre você.</p>
+      <p class="meta">24 perguntas · uns 2 minutos</p>
+      <a class="btn card-link" href="https://va.cronosdh.com.br/mapa-emocional">Fazer agora</a>
+    </article>
+
+    <article class="card animal">
+      <div class="ico" aria-hidden="true">🦅</div>
+      <h2>Teste do Animal</h2>
+      <p class="desejo">Águia, tubarão, gato ou lobo: descubra qual animal comanda o seu jeito de agir, decidir e se relacionar, e onde ele te protege ou te sabota.</p>
+      <p class="meta">20 perguntas · uns 2 minutos</p>
+      <a class="btn card-link" href="https://va.cronosdh.com.br/animal">Fazer agora</a>
+    </article>
+
+    <article class="card disc">
+      <div class="ico" aria-hidden="true">🧭</div>
+      <h2>DISC</h2>
+      <p class="desejo">Como você age, decide e se comunica: os quatro fatores do seu comportamento, medidos item a item, na Bússola Comportamental Cronos.</p>
+      <p class="meta">40 perguntas · uns 5 minutos</p>
+      <a class="btn card-link" href="https://va.cronosdh.com.br/disc">Fazer agora</a>
+    </article>
+
+    <article class="card bigfive">
+      <div class="ico" aria-hidden="true">🌗</div>
+      <h2>Big Five</h2>
+      <p class="desejo">Os cinco grandes traços da sua personalidade: abertura, organização, extroversão, amabilidade e estabilidade emocional, em frases diretas e um retrato fiel.</p>
+      <p class="meta">12 perguntas · uns 2 minutos</p>
+      <a class="btn card-link" href="https://va.cronosdh.com.br/big-five">Fazer agora</a>
+    </article>
+
+    <article class="card eneagrama">
+      <div class="ico" aria-hidden="true">🎯</div>
+      <h2>Eneagrama</h2>
+      <p class="desejo">Nove pontuações de motivação que mostram o que te move por dentro: princípios, cuidado, realização, identidade, conhecimento, segurança, possibilidades, autonomia e harmonia.</p>
+      <p class="meta">36 perguntas · uns 5 minutos</p>
+      <a class="btn card-link" href="https://va.cronosdh.com.br/eneagrama">Fazer agora</a>
+    </article>
+
+    <article class="card arquetipos">
+      <div class="ico" aria-hidden="true">👑</div>
+      <h2>Arquétipos</h2>
+      <p class="desejo">Doze arquétipos, uma história só: descubra quais personagens internos comandam a sua, qual vem em segundo e qual fica na sombra.</p>
+      <p class="meta">24 perguntas · uns 4 minutos</p>
+      <a class="btn card-link" href="https://va.cronosdh.com.br/arquetipos">Fazer agora</a>
+    </article>
+
+    <article class="card temperamentos">
+      <div class="ico" aria-hidden="true">🎭</div>
+      <h2>Temperamentos</h2>
+      <p class="desejo">Doze cenas da vida real e o seu jeito de reagir em cada uma: seu temperamento dominante e o de fundo, contados cena a cena.</p>
+      <p class="meta">12 cenas · uns 3 minutos</p>
+      <a class="btn card-link" href="https://va.cronosdh.com.br/temperamentos">Fazer agora</a>
+    </article>
+  </section>
+
+  <section class="como">
+    <h3>Como funciona</h3>
+    <p>Em todos eles, o caminho é o mesmo e é simples:</p>
+    <div class="passos">
+      <div class="passo"><b>1. Você responde</b>Direto na página, sem cadastro e sem pagar nada.</div>
+      <div class="passo"><b>2. Você informa seu e-mail</b>É pra ele que o seu resultado vai, e só pra ele.</div>
+      <div class="passo"><b>3. O relatório chega</b>Leitura completa, com seus traços, suas medidas e os próximos passos.</div>
+    </div>
+  </section>
+</main>
+<footer class="assinatura">
+  <p class="sig">Kesler Soares Pereira · CronosDH</p>
+  <p class="temas">Insônia · Medos · Fobias · Ciúmes · Cansaço · Desespero · Ansiedade · Liderança · Psicanálise · Terapia</p>
+</footer>
+<script>
+/* Atribuição: se esta página chegou com código de indicação na URL
+   (ref, i, codigo ou parceira), ele viaja pra dentro de todos os testes. */
+(function(){
+  try{
+    var p = new URLSearchParams(window.location.search);
+    var extra = [];
+    ["ref","i","codigo","parceira"].forEach(function(k){
+      var v = p.get(k);
+      if(v) extra.push(k + "=" + encodeURIComponent(v));
+    });
+    if(!extra.length) return;
+    var q = extra.join("&");
+    document.querySelectorAll("a.card-link").forEach(function(a){
+      a.href = a.href + (a.href.indexOf("?") >= 0 ? "&" : "?") + q;
+    });
+  }catch(e){}
+})();
+</script>
+</body>
+</html>

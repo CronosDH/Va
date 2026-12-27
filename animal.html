@@ -506,7 +506,7 @@ function enviarResultadoAnimal(){
       if(!id){ falhou(); return; }
       terminou = true;
       clearTimeout(to);
-      window.location.href = url + "&r=" + encodeURIComponent(id);
+      (window.top !== window.self ? window.top : window).location.href = url + "&r=" + encodeURIComponent(id);
     })
     .catch(function(){ falhou(); });
 }

@@ -530,7 +530,7 @@ function enviarResultado(){
       if(!id){ falhou(); return; }
       terminou = true;
       clearTimeout(to);
-      window.location.href = checkoutEneagramaURL(email) + "&r=" + encodeURIComponent(id);
+      (window.top !== window.self ? window.top : window).location.href = checkoutEneagramaURL(email) + "&r=" + encodeURIComponent(id);
     })
     .catch(function(){ falhou(); });
 }

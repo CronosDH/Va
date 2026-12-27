@@ -695,5 +695,40 @@ footer p a.xhome{color:var(--petrol);font-weight:700;text-decoration:none;border
 <script>
 (function(){var v=document.getElementById('hvid');if(v){v.addEventListener('click',function(){if(v.muted){v.muted=false;v.currentTime=0;v.play();}else{v.muted=true;}});}})();
 </script>
+
+<!-- INDIQUE-VA-ATRIBUICAO-2026-12-26: preserva o codigo de indicacao na saida va -> cronosdh.com.br,
+     mesmo padrao ja usado em animal.html e mapa-emocional.html (i/ref/codigo/parceira). -->
+<script>
+(function(){
+  var KEYS=["i","ref","codigo","parceira"];
+  function params(){
+    var out={};
+    try{
+      var p=new URLSearchParams(window.location.search);
+      KEYS.forEach(function(k){ var v=p.get(k); if(v) out[k]=v; });
+    }catch(e){}
+    return out;
+  }
+  function rewrite(a){
+    var extra=params();
+    if(!Object.keys(extra).length || !a || !a.href) return;
+    try{
+      var u=new URL(a.href, window.location.href);
+      if(u.hostname!=="cronosdh.com.br" && u.hostname!=="www.cronosdh.com.br") return;
+      KEYS.forEach(function(k){
+        if(extra[k] && !u.searchParams.get(k)) u.searchParams.set(k, extra[k]);
+      });
+      a.href=u.toString();
+    }catch(e){}
+  }
+  function sweep(){ document.querySelectorAll('a[href]').forEach(rewrite); }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", sweep); else sweep();
+  // O botao de desbloqueio nasce depois do resultado (innerHTML): captura o clique antes da navegacao.
+  document.addEventListener("click", function(ev){
+    var a=ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+    if(a) rewrite(a);
+  }, true);
+})();
+</script>
 </body>
 </html>

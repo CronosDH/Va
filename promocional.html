@@ -102,6 +102,15 @@
   @media(min-width:720px){.passos{grid-template-columns:1fr 1fr 1fr}}
   .passo{background:#fff;border:1px solid var(--borda);border-radius:16px;padding:14px 16px;font-size:14.5px;color:var(--suave)}
   .passo b{display:block;color:var(--petrol);font-size:15.5px;margin-bottom:2px}
+  /* PLAYER — o teste roda aqui dentro, em tela cheia, sem sair da promocional */
+  .player{position:fixed;inset:0;height:100dvh;z-index:60;background:var(--fundo);display:flex;flex-direction:column}
+  .player[hidden]{display:none}
+  .player-bar{flex:0 0 auto;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 10px 6px 18px;background:#fff;border-bottom:1px solid var(--borda);box-shadow:0 2px 12px rgba(2,81,75,.06)}
+  .player-nome{font-weight:800;color:var(--petrol);font-size:16.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .player-fechar{flex:0 0 auto;width:42px;height:42px;border-radius:12px;border:1px solid var(--borda);background:#fff;font-size:17px;line-height:1;color:var(--petrol);cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .player-fechar:active{transform:scale(.96)}
+  .player iframe{flex:1 1 auto;width:100%;min-height:0;border:0;display:block;background:#fff}
+  body.travado{overflow:hidden}
   footer.assinatura{position:relative;z-index:1;text-align:center;padding:34px 18px 40px}
   footer .sig{font-size:12.5px;color:var(--suave);margin:0}
   footer .temas{font-size:11.5px;color:rgba(4,51,43,.45);margin:6px 0 0;letter-spacing:.04em}
@@ -188,13 +197,24 @@
     </div>
   </section>
 </main>
+<div class="player" id="player" hidden role="dialog" aria-modal="true" aria-label="Teste aberto">
+  <div class="player-bar">
+    <span class="player-nome" id="playerNome"></span>
+    <button type="button" class="player-fechar" id="playerFechar" aria-label="Fechar e voltar para os testes">✕</button>
+  </div>
+  <iframe id="playerFrame" title="Teste" allow="clipboard-write"></iframe>
+</div>
 <footer class="assinatura">
   <p class="sig">Kesler Soares Pereira · CronosDH</p>
   <p class="temas">Insônia · Medos · Fobias · Ciúmes · Cansaço · Desespero · Ansiedade · Liderança · Psicanálise · Terapia</p>
 </footer>
 <script>
-/* Atribuição: se esta página chegou com código de indicação na URL
-   (ref, i, codigo ou parceira), ele viaja pra dentro de todos os testes. */
+/* Atribuição + PLAYER.
+   1) Se esta página chegou com código de indicação na URL (ref, i, codigo
+      ou parceira), ele é anexado ao endereço de todos os testes.
+   2) O clique em "Fazer agora" abre o teste AQUI DENTRO, no player em tela
+      cheia (iframe), já com a atribuição no endereço. Sem JavaScript, o
+      link segue abrindo o teste do jeito antigo. */
 (function(){
   try{
     var p = new URLSearchParams(window.location.search);
@@ -203,12 +223,38 @@
       var v = p.get(k);
       if(v) extra.push(k + "=" + encodeURIComponent(v));
     });
-    if(!extra.length) return;
-    var q = extra.join("&");
-    document.querySelectorAll("a.card-link").forEach(function(a){
-      a.href = a.href + (a.href.indexOf("?") >= 0 ? "&" : "?") + q;
-    });
+    if(extra.length){
+      var q = extra.join("&");
+      document.querySelectorAll("a.card-link").forEach(function(a){
+        a.href = a.href + (a.href.indexOf("?") >= 0 ? "&" : "?") + q;
+      });
+    }
   }catch(e){}
+
+  var player = document.getElementById("player");
+  var frame = document.getElementById("playerFrame");
+  var nome = document.getElementById("playerNome");
+  function abrir(url, titulo){
+    nome.textContent = titulo || "Teste";
+    frame.src = url;
+    player.hidden = false;
+    document.body.classList.add("travado");
+  }
+  function fechar(){
+    player.hidden = true;
+    frame.src = "about:blank";
+    document.body.classList.remove("travado");
+  }
+  document.getElementById("playerFechar").addEventListener("click", fechar);
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape" && !player.hidden) fechar(); });
+  document.querySelectorAll("a.card-link").forEach(function(a){
+    a.addEventListener("click", function(e){
+      e.preventDefault();
+      var card = a.closest(".card");
+      var h2 = card ? card.querySelector("h2") : null;
+      abrir(a.href, h2 ? h2.textContent : "Teste");
+    });
+  });
 })();
 </script>
 </body>

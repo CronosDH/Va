@@ -965,5 +965,35 @@
       </footer>
     </main>
 
+    <script>
+      /* Preservação de atribuição (padrão da casa, o mesmo do Quiz):
+         quem chega com código de indicação (?ref=, ?i=, ?codigo= ou
+         ?parceira=) leva o código junto ao tocar num card de teste —
+         a venda continua atribuída a quem indicou. */
+      (function(){
+        try{
+          var p = new URLSearchParams(window.location.search);
+          var extra = [];
+          ["i","ref","codigo","parceira"].forEach(function(k){
+            var v = p.get(k);
+            if(v) extra.push(k + "=" + encodeURIComponent(v));
+          });
+          if(!extra.length) return;
+          var qs = extra.join("&");
+          var destinos = ["animal","mapa-emocional","big-five","disc","eneagrama","temperamentos","arquetipos","promocional"];
+          document.querySelectorAll('a[href^="https://va.cronosdh.com.br/"]').forEach(function(a){
+            var href = a.getAttribute("href");
+            var resto = href.slice("https://va.cronosdh.com.br/".length);
+            var path = resto.split(/[?#]/)[0].replace(/\/+$/, "");
+            if(destinos.indexOf(path) === -1) return;
+            var hashIdx = href.indexOf("#");
+            var base = hashIdx === -1 ? href : href.slice(0, hashIdx);
+            var frag = hashIdx === -1 ? "" : href.slice(hashIdx);
+            var sep = base.indexOf("?") === -1 ? "?" : "&";
+            a.setAttribute("href", base + sep + qs + frag);
+          });
+        }catch(e){}
+      })();
+    </script>
   </body>
 </html>

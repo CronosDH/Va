@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Terapia online em Riacho da Cruz/RN para quem está em Riacho da Cruz/RN. Consulta Interativa, consulta online por videochamada e ferramentas de autoconhecimento da CronosDH." />
+    <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <title>Terapia online em Riacho da Cruz/RN | CronosDH</title>
+    <style>
+      :root {
+        --petrol: #02514B;
+        --deep: #04231F;
+        --panel: #0A655C;
+        --teal: #5ABEBE;
+        --cream: #EAF6F5;
+        --paper: #CFE4E1;
+        --ink: #04231F;
+        --ink-soft: #3F615B;
+        --surface: #ffffff;
+        --radius: 20px;
+        --shadow: 0 14px 34px rgba(2, 81, 75, 0.16);
+        --danger-bg: #fdf2f2;
+        --danger-line: #f3b8b8;
+        --danger-ink: #7f1d1d;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { transition: none !important; animation: none !important; }
+      }
+      body {
+        margin: 0;
+        background: var(--cream);
+        color: var(--ink);
+        font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+      }
+      h1, h2, h3, .display {
+        font-family: "Archivo", "Inter", system-ui, sans-serif;
+        letter-spacing: -0.01em;
+      }
+      a { color: var(--petrol); }
+      button { font-family: inherit; cursor: pointer; }
+      .page { max-width: 480px; margin: 0 auto; background: var(--cream); }
+      @media (min-width: 720px) {
+        body { background: var(--paper); }
+        .page { box-shadow: var(--shadow); min-height: 100vh; }
+      }
+
+      /* ---------- Barra de esboço (interna) ---------- */
+      .draft-bar {
+        background: var(--deep); color: var(--paper);
+        font-size: 12.5px; line-height: 1.45;
+        padding: 9px 16px; text-align: center;
+      }
+      .draft-bar strong { color: var(--teal); font-weight: 800; letter-spacing: 0.04em; }
+
+      /* ---------- Faixa MedConect (profissionais) ---------- */
+      .pro-strip {
+        display: block; background: #000; color: #fff; text-decoration: none;
+        font-size: 13.5px; font-weight: 600; line-height: 1.3;
+        text-align: center; padding: 10px 16px; letter-spacing: 0.01em;
+      }
+      .pro-strip .hl { color: var(--teal); font-weight: 800; }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        background: var(--petrol);
+        background-image:
+          radial-gradient(55% 60% at 102% -5%, rgba(90, 190, 190, 0.38) 0%, rgba(90, 190, 190, 0) 62%),
+          radial-gradient(120% 90% at 85% -10%, var(--panel) 0%, var(--petrol) 55%);
+        color: #fff;
+        padding: 22px 18px 24px;
+        border-radius: 0 0 28px 28px;
+      }
+      .brand-row { display: flex; align-items: center; gap: 9px; font-family: "Archivo", sans-serif; font-weight: 800; font-size: 15px; }
+      .brand-row .mark {
+        width: 30px; height: 30px; border-radius: 9px; flex: none;
+        background: var(--teal); color: var(--petrol);
+        display: flex; align-items: center; justify-content: center;
+        font-weight: 900; font-size: 16px;
+      }
+      .brand-row small { display: block; font-family: "Inter", sans-serif; font-weight: 500; font-size: 11px; color: var(--paper); letter-spacing: 0.06em; text-transform: uppercase; }
+      .city-chip {
+        display: inline-flex; align-items: center; gap: 6px;
+        background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.35);
+        color: #fff; border-radius: 999px; padding: 5px 12px;
+        font-size: 13px; font-weight: 700; margin-top: 20px;
+      }
+      .city-chip svg { width: 14px; height: 14px; flex: none; }
+      .hero h1 { font-size: 31px; line-height: 1.14; font-weight: 800; margin: 14px 0 10px; }
+      .hero .sub { color: var(--paper); margin: 0 0 8px; font-size: 15.5px; }
+      .hero .sub strong { color: #fff; }
+      .hero .net { color: var(--paper); font-size: 13.5px; margin: 0 0 18px; font-weight: 600; letter-spacing: 0.02em; }
+      .theme-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 4px; }
+      .theme-row a {
+        color: #fff; text-decoration: none; font-size: 13.5px; font-weight: 700;
+        border: 1px solid rgba(255, 255, 255, 0.35); background: rgba(255, 255, 255, 0.10);
+        border-radius: 999px; padding: 7px 13px;
+      }
+
+      /* ---------- Card principal de atendimento ---------- */
+      .care-card-main {
+        background: var(--surface); color: var(--ink);
+        border-radius: var(--radius); padding: 18px 16px;
+        box-shadow: var(--shadow); margin-top: 20px;
+      }
+      .care-card-main .kicker {
+        font-size: 11.5px; font-weight: 800; letter-spacing: 0.09em;
+        text-transform: uppercase; color: var(--panel); margin: 0 0 6px;
+      }
+      .offer-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+      .offer-top h2 { font-size: 20px; margin: 0; line-height: 1.25; }
+      .offer-top .tagline { margin: 3px 0 0; color: var(--ink-soft); font-size: 14px; }
+      .price { text-align: right; flex: none; }
+      .price .value { font-family: "Archivo", sans-serif; font-size: 27px; font-weight: 800; color: var(--petrol); line-height: 1.05; display: block; }
+      .price .per { font-size: 11.5px; color: var(--ink-soft); font-weight: 600; }
+      .offer-desc { font-size: 14.5px; color: var(--ink-soft); margin: 12px 0 0; }
+      .offer-desc strong { color: var(--ink); }
+      .cta-main {
+        display: block; width: 100%; text-align: center; text-decoration: none;
+        background: var(--teal); color: var(--petrol); border: none;
+        border-radius: 14px; padding: 15px 16px; margin-top: 14px;
+        font-size: 16.5px; font-weight: 800; min-height: 54px;
+        animation: ctaPulse 2.8s ease-out infinite;
+      }
+      .cta-main:active { background: #04685D; color: #fff; }
+      @keyframes ctaPulse {
+        0% { box-shadow: 0 0 0 0 rgba(90, 190, 190, 0.45); }
+        70% { box-shadow: 0 0 0 12px rgba(90, 190, 190, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(90, 190, 190, 0); }
+      }
+      .offer-divider { border: none; border-top: 1px solid var(--paper); margin: 18px 0 14px; }
+      .offer-online h3 { font-size: 17px; margin: 0; line-height: 1.3; }
+      .offer-online .facts { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 12px; }
+      .offer-online .facts span {
+        background: var(--cream); color: var(--deep);
+        border-radius: 999px; padding: 5px 10px; font-size: 12.5px; font-weight: 700;
+      }
+      .offer-online p { color: var(--ink-soft); font-size: 14px; margin: 6px 0 0; }
+      .cta-secondary {
+        display: block; text-align: center; text-decoration: none;
+        border: 2px solid var(--teal); color: var(--deep);
+        border-radius: 14px; padding: 13px 16px; font-size: 15.5px; font-weight: 800; min-height: 52px;
+      }
+
+      /* ---------- Seções ---------- */
+      section.block { padding: 26px 18px 6px; }
+      section.block > h2 { font-size: 22px; margin: 0 0 6px; line-height: 1.25; }
+      section.block > .lead { color: var(--ink-soft); margin: 0 0 16px; font-size: 15px; }
+      section.block p.body { font-size: 15.5px; margin: 0 0 12px; }
+
+      /* ---------- O caminho (a conversa) ---------- */
+      .path-card {
+        background: var(--surface); border: 1px solid var(--paper);
+        border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow);
+      }
+      .path-head {
+        display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        padding: 12px 14px; border-bottom: 1px solid var(--paper); background: var(--cream);
+      }
+      .path-head .who { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 14.5px; }
+      .path-head .dot { width: 9px; height: 9px; border-radius: 50%; background: #22c55e; flex: none; }
+      .path-head .free { font-size: 12px; color: var(--ink-soft); font-weight: 700; }
+      .path-body { padding: 16px 14px; }
+      .reception {
+        background: var(--cream); border-radius: 14px; border-bottom-left-radius: 5px;
+        padding: 12px 14px; font-size: 15.5px; line-height: 1.5; margin: 0 0 16px;
+      }
+      .path-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 11px; }
+      .path-steps li { display: flex; gap: 11px; align-items: flex-start; }
+      .path-steps .n {
+        flex: none; width: 26px; height: 26px; border-radius: 50%;
+        background: var(--teal); color: var(--petrol); font-weight: 800; font-size: 13.5px;
+        display: flex; align-items: center; justify-content: center; margin-top: 1px;
+      }
+      .path-steps .t strong { display: block; font-size: 15px; }
+      .path-steps .t span { color: var(--ink-soft); font-size: 13.5px; }
+
+      /* ---------- Dores (hero interativo leve) ---------- */
+      .pain-menu { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin: 0 0 16px; }
+      .pain-btn {
+        display: flex; align-items: center; gap: 9px;
+        background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.35);
+        color: #fff; border-radius: 14px; padding: 10px 12px;
+        font-size: 15px; font-weight: 700; text-align: left; min-height: 50px;
+      }
+      .pain-btn.active { background: #fff; color: var(--deep); border-color: #fff; }
+      .pain-btn .go { margin-left: auto; font-weight: 800; opacity: 0.75; }
+      .care-alert {
+        border: 1.5px solid var(--danger-line); background: var(--danger-bg); color: var(--danger-ink);
+        border-radius: 14px; padding: 13px; font-size: 14.5px; margin: 0 0 16px;
+      }
+      .care-alert[hidden] { display: none; }
+      .care-alert p { margin: 0 0 10px; }
+      .care-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+      .care-actions a {
+        flex: 1 1 130px; text-align: center; text-decoration: none;
+        background: #b91c1c; color: #fff; font-weight: 800; font-size: 15px;
+        border-radius: 12px; padding: 12px 8px; min-height: 48px;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .care-actions a.samu { background: #1d4ed8; }
+
+      /* ---------- Autoavaliações ---------- */
+      .tools-grid { display: flex; flex-direction: column; gap: 9px; }
+      .tool-card {
+        background: var(--surface); border: 1px solid var(--paper); border-radius: 16px;
+        padding: 14px; display: flex; align-items: center; gap: 12px;
+        text-decoration: none; color: inherit; box-shadow: 0 4px 14px rgba(2, 81, 75, 0.07);
+      }
+      .tool-card .ic {
+        flex: none; width: 42px; height: 42px; border-radius: 12px;
+        background: var(--cream); color: var(--petrol);
+        display: flex; align-items: center; justify-content: center;
+        font-family: "Archivo", sans-serif; font-weight: 900; font-size: 14px;
+      }
+      .tool-card .t-name { font-weight: 800; font-size: 15.5px; display: block; }
+      .tool-card .t-desc { color: var(--ink-soft); font-size: 13.5px; display: block; }
+      .tool-card .arr { margin-left: auto; font-weight: 800; color: var(--panel); flex: none; }
+      .tools-cta {
+        display: block; text-align: center; margin-top: 12px;
+        background: var(--petrol); color: #fff;
+        text-decoration: none; border-radius: 14px; padding: 14px; font-weight: 800; font-size: 15.5px; min-height: 52px;
+      }
+
+      /* ---------- Painel MedConect ---------- */
+      .pro-panel {
+        background: var(--deep); color: #fff; border-radius: var(--radius);
+        padding: 22px 18px; margin: 26px 18px 0;
+        background-image: radial-gradient(60% 80% at 100% 0%, rgba(90, 190, 190, 0.25) 0%, rgba(90, 190, 190, 0) 60%);
+      }
+      .pro-panel .kicker { font-size: 11.5px; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; color: var(--teal); margin: 0 0 8px; }
+      .pro-panel h2 { font-size: 21px; margin: 0 0 8px; line-height: 1.3; }
+      .pro-panel p { color: var(--paper); font-size: 14.5px; margin: 0 0 14px; }
+      .pro-panel ul { list-style: none; margin: 0 0 16px; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 14.5px; }
+      .pro-panel li { display: flex; gap: 9px; align-items: flex-start; }
+      .pro-panel li::before { content: "✓"; color: var(--teal); font-weight: 900; flex: none; }
+      .cta-pro {
+        display: block; text-align: center; text-decoration: none;
+        background: var(--teal); color: var(--petrol);
+        border-radius: 14px; padding: 14px 16px; font-size: 16px; font-weight: 800; min-height: 52px;
+      }
+
+      /* ---------- Sobre o autor ---------- */
+      .author-card {
+        background: var(--surface); border: 1px solid var(--paper);
+        border-radius: var(--radius); padding: 18px 16px; box-shadow: var(--shadow);
+      }
+      .author-card h3 { font-size: 18px; margin: 0 0 8px; }
+      .author-card p { font-size: 14.5px; margin: 0 0 10px; color: var(--ink); }
+      .author-card .spec {
+        background: var(--cream); border-radius: 12px; padding: 11px 13px;
+        font-size: 13.5px; margin: 0 0 8px; color: var(--ink);
+      }
+      .author-card .spec strong { color: var(--petrol); }
+
+      /* ---------- FAQ ---------- */
+      .faq { display: flex; flex-direction: column; gap: 9px; }
+      .faq details {
+        background: var(--surface); border: 1px solid var(--paper); border-radius: 14px; padding: 13px 14px;
+      }
+      .faq summary { font-weight: 800; font-size: 15px; cursor: pointer; }
+      .faq p { color: var(--ink-soft); font-size: 14.5px; margin: 9px 0 2px; }
+
+      /* ---------- Rodapé ---------- */
+      footer.discovery {
+        margin-top: 30px; padding: 24px 18px 32px;
+        border-top: 1px solid var(--paper); text-align: center;
+      }
+      footer.discovery .sign { font-family: "Archivo", sans-serif; font-weight: 800; font-size: 16px; margin: 0 0 8px; }
+      footer.discovery .themes { color: var(--ink-soft); font-size: 13.5px; line-height: 1.9; margin: 0; }
+      footer.discovery .addr { color: var(--ink-soft); font-size: 12.5px; margin: 14px 0 0; }
+      footer.discovery .physical { color: var(--ink-soft); font-size: 11.5px; margin: 10px 0 0; }
+
+      /* ---------- Desktop ---------- */
+      @media (min-width: 1024px) {
+        .page { max-width: 1180px; box-shadow: none; }
+        .draft-bar { font-size: 13.5px; padding: 11px 24px; }
+        .pro-strip { font-size: 15px; padding: 12px 24px; }
+        .hero {
+          display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 48px;
+          align-items: start; padding: 48px 52px 52px; border-radius: 0 0 32px 32px;
+        }
+        .hero h1 { font-size: 50px; margin: 20px 0 14px; }
+        .hero .sub { font-size: 18.5px; }
+        .care-card-main { margin-top: 34px; padding: 24px; position: sticky; top: 24px; }
+        section.block { padding: 42px 52px 8px; }
+        section.block > h2 { font-size: 28px; }
+        section.block > .lead { font-size: 17px; }
+        .path-steps { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .tools-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+        .tool-card { flex-direction: column; align-items: flex-start; padding: 18px; }
+        .tool-card .arr { margin-left: 0; }
+        .pro-panel { margin: 40px 52px 0; padding: 30px 32px; }
+        .pro-panel h2 { font-size: 26px; }
+        footer.discovery { padding: 30px 52px 44px; margin-top: 48px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+
+      <a class="pro-strip" href="https://va.cronosdh.com.br/medconect">Psicólogo, psicanalista ou terapeuta? Traga sua clínica para a <span class="hl">Cronos</span> →</a>
+
+      <!-- ============ PRIMEIRA DOBRA ============ -->
+      <header class="hero">
+        <div class="hero-main">
+          <div class="brand-row">
+            <span class="mark" aria-hidden="true">C</span>
+            <span>Cronos DH<small>Desenvolvimento Humano</small></span>
+          </div>
+          <span class="city-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            Riacho da Cruz · RN
+          </span>
+          <h1>Terapia online em Riacho da Cruz/RN</h1>
+          <p class="sub">A <strong>rede de terapeutas que conecta o Brasil</strong>, com atendimento online conduzido por <strong>Kesler Soares Pereira</strong>. Psicólogos, psicanalistas e terapeutas em um só lugar, com escuta séria e sigilo.</p>
+          <p class="net">Atendimento online para Riacho da Cruz e todo o Brasil · Presencial somente em Campo Grande/MS</p>
+          <nav class="pain-menu" aria-label="Temas mais procurados">
+            <button type="button" class="pain-btn" data-pain="ansiedade">Ansiedade <span class="go" aria-hidden="true">›</span></button>
+            <button type="button" class="pain-btn" data-pain="ciume">Ciúmes <span class="go" aria-hidden="true">›</span></button>
+            <button type="button" class="pain-btn" data-pain="relacionamentos">Relacionamentos <span class="go" aria-hidden="true">›</span></button>
+            <button type="button" class="pain-btn" data-pain="trabalho">Trabalho <span class="go" aria-hidden="true">›</span></button>
+          </nav>
+        </div>
+
+        <!-- Card principal de atendimento -->
+        <div class="care-card-main" id="atendimento">
+          <p class="kicker">Cronos DH · Atendimento</p>
+          <div class="offer-top">
+            <div>
+              <h2>Consulta Interativa</h2>
+              <p class="tagline">Cronos no seu tempo</p>
+            </div>
+            <div class="price">
+              <span class="value">R$ 49,90</span>
+              <span class="per">pagamento único</span>
+            </div>
+          </div>
+          <p class="offer-desc">Conversa interativa que <strong>abre na hora, sem marcar horário</strong>: você conta o que está sentindo e, ao final, o seu <strong>Mapa Emocional completo sai na tela</strong>, com a leitura e as orientações. Não é consulta ao vivo nem diagnóstico.</p>
+          <a class="cta-main" data-consulta-link href="https://va.cronosdh.com.br/consulta-interativa?origem=geografica-riacho-da-cruz">Começar minha conversa</a>
+
+          <hr class="offer-divider" />
+
+          <div class="offer-online">
+            <div class="offer-top">
+              <h3>Consulta online</h3>
+              <div class="price">
+                <span class="value" style="font-size:22px;">R$ 200,00</span>
+                <span class="per">50 min</span>
+              </div>
+            </div>
+            <p>Escuta clínica sobre conflitos emocionais, relacionamentos e sua história, em uma sessão de 50 minutos por videochamada. A confirmação depende do pagamento aprovado.</p>
+            <div class="facts">
+              <span>50 minutos</span>
+              <span>Por vídeo</span>
+              <span>Agenda online</span>
+            </div>
+            <a class="cta-secondary" data-agenda-link href="https://cronosdh.com.br/consulta?origem=geografica-riacho-da-cruz">Abrir agenda e escolher horário</a>
+          </div>
+        </div>
+      </header>
+
+      <!-- ============ A CONVERSA ============ -->
+      <section class="block" id="conversa">
+        <h2>Como a conversa funciona</h2>
+        <p class="lead">Você não preenche um formulário frio: conversa, no seu ritmo, e o seu mapa vai se desenhando enquanto você fala.</p>
+        <div class="path-card">
+          <div class="path-head">
+            <span class="who"><span class="dot" aria-hidden="true"></span> Atendimento CronosDH</span>
+            <span class="free">sigiloso · no seu tempo</span>
+          </div>
+          <div class="path-body">
+            <div class="care-alert" id="careCard" hidden>
+              <p>Se a coisa apertou de verdade, você não precisa atravessar isso sozinho. Falar com alguém agora ajuda, a qualquer hora do dia ou da noite.</p>
+              <div class="care-actions">
+                <a href="tel:188">CVV · Ligar 188</a>
+                <a class="samu" href="tel:192">SAMU · Ligar 192</a>
+              </div>
+            </div>
+            <p class="reception" id="receptionText">Sua dor tem nome. E tem caminho. Toque em um tema aqui em cima ou comece direto: a conversa lê o seu momento com você.</p>
+            <ol class="path-steps">
+              <li>
+                <span class="n" aria-hidden="true">1</span>
+                <span class="t"><strong>O seu tema</strong><span>Você chega pelo que está pesando agora: ansiedade, ciúmes, um relacionamento, o trabalho.</span></span>
+              </li>
+              <li>
+                <span class="n" aria-hidden="true">2</span>
+                <span class="t"><strong>A conversa</strong><span>Perguntas uma a uma, na tela, com alguém que nunca te viu e não te conhece. Totalmente sigiloso.</span></span>
+              </li>
+              <li>
+                <span class="n" aria-hidden="true">3</span>
+                <span class="t"><strong>Seu Mapa Emocional</strong><span>Enquanto você responde, o mapa se desenha: onde dói, como você reage e o que você procura.</span></span>
+              </li>
+              <li>
+                <span class="n" aria-hidden="true">4</span>
+                <span class="t"><strong>A leitura completa</strong><span>Ao final, o Mapa Emocional completo na tela, com a leitura e as orientações para o seu momento.</span></span>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ A CIDADE ============ -->
+      <section class="block" id="cidade">
+        <h2>Atendimento para quem está em Riacho da Cruz</h2>
+        <p class="body">A escuta online acontece por videochamada para quem está em Riacho da Cruz, sem deslocamento e sem espera de agenda presencial. A clínica física da CronosDH fica exclusivamente em Campo Grande/MS; daí, o atendimento chega a qualquer cidade do Brasil.</p>
+        <p class="body">Quem procura terapia a partir de Riacho da Cruz costuma chegar com a cabeça cheia: a ansiedade que não desliga, o ciúme que desgasta a relação, um relacionamento que pede conversa ou o peso do trabalho que vai para casa junto. A localização não determina o sofrimento nem indica um diagnóstico: a sua história é quem orienta a conversa.</p>
+        <p class="body">O trabalho começa com uma sessão de acolhimento para entender o que te trouxe, define em conjunto o foco inicial e segue com frequência combinada, sempre em ambiente reservado e com sigilo, respeitados os limites éticos e legais.</p>
+      </section>
+
+      <!-- ============ AUTOAVALIAÇÕES ============ -->
+      <section class="block" id="ferramentas">
+        <h2>Comece se conhecendo</h2>
+        <p class="lead">Checks, Mapas e testes de autoconhecimento da CronosDH. Você responde com calma e recebe a leitura completa do seu padrão por e-mail.</p>
+        <div class="tools-grid">
+          <a class="tool-card" href="https://va.cronosdh.com.br/mapa-emocional?origem=geografica-riacho-da-cruz">
+            <span class="ic" aria-hidden="true">ME</span>
+            <span><span class="t-name">Mapa Emocional</span><span class="t-desc">o retrato do que você sente hoje</span></span>
+            <span class="arr" aria-hidden="true">›</span>
+          </a>
+          <a class="tool-card" href="https://va.cronosdh.com.br/disc?origem=geografica-riacho-da-cruz">
+            <span class="ic" aria-hidden="true">D</span>
+            <span><span class="t-name">DISC</span><span class="t-desc">como você age, decide e se comunica</span></span>
+            <span class="arr" aria-hidden="true">›</span>
+          </a>
+          <a class="tool-card" href="https://va.cronosdh.com.br/big-five?origem=geografica-riacho-da-cruz">
+            <span class="ic" aria-hidden="true">B5</span>
+            <span><span class="t-name">Big Five</span><span class="t-desc">os cinco grandes traços da sua personalidade</span></span>
+            <span class="arr" aria-hidden="true">›</span>
+          </a>
+          <a class="tool-card" href="https://va.cronosdh.com.br/eneagrama?origem=geografica-riacho-da-cruz">
+            <span class="ic" aria-hidden="true">E9</span>
+            <span><span class="t-name">Eneagrama</span><span class="t-desc">seu padrão profundo de reagir ao mundo</span></span>
+            <span class="arr" aria-hidden="true">›</span>
+          </a>
+          <a class="tool-card" href="https://va.cronosdh.com.br/quiz-emocional?origem=geografica-riacho-da-cruz">
+            <span class="ic" aria-hidden="true">Q</span>
+            <span><span class="t-name">Quiz Emocional</span><span class="t-desc">uma leitura rápida das suas emoções</span></span>
+            <span class="arr" aria-hidden="true">›</span>
+          </a>
+          <a class="tool-card" href="https://va.cronosdh.com.br/check-ansiedade?origem=geografica-riacho-da-cruz">
+            <span class="ic" aria-hidden="true">A</span>
+            <span><span class="t-name">Check de Ansiedade</span><span class="t-desc">como a ansiedade aparece no seu dia</span></span>
+            <span class="arr" aria-hidden="true">›</span>
+          </a>
+        </div>
+        <a class="tools-cta" href="https://cronosdh.com.br/psicoferramentas">Ver todas as psicoferramentas</a>
+      </section>
+
+      <!-- ============ PORTA MEDCONECT / SEJA CRONOS ============ -->
+      <div class="pro-panel" id="medconect">
+        <p class="kicker">Psicólogos · Psicanalistas · Terapeutas</p>
+        <h2>Você cuida dos seus pacientes. A Cronos cuida da sua rotina clínica.</h2>
+        <p>Traga sua clínica para a rede CronosDH com o MedConect: agenda, prontuário, ferramentas terapêuticas e relatórios em uma única plataforma, com a sua marca.</p>
+        <ul>
+          <li>Sua clínica atendendo online para todo o Brasil</li>
+          <li>Ferramentas e relatórios prontos para aplicar com seus pacientes</li>
+          <li>Presença na rede de terapeutas que conecta o Brasil</li>
+        </ul>
+        <a class="cta-pro" href="https://va.cronosdh.com.br/medconect">Conhecer o MedConect · Seja Cronos</a>
+      </div>
+
+      <!-- ============ SOBRE O AUTOR ============ -->
+      <section class="block" id="autor">
+        <h2>Sobre o autor</h2>
+        <div class="author-card">
+          <h3>Kesler Soares Pereira</h3>
+          <p>Kesler Soares Pereira é psicanalista clínico e integrativo e terapeuta de casais. No consultório, escuta quem decide: donos, diretores e gestores. Online para todo o Brasil e presencial em Campo Grande/MS.</p>
+          <p>Especialista em atendimento a donos de supermercados, bares e restaurantes e ao comércio varejista. Dono não tem com quem dividir a decisão difícil: é ele quem segura a operação, a folha e a pressão, todo dia. E esse peso não fica na loja: ele vai para casa, para o casamento, para a família. Por isso o trabalho junta as duas pontas: a escuta de quem comanda e a terapia de casais.</p>
+          <p class="spec"><strong>Especializações:</strong> fluxos de cadência e CRM · educação empresarial · atendimento ao comércio varejista</p>
+          <p class="spec"><strong>Formação:</strong> Psicanálise Clínica e Integrativa (IEV) · Master em Hipnose Clínica · Pós-graduação em Psicologia do Trabalho</p>
+        </div>
+      </section>
+
+      <!-- ============ FAQ ============ -->
+      <section class="block" id="faq">
+        <h2>Perguntas frequentes</h2>
+        <div class="faq">
+          <details>
+            <summary>O atendimento é online ou presencial em Riacho da Cruz?</summary>
+            <p>Para quem está em Riacho da Cruz/RN, o atendimento é online por videochamada. A clínica física fica exclusivamente em Campo Grande/MS; não há consultório da Cronos nesta cidade.</p>
+          </details>
+          <details>
+            <summary>O que é a Consulta Interativa?</summary>
+            <p>É a conversa “Cronos no seu tempo”: abre na hora, sem marcar horário. Você conta o que está sentindo e, ao final, o seu Mapa Emocional completo sai na tela, com a leitura e as orientações. Custa R$ 49,90, em pagamento único. Não é consulta ao vivo nem diagnóstico.</p>
+          </details>
+          <details>
+            <summary>Como faço para agendar a consulta online?</summary>
+            <p>Você escolhe o horário na agenda online. A consulta individual custa R$ 200,00, dura 50 minutos e é confirmada após o pagamento do horário escolhido.</p>
+          </details>
+          <details>
+            <summary>Preciso de encaminhamento médico?</summary>
+            <p>Não. A consulta psicanalítica pode ser iniciada por iniciativa própria, a qualquer momento. Se houver acompanhamento psiquiátrico em curso, o trabalho segue em paralelo, sem substituir a medicação.</p>
+          </details>
+          <details>
+            <summary>O sigilo é garantido mesmo no atendimento online?</summary>
+            <p>Sim. O sigilo e a proteção da privacidade orientam o atendimento, respeitando os limites éticos e legais. Escolha um ambiente reservado para a videochamada.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- ============ RODAPÉ ============ -->
+      <footer class="discovery">
+        <p class="sign">Kesler Soares Pereira | cronosDH</p>
+        <p class="themes">Insônia · Medos · Fobias · Ciúmes · Cansaço · Desespero · Ansiedade · Liderança · Psicanálise · Terapia</p>
+        <p class="addr">Atendimento online para Riacho da Cruz e todo o Brasil · Clínica em Campo Grande/MS</p>
+        <p class="physical">Cronos Physical | Kesler Soares Pereira</p>
+      </footer>
+
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        /* Esboço geográfico: tocar em um tema só personaliza a recepção e
+           carrega o tema para os destinos reais. Nada aqui simula conversa,
+           mapa ou pagamento: tudo acontece nas páginas de destino. */
+        var ORIGEM = "geografica-riacho-da-cruz";
+
+        var RECEPTION = {
+          geral: "Sua dor tem nome. E tem caminho. Toque em um tema aqui em cima ou comece direto: a conversa lê o seu momento com você.",
+          ansiedade: "Você veio pela ansiedade. A conversa mostra onde ela aperta e o que ela está tentando dizer, no seu ritmo e sem julgamento.",
+          ciume: "Você veio pelos ciúmes. A conversa olha para a ferida que ele toca, sem julgamento, um passo de cada vez.",
+          relacionamentos: "Você veio por um relacionamento. A conversa ajuda a enxergar o padrão que se repete e o que ele pede de você.",
+          trabalho: "Você veio pelo trabalho. A conversa separa o peso da função do peso que você carrega para dentro de casa."
+        };
+
+        var receptionText = document.getElementById("receptionText");
+        var careCard = document.getElementById("careCard");
+        var conversaSection = document.getElementById("conversa");
+
+        function setTema(tema) {
+          document.querySelectorAll("[data-consulta-link]").forEach(function (a) {
+            a.setAttribute("href", "https://va.cronosdh.com.br/consulta-interativa?origem=" + ORIGEM + (tema ? "&tema=" + tema : ""));
+          });
+          document.querySelectorAll("[data-agenda-link]").forEach(function (a) {
+            a.setAttribute("href", "https://cronosdh.com.br/consulta?origem=" + ORIGEM + (tema ? "&tema=" + tema : ""));
+          });
+        }
+
+        document.querySelectorAll(".pain-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var pain = btn.getAttribute("data-pain");
+            document.querySelectorAll(".pain-btn").forEach(function (b) { b.classList.remove("active"); });
+            btn.classList.add("active");
+            receptionText.textContent = RECEPTION[pain] || RECEPTION.geral;
+            careCard.hidden = true;
+            setTema(pain);
+            conversaSection.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

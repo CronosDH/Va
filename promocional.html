@@ -6,10 +6,10 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
 <title>Testes de personalidade e Quiz Emocional: sete jeitos de se conhecer | CronosDH</title>
-<meta name="description" content="Quiz Emocional, Teste do Animal, DISC, Big Five, Eneagrama, Arquétipos e Temperamentos: responda grátis, sem cadastro, e receba o relatório completo no seu e-mail. Uma vitrine da CronosDH, por Kesler Soares Pereira.">
+<meta name="description" content="Quiz Emocional, Teste do Animal, DISC, Big Five, Eneagrama, Arquétipos e Temperamentos: responda sem cadastro e receba o relatório completo no seu e-mail. Uma vitrine da CronosDH, por Kesler Soares Pereira.">
 <meta name="author" content="Kesler Soares Pereira">
 <meta property="og:title" content="Sete jeitos de se conhecer. Um deles é o seu.">
-<meta property="og:description" content="Quiz Emocional, Animal, DISC, Big Five, Eneagrama, Arquétipos e Temperamentos. Grátis pra responder, relatório completo no seu e-mail.">
+<meta property="og:description" content="Quiz Emocional, Animal, DISC, Big Five, Eneagrama, Arquétipos e Temperamentos. Relatório completo no seu e-mail.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://va.cronosdh.com.br/promocional">
 <script type="application/ld+json">
@@ -75,7 +75,7 @@
     box-shadow:0 10px 30px rgba(2,81,75,.07);position:relative;overflow:hidden;
   }
   .card::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:var(--acento,linear-gradient(90deg,var(--turq),var(--ciano)))}
-  .card .ico{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:27px;background:var(--fundoico,#EAFBF5)}
+  .card .ico{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:27px;background:var(--fundoico,#EAFBF5);flex:0 0 auto}
   .card h2{font-size:23px;margin:2px 0 0;color:var(--petrol);font-weight:800}
   .card p.desejo{margin:0;color:var(--suave);font-size:15.5px;flex:1}
   .card .meta{font-size:13px;color:var(--petrol-suave);letter-spacing:.02em}
@@ -95,6 +95,20 @@
   .card.eneagrama{--acento:linear-gradient(90deg,var(--violeta),var(--coral));--fundoico:#F1ECFF}
   .card.arquetipos{--acento:linear-gradient(90deg,var(--coral),var(--ambar));--fundoico:#FFEEE7}
   .card.temperamentos{--acento:linear-gradient(90deg,var(--turq),var(--ambar));--fundoico:#EAFBF5}
+  /* PORTAS — cada cartão é uma pergunta; a pergunta é o texto grande */
+  .porta-topo{display:flex;align-items:center;gap:12px}
+  .card .porta-topo h2{font-size:15.5px;margin:0;letter-spacing:.03em;text-transform:uppercase;color:var(--petrol-suave)}
+  .card p.porta-pergunta{margin:2px 0 0;font-size:clamp(21px,5.4vw,25px);line-height:1.28;font-weight:700;color:var(--petrol);flex:1}
+  /* ATALHOS — índice secundário pelos nomes dos testes */
+  .atalhos{margin:34px auto 0;max-width:820px;text-align:center}
+  .atalhos h3{font-size:17px;color:var(--petrol);margin:0 0 12px;font-weight:700}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  a.chip{
+    background:#fff;border:1px solid var(--borda);border-radius:999px;padding:9px 16px;
+    font-size:14.5px;font-weight:600;color:var(--petrol-suave);text-decoration:none;
+    box-shadow:0 4px 14px rgba(2,81,75,.06);transition:transform .15s ease;
+  }
+  a.chip:active{transform:scale(.97)}
   .como{margin:38px auto 6px;max-width:640px;text-align:center}
   .como h3{font-size:21px;color:var(--petrol);margin:0 0 8px}
   .como p{color:var(--suave);font-size:15.5px;margin:0}
@@ -120,71 +134,97 @@
 <div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
 <main>
   <p class="marca">C R O N O S &nbsp; D H</p>
-  <h1>Sete jeitos de se conhecer. <span class="grad">Um deles é o seu.</span></h1>
-  <p class="sub">Testes rápidos de personalidade e autoconhecimento. Você responde aqui, grátis e sem cadastro. O relatório completo, por R$ 19,90, chega no seu e-mail.</p>
+  <h1>O que você quer entender <span class="grad">de você</span> hoje?</h1>
+  <p class="sub">Cada pergunta abaixo abre um caminho. Você responde aqui, sem cadastro, e o relatório completo chega no seu e-mail.</p>
   <div class="faixa" aria-hidden="true">
-    <span>Responder é grátis</span>
     <span>Sem cadastro</span>
-    <span>Relatório completo: R$ 19,90</span>
-    <span>Resultado só no seu e-mail</span>
+    <span>Sem cadastro</span>
+    <span>Relatório completo no seu e-mail</span>
   </div>
 
   <section class="grade" id="grade">
     <article class="card quiz">
-      <div class="ico" aria-hidden="true">💛</div>
-      <h2>Quiz Emocional</h2>
-      <p class="desejo">Suas emoções têm um desenho. Alegria, medo, desejo e calma se cruzam nele: veja o seu se formar, traço a traço, e receba a leitura completa do que ele conta sobre você.</p>
+      <div class="porta-topo">
+        <div class="ico" aria-hidden="true">💛</div>
+        <h2>Quiz Emocional</h2>
+      </div>
+      <p class="porta-pergunta">Por que eu sinto o que sinto, e não consigo explicar?</p>
       <p class="meta">24 perguntas · uns 2 minutos</p>
       <a class="btn card-link" href="https://va.cronosdh.com.br/mapa-emocional">Fazer agora</a>
     </article>
 
     <article class="card animal">
-      <div class="ico" aria-hidden="true">🦅</div>
-      <h2>Teste do Animal</h2>
-      <p class="desejo">Águia, tubarão, gato ou lobo: descubra qual animal mostra o seu jeito de agir, decidir e se relacionar, e onde ele te protege ou te sabota.</p>
+      <div class="porta-topo">
+        <div class="ico" aria-hidden="true">🦅</div>
+        <h2>Teste do Animal</h2>
+      </div>
+      <p class="porta-pergunta">Qual é o meu jeito de agir, e por que ele se repete?</p>
       <p class="meta">20 perguntas · uns 2 minutos</p>
       <a class="btn card-link" href="https://va.cronosdh.com.br/animal">Fazer agora</a>
     </article>
 
     <article class="card disc">
-      <div class="ico" aria-hidden="true">🧭</div>
-      <h2>DISC</h2>
-      <p class="desejo">Como você age, decide e se comunica: os quatro fatores do seu comportamento, medidos item a item, na Bússola Comportamental Cronos.</p>
+      <div class="porta-topo">
+        <div class="ico" aria-hidden="true">🧭</div>
+        <h2>DISC</h2>
+      </div>
+      <p class="porta-pergunta">Como os outros me enxergam no trabalho e nas decisões?</p>
       <p class="meta">40 perguntas · uns 5 minutos</p>
       <a class="btn card-link" href="https://va.cronosdh.com.br/disc">Fazer agora</a>
     </article>
 
     <article class="card bigfive">
-      <div class="ico" aria-hidden="true">🌗</div>
-      <h2>Big Five</h2>
-      <p class="desejo">Os cinco grandes traços da sua personalidade: abertura, organização, extroversão, amabilidade e estabilidade emocional, em frases diretas e um retrato fiel.</p>
+      <div class="porta-topo">
+        <div class="ico" aria-hidden="true">🌗</div>
+        <h2>Big Five</h2>
+      </div>
+      <p class="porta-pergunta">Quais são os meus traços de verdade, medidos um a um?</p>
       <p class="meta">12 perguntas · uns 2 minutos</p>
       <a class="btn card-link" href="https://va.cronosdh.com.br/big-five">Fazer agora</a>
     </article>
 
     <article class="card eneagrama">
-      <div class="ico" aria-hidden="true">🎯</div>
-      <h2>Eneagrama</h2>
-      <p class="desejo">Nove pontuações de motivação que mostram o que te move por dentro: princípios, cuidado, realização, identidade, conhecimento, segurança, possibilidades, autonomia e harmonia.</p>
+      <div class="porta-topo">
+        <div class="ico" aria-hidden="true">🎯</div>
+        <h2>Eneagrama</h2>
+      </div>
+      <p class="porta-pergunta">O que me move por dentro, a motivação por trás do que eu faço?</p>
       <p class="meta">36 perguntas · uns 5 minutos</p>
       <a class="btn card-link" href="https://va.cronosdh.com.br/eneagrama">Fazer agora</a>
     </article>
 
     <article class="card arquetipos">
-      <div class="ico" aria-hidden="true">👑</div>
-      <h2>Arquétipos</h2>
-      <p class="desejo">Doze arquétipos, uma história só: descubra quais personagens internos comandam a sua, qual vem em segundo e qual fica na sombra.</p>
+      <div class="porta-topo">
+        <div class="ico" aria-hidden="true">👑</div>
+        <h2>Arquétipos</h2>
+      </div>
+      <p class="porta-pergunta">Que personagem interno vive repetindo a minha história?</p>
       <p class="meta">24 perguntas · uns 4 minutos</p>
       <a class="btn card-link" href="https://va.cronosdh.com.br/arquetipos">Fazer agora</a>
     </article>
 
     <article class="card temperamentos">
-      <div class="ico" aria-hidden="true">🎭</div>
-      <h2>Temperamentos</h2>
-      <p class="desejo">Doze cenas da vida real e o seu jeito de reagir em cada uma: seu temperamento dominante e o de fundo, contados cena a cena.</p>
+      <div class="porta-topo">
+        <div class="ico" aria-hidden="true">🎭</div>
+        <h2>Temperamentos</h2>
+      </div>
+      <p class="porta-pergunta">Por que eu reajo do jeito que reajo?</p>
       <p class="meta">12 cenas · uns 3 minutos</p>
       <a class="btn card-link" href="https://va.cronosdh.com.br/temperamentos">Fazer agora</a>
     </article>
+  </section>
+
+  <section class="atalhos">
+    <h3>Prefere escolher pelo nome do teste?</h3>
+    <div class="chips">
+      <a class="chip card-link" data-titulo="Quiz Emocional" href="https://va.cronosdh.com.br/mapa-emocional">Quiz Emocional</a>
+      <a class="chip card-link" data-titulo="Teste do Animal" href="https://va.cronosdh.com.br/animal">Teste do Animal</a>
+      <a class="chip card-link" data-titulo="DISC" href="https://va.cronosdh.com.br/disc">DISC</a>
+      <a class="chip card-link" data-titulo="Big Five" href="https://va.cronosdh.com.br/big-five">Big Five</a>
+      <a class="chip card-link" data-titulo="Eneagrama" href="https://va.cronosdh.com.br/eneagrama">Eneagrama</a>
+      <a class="chip card-link" data-titulo="Arquétipos" href="https://va.cronosdh.com.br/arquetipos">Arquétipos</a>
+      <a class="chip card-link" data-titulo="Temperamentos" href="https://va.cronosdh.com.br/temperamentos">Temperamentos</a>
+    </div>
   </section>
 
   <section class="como">
@@ -192,8 +232,8 @@
     <p>Em todos eles, o caminho é o mesmo e é simples:</p>
     <div class="passos">
       <div class="passo"><b>1. Você responde</b>Direto na página, sem cadastro e sem pagar nada.</div>
-      <div class="passo"><b>2. Você informa seu e-mail e garante o seu relatório por R$ 19,90</b>É pra ele que o seu resultado vai, e só pra ele.</div>
-      <div class="passo"><b>3. O relatório chega</b>Leitura completa, com seus traços, suas medidas e os próximos passos.</div>
+      <div class="passo"><b>2. Você informa seu e-mail e garante o seu relatório</b>É pra ele que o seu relatório vai, e só pra ele.</div>
+      <div class="passo"><b>3. O relatório chega</b>Relatório completo no seu e-mail, com seus traços, suas medidas e os próximos passos.</div>
     </div>
   </section>
 </main>
@@ -212,9 +252,9 @@
 /* Atribuição + PLAYER.
    1) Se esta página chegou com código de indicação na URL (ref, i, codigo
       ou parceira), ele é anexado ao endereço de todos os testes.
-   2) O clique em "Fazer agora" abre o teste AQUI DENTRO, no player em tela
-      cheia (iframe), já com a atribuição no endereço. Sem JavaScript, o
-      link segue abrindo o teste do jeito antigo. */
+   2) O clique em "Fazer agora" ou num nome de teste abre o teste AQUI
+      DENTRO, no player em tela cheia (iframe), já com a atribuição no
+      endereço. Sem JavaScript, o link segue abrindo o teste do jeito antigo. */
 (function(){
   try{
     var p = new URLSearchParams(window.location.search);
@@ -252,10 +292,18 @@
       e.preventDefault();
       var card = a.closest(".card");
       var h2 = card ? card.querySelector("h2") : null;
-      abrir(a.href, h2 ? h2.textContent : "Teste");
+      var titulo = a.getAttribute("data-titulo") || (h2 ? h2.textContent : "Teste");
+      abrir(a.href, titulo);
     });
   });
 })();
+</script>
+<script>
+/* Medicao de funil v1 (CronosDH) — contador agregado no servico Abacus,
+   sem dados pessoais e sem cookies. Chave no namespace "cronosdh-va": promocional-view.
+   Leitura: https://abacus.jasoncameron.dev/get/cronosdh-va/promocional-view */
+window.__vaHit=function(k){try{fetch("https://abacus.jasoncameron.dev/hit/cronosdh-va/"+k,{method:"GET",mode:"cors",keepalive:true}).catch(function(){});}catch(e){}};
+window.__vaHit("promocional-view");
 </script>
 </body>
 </html>

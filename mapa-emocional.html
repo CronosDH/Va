@@ -424,6 +424,7 @@ function enviarResultadoQuiz(){
   var to = setTimeout(function(){ if(ctrl) ctrl.abort(); falhou(); }, 15000);
   var opcoes = { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) };
   if(ctrl) opcoes.signal = ctrl.signal;
+  if(window.__vaHit)window.__vaHit("mapa-emocional-email");
   fetch(INTAKE_URL, opcoes)
     .then(function(r){ return r.ok ? r.json() : null; })
     .then(function(j){
@@ -988,6 +989,23 @@ function finishGame(){
 }
 document.getElementById("btn-start-hero").addEventListener("click", startJourney);
 document.getElementById("btn-refazer").addEventListener("click", startJourney);
+</script>
+
+
+<script>
+/* Medicao de funil v1 (CronosDH) — contadores agregados no servico Abacus,
+   sem dados pessoais e sem cookies. Chaves no namespace "cronosdh-va":
+   mapa-emocional-view, mapa-emocional-start, mapa-emocional-email.
+   Leitura: https://abacus.jasoncameron.dev/get/cronosdh-va/<chave> */
+window.__vaHit=function(k){try{fetch("https://abacus.jasoncameron.dev/hit/cronosdh-va/"+k,{method:"GET",mode:"cors",keepalive:true}).catch(function(){});}catch(e){}};
+window.__vaHit("mapa-emocional-view");
+(function(){try{
+  var feito=false;
+  ["btn-start","btn-start-hero","btn-start-2"].forEach(function(id){
+    var b=document.getElementById(id);
+    if(b){b.addEventListener("click",function(){if(!feito){feito=true;window.__vaHit("mapa-emocional-start");}});}
+  });
+}catch(e){}})();
 </script>
 </body>
 </html>

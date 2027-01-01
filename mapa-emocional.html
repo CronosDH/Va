@@ -205,17 +205,20 @@
   .rodape-sig .sig{font-size:.78rem;font-weight:400;color:rgba(207,228,225,.6);margin:0;letter-spacing:.02em}
   .rodape-sig .temas{font-size:.72rem;font-weight:400;color:rgba(207,228,225,.42);margin:.35rem 0 0;line-height:1.6}
 
-  /* ===== TICKER ===== */
-  .ticker{
-    position:fixed;left:0;right:0;bottom:0;z-index:60;
-    background:var(--deep);color:var(--cream-dim);text-align:center;
-    font-weight:700;font-size:.92rem;line-height:1.35;
-    padding:12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
-    box-shadow:0 -8px 24px rgba(4,35,31,.4);
-    border-top:1px solid var(--line);
+  /* ===== ESTADO DE ESPERA (envio do resultado) ===== */
+  .status-espera{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    margin:14px 0 0;font-weight:700;color:var(--petrol);
+    font-size:.98rem;line-height:1.4;text-wrap:balance;
   }
-  .ticker .ticker-valor{color:var(--teal);font-weight:800}
-  body.jogando{padding-bottom:74px}
+  .spinner{
+    flex:none;width:20px;height:20px;border-radius:50%;
+    border:3px solid rgba(2,81,75,.18);border-top-color:var(--petrol);
+    animation:girar .8s linear infinite;
+  }
+  @keyframes girar{to{transform:rotate(360deg)}}
+  .cartao.busy .email-input{opacity:.55;pointer-events:none}
+  .cartao.busy #cta-relatorio{opacity:.7;pointer-events:none}
 
   @media (prefers-reduced-motion: reduce){
     *{transition:none !important;animation:none !important}
@@ -266,7 +269,7 @@
 <section class="tela final hidden" id="telaFinal">
   <span class="lock-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>sua leitura completa vai pro seu e-mail</span>
   <h2>Você respondeu tudo. Sua leitura está pronta.</h2>
-  <p class="final-sub">Das suas 24 respostas saiu uma leitura completa das suas emoções: o seu padrão, as suas quatro medidas e o que elas revelam: de onde vêm, como estão agora e pra onde estão te levando. <strong>Ela não aparece aqui: chega completa no seu e-mail.</strong></p>
+  <p class="final-sub">Das suas 24 respostas saiu uma leitura completa das suas emoções: o seu padrão, as suas quatro medidas e o que elas revelam: de onde vêm, como estão agora e pra onde estão te levando. <strong>A leitura completa não aparece nesta tela. Ela chega completa no seu e-mail.</strong></p>
 
   <div class="cartao">
     <div class="tag">Relatório completo do Quiz Emocional</div>
@@ -279,6 +282,7 @@
       <p class="note email-erro hidden" id="aviso-email" style="margin-top:8px"></p>
     </div>
     <a class="btn btn-chama" id="cta-relatorio" href="#">Receber meu resultado</a>
+    <p class="status-espera hidden" id="status-espera" role="status" aria-live="polite"><span class="spinner" aria-hidden="true"></span><span>Preparando sua leitura e levando você ao pagamento…</span></p>
     <p class="note hidden" id="aviso-retry" style="margin-top:10px"></p>
     <div class="note">Nada de responder outro teste: suas respostas já estão guardadas nesta leitura.</div>
   </div>
@@ -290,8 +294,6 @@
     <p class="temas">Insônia · Medos · Fobias · Ciúmes · Cansaço · Desespero · Ansiedade · Liderança · Psicanálise · Terapia</p>
   </footer>
 </section>
-
-<div class="ticker hidden" id="ticker"><span id="tickerText"></span></div>
 
 <script>
 /* ============ TEMA (manchete + links) ============ */
@@ -352,6 +354,8 @@ ctaRelatorio.href = checkoutQuizURL();
    mostra o aviso e o botão vira "Tentar de novo" — nunca navega sem id
    e as respostas ficam guardadas (payload em memória + localStorage). */
 var avisoRetry = document.getElementById("aviso-retry");
+var statusEspera = document.getElementById("status-espera");
+var cartaoFinal = ctaRelatorio.closest ? ctaRelatorio.closest(".cartao") : null;
 var enviandoResultado = false;
 function enviarResultadoQuiz(){
   if(enviandoResultado || !lastResult) return;
@@ -370,8 +374,11 @@ function enviarResultadoQuiz(){
   var url = checkoutQuizURL();
   var payload = montarPayload(lastResult);
   try{ localStorage.setItem("quizEmocionalPayload", JSON.stringify(payload)); }catch(err){}
-  ctaRelatorio.textContent = "Preparando seu resultado…";
+  ctaRelatorio.textContent = "Preparando sua leitura…";
   if(avisoRetry) avisoRetry.classList.add("hidden");
+  if(statusEspera) statusEspera.classList.remove("hidden");
+  if(cartaoFinal){ cartaoFinal.classList.add("busy"); cartaoFinal.setAttribute("aria-busy", "true"); }
+  if(emailInput) emailInput.disabled = true;
   var ctrl = ("AbortController" in window) ? new AbortController() : null;
   var terminou = false;
   var falhou = function(){
@@ -380,6 +387,9 @@ function enviarResultadoQuiz(){
     clearTimeout(to);
     enviandoResultado = false;
     ctaRelatorio.textContent = "Tentar de novo";
+    if(statusEspera) statusEspera.classList.add("hidden");
+    if(cartaoFinal){ cartaoFinal.classList.remove("busy"); cartaoFinal.setAttribute("aria-busy", "false"); }
+    if(emailInput) emailInput.disabled = false;
     if(avisoRetry){
       avisoRetry.textContent = "A conexão demorou um pouquinho. Suas respostas estão guardadas aqui: é só tocar em Tentar de novo.";
       avisoRetry.classList.remove("hidden");
@@ -690,22 +700,12 @@ var MICRO = [
   "alegria, medo, desejo e calma: tudo entra na leitura…",
   "quase lá: o que isso diz sobre você está na leitura completa…"
 ];
-var TICKER = [
-  'A cada venda pelo seu link: <span class="ticker-valor">R$ 9,95 no seu Pix</span>',
-  'Quem compra pelo seu link: <span class="ticker-valor">R$ 9,95 é seu</span>',
-  '2 vendas pelo seu link e <span class="ticker-valor">os seus R$ 19,90 voltam pra você</span>',
-  'Da 3ª venda em diante, <span class="ticker-valor">é lucro direto no seu Pix</span>',
-  'Sem limite: cada venda pelo seu link paga <span class="ticker-valor">R$ 9,95 pra você</span>'
-];
-var tickerIdx = 0, tickerTimer = null;
 var elHero = document.getElementById("telaHero");
 var elQuiz = document.getElementById("telaQuiz");
 var elFinal = document.getElementById("telaFinal");
 var elFill = document.getElementById("trilhaFill");
 var elNum = document.getElementById("trilhaNum");
 var elMicro = document.getElementById("microLine");
-var elTicker = document.getElementById("ticker");
-var elTickerText = document.getElementById("tickerText");
 function fmtScore(n){
   return (Math.round(n*10)/10).toString().replace(".", ",");
 }
@@ -734,8 +734,6 @@ function startJourney(){
   answers = new Array(24).fill(null);
   lastResult = null;
   currentQ = 0;
-  elTicker.classList.add("hidden");
-  document.body.classList.remove("jogando");
   showTela(elQuiz);
   paintQuestion();
   updateProgresso();
@@ -782,18 +780,10 @@ function answerQuestion(v, btn){
     }, 240);
   }, 340);
 }
-function rotateTicker(){
-  elTickerText.innerHTML = TICKER[tickerIdx % TICKER.length];
-  tickerIdx++;
-}
 function finishGame(){
   var res = computeResult(answers.map(function(a){ return a===null?0:a; }));
   lastResult = res;
   showTela(elFinal);
-  document.body.classList.add("jogando");
-  elTicker.classList.remove("hidden");
-  rotateTicker();
-  if(!tickerTimer) tickerTimer = setInterval(rotateTicker, 4600);
 }
 document.getElementById("btn-start-hero").addEventListener("click", startJourney);
 document.getElementById("btn-refazer").addEventListener("click", startJourney);
